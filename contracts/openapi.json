@@ -446,6 +446,66 @@
         "summary": "Create Feedback"
       }
     },
+    "/api/v1/industry-codes": {
+      "get": {
+        "operationId": "list_industry_codes_api_v1_industry_codes_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "scheme",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Scheme"
+            }
+          },
+          {
+            "in": "query",
+            "name": "level",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Level"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Industry Codes"
+      }
+    },
     "/api/v1/opportunities": {
       "get": {
         "operationId": "list_opportunities_api_v1_opportunities_get",
@@ -707,6 +767,22 @@
         "summary": "Create Run"
       }
     },
+    "/api/v1/runs/recent": {
+      "get": {
+        "operationId": "recent_runs_api_v1_runs_recent_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Recent Runs"
+      }
+    },
     "/api/v1/runs/{run_id}": {
       "get": {
         "operationId": "get_run_api_v1_runs__run_id__get",
@@ -955,6 +1031,43 @@
         "summary": "Update Schedule"
       }
     },
+    "/api/v1/schedules/{schedule_id}/run-now": {
+      "post": {
+        "operationId": "schedule_run_now_api_v1_schedules__schedule_id__run_now_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "schedule_id",
+            "required": true,
+            "schema": {
+              "title": "Schedule Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Schedule Run Now"
+      }
+    },
     "/api/v1/suppressions": {
       "get": {
         "operationId": "list_suppressions_api_v1_suppressions_get",
@@ -1003,6 +1116,38 @@
           }
         },
         "summary": "Create Suppression"
+      }
+    },
+    "/api/v1/suppressions/{suppression_id}": {
+      "delete": {
+        "operationId": "delete_suppression_api_v1_suppressions__suppression_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "suppression_id",
+            "required": true,
+            "schema": {
+              "title": "Suppression Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Delete Suppression"
       }
     },
     "/healthz": {

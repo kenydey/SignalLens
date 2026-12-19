@@ -113,6 +113,18 @@ async def create_run(payload: RunCreate, request: Request):
         session.close()
 
 
+@router.get("/runs/recent")
+async def recent_runs(request: Request):
+    session = _session(request)
+    try:
+        rows = session.scalars(
+            select(SearchRun).order_by(SearchRun.id.desc()).limit(20)
+        ).all()
+        return {"runs": [_run_public(run) for run in rows]}
+    finally:
+        session.close()
+
+
 @router.get("/runs/{run_id}")
 async def get_run(run_id: int, request: Request):
     session = _session(request)
@@ -160,6 +172,36 @@ async def stream_events(run_id: int, request: Request):
             await asyncio.sleep(0.3)
 
     return StreamingResponse(generator(), media_type="text/event-stream", headers={"Cache-Control": "no-cache"})
+
+
+@router.get("/industry-codes")
+async def list_industry_codes(
+    request: Request, scheme: str | None = None, level: str | None = None,
+):
+    from signallens.models import IndustryCode
+
+    session = _session(request)
+    try:
+        stmt = select(IndustryCode).order_by(IndustryCode.code)
+        if scheme:
+            stmt = stmt.where(IndustryCode.scheme == scheme)
+        if level:
+            stmt = stmt.where(IndustryCode.level == level)
+        rows = session.scalars(stmt.limit(500)).all()
+        return [
+            {
+                "scheme": r.scheme,
+                "version": r.version,
+                "code": r.code,
+                "level": r.level,
+                "parent_code": r.parent_code,
+                "name_zh": r.name_zh,
+                "name_en": r.name_en,
+            }
+            for r in rows
+        ]
+    finally:
+        session.close()
 
 
 @router.get("/schedules")
@@ -245,6 +287,33 @@ async def update_schedule(schedule_id: int, payload: SchedulePatch, request: Req
             schedule.next_run_at = datetime.fromisoformat(payload.next_run_at)
         session.commit()
         return {"id": schedule.id, "enabled": schedule.enabled, "next_run_at": schedule.next_run_at.isoformat() if schedule.next_run_at else None}
+    finally:
+        session.close()
+
+
+@router.post("/schedules/{schedule_id}/run-now", status_code=202)
+async def schedule_run_now(schedule_id: int, request: Request):
+    _require_write(request)
+    session = _session(request)
+    try:
+        schedule = session.get(SearchSchedule, schedule_id)
+        if schedule is None:
+            raise HTTPException(status_code=404, detail="schedule 不存在")
+        profile = session.get(ICPProfile, schedule.icp_profile_id)
+        if profile is None:
+            raise HTTPException(status_code=404, detail="ICP 不存在")
+        run = SearchRun(
+            icp_profile_id=profile.id,
+            mode=schedule.mode,
+            run_kind="enrichment" if profile.seed_domains else "discovery",
+            status="queued",
+            stage="created",
+        )
+        session.add(run)
+        session.flush()
+        append_event(session, run.id, "stage_changed", {"stage": "created"}, flush=False)
+        session.commit()
+        return {"id": run.id, "status": "queued"}
     finally:
         session.close()
 
@@ -380,6 +449,7 @@ async def opportunity_detail(id: int, request: Request):
             })
         return {
             "id": opp.id,
+            "run_id": opp.run_id,
             "company": {"id": opp.company_id, "name": company.name if company else "", "domain": company.canonical_domain if company else None},
             "scores": {
                 "total": opp.total_score, "fit": opp.fit_score, "trigger": opp.trigger_score,
@@ -444,6 +514,19 @@ async def list_suppressions(request: Request):
     session = _session(request)
     try:
         return [{"id": s.id, "type": s.type, "value": s.value, "reason": s.reason} for s in session.scalars(select(Suppression)).all()]
+    finally:
+        session.close()
+
+
+@router.delete("/suppressions/{suppression_id}", status_code=204)
+async def delete_suppression(suppression_id: int, request: Request):
+    _require_write(request)
+    session = _session(request)
+    try:
+        row = session.get(Suppression, suppression_id)
+        if row is not None:
+            session.delete(row)
+            session.commit()
     finally:
         session.close()
 
