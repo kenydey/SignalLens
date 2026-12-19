@@ -3,6 +3,7 @@ from fastapi import FastAPI
 
 from signallens.config import Settings, get_settings
 from signallens.db import build_engine, check_database
+from signallens.routes import router as api_router
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -11,6 +12,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     engine = build_engine(settings.database_url)
 
     app = FastAPI(title="SignalLens API", version="0.1.0")
+    app.include_router(api_router, prefix="/api/v1")
 
     @app.get("/healthz")
     async def healthz():
