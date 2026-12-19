@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+
+# 环境与密钥（只保留模板）
+.env
+.env.*
+!.env.example
+
+# 本地数据与日志
+data/
+.data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+logs/
+*.log
+
+# 缓存与旧参考目录（私有/旧资料不入库）
+cache/
+monitoring_cache/
+monitoring_output/
+VIANT Marketing Intelligence/
+
+# 系统文件
+.DS_Store
+Thumbs.db
