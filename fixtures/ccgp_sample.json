@@ -1,0 +1,7 @@
+{
+  "provider": "ccgp",
+  "operation": "search:list_page",
+  "terms_status": "unreviewed",
+  "captured_at": "2026-12-19T00:00:00+00:00",
+  "payload": "<html><body>\n<ul class=\"vT-srch-result-list-bid\">\n<li><a href=\"http://www.ccgp.gov.cn/cggg/dfgg/zbgg/202612/t20261219_1.htm\">某市政务云平台采购项目中标公告</a><span>某市财政局 2026-12-19</span></li>\n<li><a href=\"http://www.ccgp.gov.cn/cggg/dfgg/zbgg/202612/t20261218_2.htm\">某县智慧园区项目公开招标公告</a><span>某县机关事务局 2026-12-18</span></li>\n</ul></body></html>"
+}

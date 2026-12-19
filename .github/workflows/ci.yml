@@ -18,6 +18,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
+      - name: Secret and fixture redaction scan
+        run: python apps/api/scripts/scan_secrets.py
+        shell: bash
       - name: Install API deps
         run: |
           python -m pip install --upgrade pip

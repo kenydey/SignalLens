@@ -1,0 +1,7 @@
+{
+  "provider": "google_news",
+  "operation": "search:rss",
+  "terms_status": "approved",
+  "captured_at": "2026-12-19T00:00:00+00:00",
+  "payload": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<rss version=\"2.0\"><channel><title>示例新闻</title>\n<item><title>某装备制造企业宣布新建华东工厂</title>\n<link>https://example-news.example.com/a/1001</link>\n<pubDate>Fri, 19 Dec 2026 08:00:00 GMT</pubDate>\n<description>扩建产能以满足新订单。</description></item>\n<item><title>某工业软件公司发布新一代平台</title>\n<link>https://example-news.example.com/a/1002</link>\n<pubDate>Thu, 18 Dec 2026 09:00:00 GMT</pubDate>\n<description>产品发布与客户签约。</description></item>\n</channel></rss>"
+}

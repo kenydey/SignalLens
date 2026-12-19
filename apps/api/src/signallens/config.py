@@ -41,6 +41,12 @@ class Settings(BaseSettings):
     webhook_timeout_seconds: int = 10
     webhook_max_attempts: int = 5
 
+    # 来源策略与 HTTP
+    allow_unreviewed_tier1: bool = False
+    robots_unknown_policy: str = "deny"
+    http_cache_ttl_seconds: int = 3600
+    http_min_interval_seconds: float = 0.5
+
     # 运行与导出
     run_hard_timeout_seconds: int = 3600
     export_max_rows: int = 10000

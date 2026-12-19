@@ -1,0 +1,24 @@
+{
+  "provider": "cninfo",
+  "operation": "search:announcements",
+  "terms_status": "approved",
+  "captured_at": "2026-12-19T00:00:00+00:00",
+  "payload": {
+    "announcements": [
+      {
+        "announcementTitle": "关于投资建设新生产基地的公告",
+        "secName": "示例股份",
+        "adjunctUrl": "finalpage/2026-12-19/<REDACTED_PHONE>.PDF",
+        "announcementTime": 1766102400000,
+        "announcementTypeName": "重大投资"
+      },
+      {
+        "announcementTitle": "关于签署重大合同的公告",
+        "secName": "示例科技",
+        "adjunctUrl": "finalpage/2026-12-18/<REDACTED_PHONE>.PDF",
+        "announcementTime": 1766016000000,
+        "announcementTypeName": "重大合同"
+      }
+    ]
+  }
+}
