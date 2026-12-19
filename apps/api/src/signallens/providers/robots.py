@@ -3,6 +3,9 @@ from __future__ import annotations
 
 from urllib.parse import urlparse
 
+from signallens.providers.base import ProviderError
+from signallens.providers.http_client import HttpFetcher
+
 
 def parse_robots_rules(body: str, user_agent: str = "*") -> tuple[list[str], list[str]]:
     """解析 robots.txt 的 allow/disallow 规则（返回原始模式列表）。"""
@@ -44,3 +47,20 @@ def is_path_allowed(path: str, allow: list[str], disallow: list[str]) -> bool:
 def robots_key(url: str) -> str:
     parsed = urlparse(url)
     return f"{parsed.scheme}://{parsed.netloc}/robots.txt"
+
+async def check_robots_allowed(
+    url: str,
+    fetcher: HttpFetcher,
+    *,
+    unknown_policy: str = "deny",
+    user_agent: str = "*",
+) -> bool:
+    """抓取 robots.txt 并判断路径；抓取失败按 unknown_policy 保守处理。"""
+    parsed = urlparse(url)
+    robots_url = f"{parsed.scheme}://{parsed.netloc}/robots.txt"
+    try:
+        text = await fetcher.request_text("GET", robots_url)
+    except ProviderError:
+        return unknown_policy == "allow"
+    allow, disallow = parse_robots_rules(text, user_agent=user_agent)
+    return is_path_allowed(parsed.path or "/", allow, disallow)

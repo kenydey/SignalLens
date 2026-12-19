@@ -154,7 +154,7 @@ class HttpFetcher:
                 value = response.text
                 self._cache_put(cache_key, value)
                 return value
-            except (httpx.TimeoutException, httpx.NetworkError) as exc:
+            except (httpx.TimeoutException, httpx.NetworkError, httpx.ProtocolError) as exc:
                 if attempt < self.max_retries:
                     attempt += 1
                     await asyncio.sleep(2 ** attempt)
@@ -203,7 +203,7 @@ class HttpFetcher:
                 value = response.json()
                 self._cache_put(cache_key, value)
                 return value
-            except (httpx.TimeoutException, httpx.NetworkError) as exc:
+            except (httpx.TimeoutException, httpx.NetworkError, httpx.ProtocolError) as exc:
                 if attempt < self.max_retries:
                     attempt += 1
                     await asyncio.sleep(2 ** attempt)

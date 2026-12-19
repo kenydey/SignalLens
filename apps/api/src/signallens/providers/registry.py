@@ -1,7 +1,8 @@
-"""Provider 注册表：内置实现 + entry point 自定义适配器。"""
+"""Provider 注册表：内置实现 + entry point 自定义适配器 + 运行预算。"""
 from __future__ import annotations
 
 from collections.abc import Callable
+from dataclasses import dataclass
 from typing import Any
 
 from signallens.providers.base import (
@@ -19,6 +20,40 @@ from signallens.providers.google_news import GoogleNewsProvider
 from signallens.providers.search_providers import BraveProvider, ExaProvider, TavilyProvider
 from signallens.providers.sec_edgar import SecEdgarProvider
 from signallens.providers.source_policy import SourcePolicyRegistry
+
+
+@dataclass
+class ProviderBudget:
+    """单次 run 的调用预算：查询数与结果数上限，防止超支。"""
+
+    max_queries: int = 8
+    max_results: int = 64
+    used_queries: int = 0
+    used_results: int = 0
+    _hits_cut: int = 0
+
+    def can_query(self) -> bool:
+        return self.used_queries < self.max_queries and self.used_results < self.max_results
+
+    def record_query(self) -> None:
+        self.used_queries += 1
+
+    def cap_results(self, hits: list) -> list:
+        remaining = self.max_results - self.used_results
+        kept = hits[:remaining]
+        self._hits_cut = len(hits) - len(kept)
+        self.used_results += len(kept)
+        return kept
+
+    def summary(self) -> dict:
+        return {
+            "used_queries": self.used_queries,
+            "used_results": self.used_results,
+            "max_queries": self.max_queries,
+            "max_results": self.max_results,
+            "hits_cut": self._hits_cut,
+        }
+
 
 REGISTRY: dict[str, Provider] = {
     "cninfo": CninfoProvider(),
@@ -58,20 +93,30 @@ def load_entry_point_providers(group: str = "signallens.search_providers") -> in
 async def run_search(
     name: str, query: str, ctx: RunContext, settings: Any,
     policies: SourcePolicyRegistry | None = None,
+    budget: ProviderBudget | None = None,
 ) -> list[SearchHit]:
     """按来源策略门禁执行搜索；Tier-1 降级不抛出，Tier-0 失败向上抛。"""
     policies = policies or SourcePolicyRegistry()
     provider = REGISTRY[name]
+    if budget is not None and not budget.can_query():
+        ctx.warn(name, "预算耗尽：本轮不再发起查询")
+        return []
     if not policies.allowed(name, settings):
         reason = policies.deny_reason(name, settings)
         if provider.tier == "tier1":
             ctx.warn(name, f"降级：{reason}")
             return []
         raise ProviderError(name, reason, code="provider_disabled")
+    if budget is not None:
+        budget.record_query()
     try:
-        return await provider.search(query, ctx, settings)
-    except ProviderWarning as warning:
+        hits = await provider.search(query, ctx, settings)
+    except (ProviderWarning, ProviderError) as exc:
         if provider.tier == "tier1":
-            ctx.warn(name, f"降级：{warning.reason}")
+            reason = exc.reason if isinstance(exc, ProviderWarning) else str(exc)
+            ctx.warn(name, f"降级：{reason}")
             return []
         raise
+    if budget is not None:
+        return budget.cap_results(hits)
+    return hits

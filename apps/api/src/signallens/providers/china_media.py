@@ -5,7 +5,16 @@ import json
 from pathlib import Path
 from typing import Any
 
-from signallens.providers.base import Provider, ProviderWarning, RunContext, SearchHit
+import feedparser
+
+from signallens.providers.base import (
+    Provider,
+    ProviderError,
+    ProviderWarning,
+    RunContext,
+    SearchHit,
+)
+from signallens.providers.http_client import HttpFetcher
 
 
 class ChinaMediaProvider(Provider):
@@ -24,4 +33,34 @@ class ChinaMediaProvider(Provider):
         entries = [e for e in self.load_entries() if e.get("terms_status") == "approved"]
         if not entries:
             raise ProviderWarning(self.name, "allowlist 为空或没有已审核条目")
-        raise ProviderWarning(self.name, "抓取实现待逐站接入（阶段 3 后续）")
+        fetcher = HttpFetcher(
+            self.name,
+            cache_dir=settings.data_dir / "cache" / self.name,
+            cache_ttl=settings.http_cache_ttl_seconds,
+            min_interval=settings.http_min_interval_seconds,
+            robots_policy=settings.robots_unknown_policy,
+        )
+        hits: list[SearchHit] = []
+        try:
+            for entry in entries:
+                if entry.get("kind") != "rss":
+                    ctx.warn(self.name, f"跳过非 RSS 条目（待逐站接入）: {entry.get('name')}")
+                    continue
+                try:
+                    text = await fetcher.request_text("GET", entry["url"])
+                except ProviderError as exc:
+                    ctx.warn(self.name, f"条目失败跳过: {entry.get('name')} {exc}")
+                    continue
+                feed = feedparser.parse(text)
+                for item in feed.entries[:settings.search_max_results_per_query]:
+                    hits.append(
+                        SearchHit(
+                            provider=self.name, query=query, rank=len(hits) + 1,
+                            title=item.get("title", ""), url=item.get("link", ""),
+                            snippet=item.get("summary", ""), locale="zh-CN",
+                            raw={"entry": entry.get("name", "")},
+                        )
+                    )
+            return hits
+        finally:
+            await fetcher.aclose()

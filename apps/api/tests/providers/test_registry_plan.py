@@ -1,7 +1,9 @@
 """registry 门禁与 QueryPlan 测试。"""
 import asyncio
 
+import httpx
 import pytest
+import respx
 
 from signallens.config import Settings
 from signallens.providers.base import ProviderError, RunContext
@@ -34,7 +36,9 @@ def test_tier1_ccgp_degrades_without_blocking(tmp_path):
 def test_tier1_allowed_when_reviewed(tmp_path):
     settings = Settings(http_min_interval_seconds=0, data_dir=tmp_path, allow_unreviewed_tier1=True)
     ctx = RunContext()
-    hits = asyncio.run(run_search("ccgp", "服务器采购", ctx, settings))
+    with respx.mock:
+        respx.get("http://search.ccgp.gov.cn/bxsearch").mock(return_value=httpx.Response(500))
+        hits = asyncio.run(run_search("ccgp", "服务器采购", ctx, settings))
     assert hits == []
     assert ctx.warnings
 

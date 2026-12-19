@@ -8,6 +8,7 @@ from typing import Any
 
 from signallens.providers.base import FetchedDocument, Provider, ProviderError, RunContext
 from signallens.providers.http_client import HttpFetcher
+from signallens.providers.robots import check_robots_allowed
 
 TECH_FINGERPRINTS: dict[str, list[str]] = {
     "wordpress": ["wp-content", "wp-includes"],
@@ -39,6 +40,9 @@ class CompanySiteProvider(Provider):
             robots_policy=settings.robots_unknown_policy,
         )
         try:
+            allowed = await check_robots_allowed(url, fetcher, unknown_policy=settings.robots_unknown_policy)
+            if not allowed:
+                raise ProviderError(self.name, f"robots 不允许抓取: {url}", code="robots_blocked")
             text = await fetcher.request_text("GET", url)
         finally:
             await fetcher.aclose()
