@@ -1,0 +1,232 @@
+"""run 管线：provider → 文档 → 实体/证据 → 信号 → 门禁/评分 → 商机。"""
+from __future__ import annotations
+
+import asyncio
+from datetime import UTC, datetime, timedelta
+from typing import Any
+
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from signallens.contacts import extract_contact_points, filter_suppressed_points
+from signallens.db import build_engine, build_session_factory
+from signallens.entities import record_unresolved_lead, resolve_or_create_company
+from signallens.events import EVENT_COMPLETED, EVENT_FAILED, EVENT_STAGE_CHANGED, append_event
+from signallens.evidence_store import EvidenceStore, canonical_domain
+from signallens.icp import evaluate_hard_gates
+from signallens.llm import rule_explanation
+from signallens.models import (
+    CompanyIndustry,
+    Contact,
+    ContactPoint,
+    ICPProfile,
+    Opportunity,
+    OpportunityEvidence,
+    SearchRun,
+    Signal,
+    SignalEvidence,
+    Suppression,
+)
+from signallens.providers.base import FetchedDocument, RunContext
+from signallens.providers.fixture_provider import FixtureProvider
+from signallens.providers.queryplan import build_query_plan
+from signallens.providers.registry import ProviderBudget, run_search
+from signallens.scoring import buying_stage, compute_scores
+from signallens.signals import (
+    TYPE_PATTERNS,
+    JobSignalExtractor,
+    SignalDraft,
+    detect_keyword_signals,
+)
+
+
+def _deadline_exceeded(started_at: datetime, timeout_seconds: int) -> bool:
+    return datetime.now(UTC) - started_at > timedelta(seconds=timeout_seconds)
+
+
+def _icp_dict(profile: ICPProfile) -> dict[str, Any]:
+    return {
+        "name": profile.name,
+        "keywords": profile.keywords or [],
+        "signal_types": profile.signal_types or [],
+        "time_window_days": profile.time_window_days,
+        "industry_filter": profile.industry_filter or {},
+        "exclusions": profile.exclusions or {},
+        "seed_domains": profile.seed_domains or [],
+    }
+
+
+def _signals_for_doc(doc: FetchedDocument, enabled_types: list[str]) -> list[SignalDraft]:
+    drafts = list(detect_keyword_signals(doc, enabled_types))
+    drafts.extend(JobSignalExtractor().extract(doc))
+    return drafts
+
+
+def process_document(
+    session: Session, doc: FetchedDocument, run: SearchRun, icp: dict[str, Any], settings: Any,
+) -> None:
+    """实体解析 → 证据落库 → 信号 → 门禁/评分 → 商机（无证据不产出）。"""
+    domain = doc.metadata.get("domain") or canonical_domain(doc.source_url)
+    company, _created = resolve_or_create_company(session, doc.author_publisher or doc.title or "未知公司", domain)
+    store = EvidenceStore(session, run.id)
+    evidence, _reused = store.store(doc, company_id=company.id)
+    doc.metadata["evidence_id"] = evidence.id
+    drafts = _signals_for_doc(doc, icp["signal_types"] or list(TYPE_PATTERNS.keys()))
+    # 行业归属来自文档元数据（有来源才写，不猜）
+    industry_meta = doc.metadata.get("industry_code")
+    industries: list[tuple[str, str]] = []
+    if industry_meta and industry_meta.get("scheme") and industry_meta.get("code"):
+        existing_ci = session.scalar(
+            select(CompanyIndustry).where(
+                CompanyIndustry.company_id == company.id,
+                CompanyIndustry.scheme == industry_meta["scheme"],
+                CompanyIndustry.code == industry_meta["code"],
+            )
+        )
+        if existing_ci is None:
+            session.add(
+                CompanyIndustry(
+                    company_id=company.id, scheme=industry_meta["scheme"], code=industry_meta["code"],
+                    source=doc.source_url, is_primary=True,
+                )
+            )
+        industries.append((industry_meta["scheme"], industry_meta["code"]))
+    suppressed = bool(
+        session.query(Suppression)
+        .filter(Suppression.type == "domain", Suppression.value == company.canonical_domain)
+        .first()
+    )
+    gate = evaluate_hard_gates(session, company, industries, drafts, icp, now=datetime.now(UTC), suppressed=suppressed)
+    if not gate.passed:
+        record_unresolved_lead(
+            session, run.id, source_url=doc.source_url, title=doc.title,
+            reason=gate.reason_text[:120], payload={"signal_types": sorted({d.signal_type for d in drafts})},
+        )
+        return
+    signal_rows: list[Signal] = []
+    for draft in drafts:
+        row = Signal(
+            company_id=company.id, run_id=run.id, signal_type=draft.signal_type,
+            published_at=draft.published_at, attributes=draft.attributes, strength=draft.strength,
+        )
+        session.add(row)
+        session.flush()
+        session.add(SignalEvidence(signal_id=row.id, evidence_id=evidence.id, quote=draft.quote[:500]))
+        signal_rows.append(row)
+    fit_conditions = {"industry": "match" if industries else "unknown"}
+    mask = {st: (st in {d.signal_type for d in drafts}) for st in (icp["signal_types"] or [])}
+    score = compute_scores(
+        signals=drafts, icp=icp, fit_conditions=fit_conditions,
+        source_quality=0.7, corroboration=0.5, now=datetime.now(UTC), requested_mask=mask or None,
+    )
+    stage = buying_stage(drafts, now=datetime.now(UTC))
+    explanation = rule_explanation(company.name, drafts, stage)
+    opportunity = Opportunity(
+        company_id=company.id, run_id=run.id,
+        total_score=score.total, fit_score=score.fit, trigger_score=score.trigger,
+        confidence=score.confidence, score_version=score.score_version,
+        partial_score=score.partial_score, buying_stage=stage,
+        rationale=explanation["rationale"], generated_by="rules",
+        recommended_next_action=explanation["recommended_next_action"],
+    )
+    session.add(opportunity)
+    session.flush()
+    session.add(OpportunityEvidence(opportunity_id=opportunity.id, evidence_id=evidence.id))
+    from signallens.webhook import deliver_webhook
+
+    deliver_webhook(session, settings, opportunity)
+    points = extract_contact_points(doc)
+    suppressed_keys = {s.value for s in session.query(Suppression).all() if s.type in ("email", "phone")}
+    points = filter_suppressed_points(points, suppressed_keys)
+    contact_id = None
+    contact_name = doc.metadata.get("contact_name")
+    if points and contact_name:
+        contact = Contact(
+            company_id=company.id, name=contact_name, title=doc.metadata.get("contact_title"),
+            source_url=doc.source_url, fetched_at=doc.fetched_at, evidence_id=evidence.id,
+            verification="fixture" if run.mode == "fixture" else "unverified",
+        )
+        session.add(contact)
+        session.flush()
+        contact_id = contact.id
+    for point in points:
+        session.add(
+            ContactPoint(
+                contact_id=contact_id, company_id=company.id, kind=point.kind, value=point.value,
+                normalized=point.normalized, scope="contact", source_url=point.source_url,
+                fetched_at=point.fetched_at, evidence_id=evidence.id,
+            )
+        )
+
+
+async def _run_providers(settings: Any, icp: dict[str, Any], ctx: RunContext, budget: ProviderBudget):
+    plan = build_query_plan(
+        icp["keywords"] or ["扩产"], run_kind="discovery",
+        provider_order=["cninfo", "google_news", "sec_edgar", "ccgp", "china_media", "tavily", "brave", "exa"],
+        max_queries=settings.search_max_queries_per_run,
+    )
+    hits = []
+    for step in plan.steps:
+        hits.extend(await run_search(step.provider, step.query, ctx, settings, budget=budget))
+    return hits
+
+
+def execute_run(settings: Any, run_id: int) -> None:
+    """worker 入口：推进一个 run 到终态。"""
+    engine = build_engine(settings.database_url)
+    factory = build_session_factory(engine)
+    with factory() as session:
+        run = session.get(SearchRun, run_id)
+        if run is None:
+            return
+        profile = session.get(ICPProfile, run.icp_profile_id)
+        icp = _icp_dict(profile) if profile else {}
+        run.status = "running"
+        run.started_at = datetime.now(UTC)
+        session.commit()
+    started = datetime.now(UTC)
+    try:
+        with factory() as session:
+            append_event(session, run_id, EVENT_STAGE_CHANGED, {"stage": "collect"}, flush=False)
+            run = session.get(SearchRun, run_id)
+            run.stage = "collect"
+            session.commit()
+        with factory() as session:
+            run = session.get(SearchRun, run_id)
+            ctx = RunContext()
+            if run.mode == "fixture":
+                docs = FixtureProvider().documents()
+            else:
+                budget = ProviderBudget(max_queries=settings.search_max_queries_per_run, max_results=64)
+                asyncio.run(_run_providers(settings, icp, ctx, budget))
+                # live 首版：搜索命中只做发现，原文抓取与实体核验在后续轮次接入
+                docs = []
+            for warning in ctx.warnings:
+                append_event(session, run_id, "provider_warning", warning, flush=False)
+            for doc in docs:
+                if _deadline_exceeded(started, settings.run_hard_timeout_seconds):
+                    raise TimeoutError("run deadline exceeded")
+                process_document(session, doc, run, icp, settings)
+            run.stage = "scored"
+            run.status = "completed"
+            run.finished_at = datetime.now(UTC)
+            run.counts = {"opportunities": session.query(Opportunity).filter(Opportunity.run_id == run_id).count()}
+            append_event(session, run_id, EVENT_COMPLETED, {"counts": run.counts}, flush=False)
+            session.commit()
+    except TimeoutError:
+        with factory() as session:
+            run = session.get(SearchRun, run_id)
+            run.status = "failed"
+            run.error_code = "timeout"
+            run.finished_at = datetime.now(UTC)
+            append_event(session, run_id, EVENT_FAILED, {"error_code": "timeout"}, flush=False)
+            session.commit()
+    except Exception as exc:  # noqa: BLE001 - 管线错误如实落库，不产出半成品商机
+        with factory() as session:
+            run = session.get(SearchRun, run_id)
+            run.status = "failed"
+            run.error_code = "pipeline_error"
+            run.finished_at = datetime.now(UTC)
+            run.warnings = [*run.warnings, str(exc)[:300]]
+            append_event(session, run_id, EVENT_FAILED, {"error": str(exc)[:300]}, flush=False)
+            session.commit()

@@ -50,6 +50,7 @@ class Settings(BaseSettings):
     # 运行与导出
     run_hard_timeout_seconds: int = 3600
     export_max_rows: int = 10000
+    start_background_workers: bool = True
 
 
 @lru_cache

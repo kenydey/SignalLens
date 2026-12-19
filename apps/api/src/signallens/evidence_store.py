@@ -44,6 +44,8 @@ def normalize_url(url: str) -> str:
 def canonical_domain(url: str) -> str | None:
     """用 public suffix 规则取注册域；取不到返回 None（不进入商机）。"""
     parsed = urlparse(url)
+    if not parsed.scheme:
+        parsed = urlparse("https://" + url)
     host = parsed.hostname or ""
     try:
         ascii_host = host.encode("idna").decode("ascii")

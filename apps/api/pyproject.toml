@@ -20,7 +20,8 @@ dependencies = [
   "tldextract>=5.1",
   "phonenumbers>=8.13",
   "xlsxwriter>=3.2",
-  "python-dateutil>=2.9"
+  "python-dateutil>=2.9",
+  "croniter>=2.0"
 ]
 
 [project.optional-dependencies]

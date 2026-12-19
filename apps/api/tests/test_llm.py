@@ -16,6 +16,8 @@ from signallens.llm import (
 )
 from signallens.models import Evidence
 from signallens.signals import SignalDraft
+
+
 def _evidence(text: str) -> Evidence:
     return Evidence(
         provider="demo", source_url="https://e.example/x", fetched_at=datetime(2026, 12, 19, tzinfo=UTC),

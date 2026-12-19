@@ -11,6 +11,8 @@ if [ ! -d apps/api/.venv ]; then
   apps/api/.venv/bin/python -m pip install -e "apps/api[dev]"
 fi
 
+(cd apps/api && .venv/bin/python -m alembic upgrade head)
+
 if [ ! -d apps/web/node_modules ]; then
   (cd apps/web && npm install)
 fi

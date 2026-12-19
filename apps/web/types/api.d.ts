@@ -4,6 +4,23 @@
  */
 
 export interface paths {
+    "/api/v1/bootstrap": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Bootstrap */
+        get: operations["bootstrap_api_v1_bootstrap_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/companies/{company_id}/timeline": {
         parameters: {
             query?: never;
@@ -266,10 +283,131 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** ExclusionsIn */
+        ExclusionsIn: {
+            /** Domains */
+            domains?: string[];
+            /** Keywords */
+            keywords?: string[];
+        };
+        /** FeedbackCreate */
+        FeedbackCreate: {
+            /**
+             * Comment
+             * @default
+             */
+            comment: string;
+            /** Label */
+            label: string;
+            /** Opportunity Id */
+            opportunity_id: number;
+        };
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
+        };
+        /** IndustryFilterIn */
+        IndustryFilterIn: {
+            /** Exclude */
+            exclude?: string[];
+            /** Include */
+            include?: string[];
+            /**
+             * Include Descendants
+             * @default true
+             */
+            include_descendants: boolean;
+            /** Scheme */
+            scheme: string;
+            /** Version */
+            version: string;
+        };
+        /** RunCreate */
+        RunCreate: {
+            /** Countries */
+            countries?: string[];
+            exclusions?: components["schemas"]["ExclusionsIn"];
+            industry_filter?: components["schemas"]["IndustryFilterIn"] | null;
+            /** Keywords */
+            keywords?: string[];
+            /**
+             * Mode
+             * @default live
+             * @enum {string}
+             */
+            mode: "live" | "fixture";
+            /** Name */
+            name: string;
+            /**
+             * Offer
+             * @default
+             */
+            offer: string;
+            /** Seed Domains */
+            seed_domains?: string[];
+            /** Signal Types */
+            signal_types?: string[];
+            /**
+             * Time Window Days
+             * @default 30
+             */
+            time_window_days: number;
+        };
+        /** ScheduleCreate */
+        ScheduleCreate: {
+            /** Cron */
+            cron?: string | null;
+            icp: components["schemas"]["RunCreate"];
+            /** Interval Seconds */
+            interval_seconds?: number | null;
+            /**
+             * Misfire Policy
+             * @default run_once
+             */
+            misfire_policy: string;
+            /**
+             * Mode
+             * @default live
+             * @enum {string}
+             */
+            mode: "live" | "fixture";
+            /** Name */
+            name: string;
+            /**
+             * Overlap Policy
+             * @default skip
+             */
+            overlap_policy: string;
+            /**
+             * Timezone
+             * @default Asia/Shanghai
+             */
+            timezone: string;
+        };
+        /** SchedulePatch */
+        SchedulePatch: {
+            /** Cron */
+            cron?: string | null;
+            /** Enabled */
+            enabled?: boolean | null;
+            /** Next Run At */
+            next_run_at?: string | null;
+        };
+        /** SuppressionCreate */
+        SuppressionCreate: {
+            /**
+             * Reason
+             * @default
+             */
+            reason: string;
+            /**
+             * Type
+             * @enum {string}
+             */
+            type: "domain" | "email" | "phone";
+            /** Value */
+            value: string;
         };
         /** ValidationError */
         ValidationError: {
@@ -293,6 +431,26 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    bootstrap_api_v1_bootstrap_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+        };
+    };
     company_timeline_api_v1_companies__company_id__timeline_get: {
         parameters: {
             query?: never;
@@ -331,22 +489,40 @@ export interface operations {
             path?: never;
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FeedbackCreate"];
+            };
+        };
         responses: {
             /** @description Successful Response */
-            200: {
+            201: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
     };
     list_opportunities_api_v1_opportunities_get: {
         parameters: {
-            query?: never;
+            query?: {
+                run_id?: number | null;
+                q?: string | null;
+                cursor?: number;
+                limit?: number;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -360,13 +536,25 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
     };
     export_csv_api_v1_opportunities_csv_get: {
         parameters: {
-            query?: never;
+            query?: {
+                run_id?: number | null;
+                truncate?: boolean;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -382,11 +570,23 @@ export interface operations {
                     "application/json": unknown;
                 };
             };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
         };
     };
     export_xlsx_api_v1_opportunities_xlsx_get: {
         parameters: {
-            query?: never;
+            query?: {
+                run_id?: number | null;
+                truncate?: boolean;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -400,6 +600,15 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -442,15 +651,28 @@ export interface operations {
             path?: never;
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RunCreate"];
+            };
+        };
         responses: {
             /** @description Successful Response */
-            200: {
+            202: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -488,7 +710,9 @@ export interface operations {
     };
     compliance_pack_api_v1_runs__run_id__compliance_pack_get: {
         parameters: {
-            query?: never;
+            query?: {
+                truncate?: boolean;
+            };
             header?: never;
             path: {
                 run_id: number;
@@ -575,15 +799,28 @@ export interface operations {
             path?: never;
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ScheduleCreate"];
+            };
+        };
         responses: {
             /** @description Successful Response */
-            200: {
+            201: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -600,13 +837,11 @@ export interface operations {
         requestBody?: never;
         responses: {
             /** @description Successful Response */
-            200: {
+            204: {
                 headers: {
                     [name: string]: unknown;
                 };
-                content: {
-                    "application/json": unknown;
-                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {
@@ -628,7 +863,11 @@ export interface operations {
             };
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SchedulePatch"];
+            };
+        };
         responses: {
             /** @description Successful Response */
             200: {
@@ -677,15 +916,28 @@ export interface operations {
             path?: never;
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SuppressionCreate"];
+            };
+        };
         responses: {
             /** @description Successful Response */
-            200: {
+            201: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
