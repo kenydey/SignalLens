@@ -351,3 +351,26 @@ class ProviderAttempt(TimestampMixin, Base):
     cost_estimate: Mapped[float | None] = mapped_column(nullable=True)
     cached: Mapped[bool] = mapped_column(Boolean, default=False)
     early_stop_reason: Mapped[str] = mapped_column(Text, default="")
+
+
+class UnresolvedLead(TimestampMixin, Base):
+    __tablename__ = "unresolved_leads"
+    __table_args__ = (Index("ix_unresolved_leads_run", "run_id"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    run_id: Mapped[int] = mapped_column(ForeignKey("search_runs.id"), nullable=False)
+    source_url: Mapped[str] = mapped_column(Text, default="")
+    title: Mapped[str] = mapped_column(Text, default="")
+    reason: Mapped[str] = mapped_column(String(120), default="")
+    raw_payload: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+    status: Mapped[str] = mapped_column(String(24), default="unresolved")
+
+
+class CompanyMerge(TimestampMixin, Base):
+    __tablename__ = "company_merges"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    from_company_id: Mapped[int] = mapped_column(ForeignKey("companies.id"), nullable=False)
+    to_company_id: Mapped[int] = mapped_column(ForeignKey("companies.id"), nullable=False)
+    rule: Mapped[str] = mapped_column(String(80), nullable=False)
+    note: Mapped[str] = mapped_column(Text, default="")
