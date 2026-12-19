@@ -1,0 +1,227 @@
+{
+  "scheme": "GBT_4754_2017_XG1",
+  "version": "GBT_4754_2017_XG1",
+  "source_url": "https://www.stats.gov.cn/xxgk/tjbzhzd/gjtjbz/201905/t20190521_1758938.html",
+  "retrieved_at": "2026-12-19T00:00:00Z",
+  "is_complete": false,
+  "coverage_note": "种子数据：门类 A–T + 制造业 C 的示例大类/中类；完整结构待官方全量导入。",
+  "codes": [
+    {
+      "code": "A",
+      "name_zh": "农、林、牧、渔业",
+      "name_en": "Agriculture, forestry and fishing",
+      "level": "section",
+      "parent_code": null
+    },
+    {
+      "code": "B",
+      "name_zh": "采矿业",
+      "name_en": "Mining and quarrying",
+      "level": "section",
+      "parent_code": null
+    },
+    {
+      "code": "C",
+      "name_zh": "制造业",
+      "name_en": "Manufacturing",
+      "level": "section",
+      "parent_code": null
+    },
+    {
+      "code": "D",
+      "name_zh": "电力、热力、燃气及水生产和供应业",
+      "name_en": "Electricity, heat, gas and water supply",
+      "level": "section",
+      "parent_code": null
+    },
+    {
+      "code": "E",
+      "name_zh": "建筑业",
+      "name_en": "Construction",
+      "level": "section",
+      "parent_code": null
+    },
+    {
+      "code": "F",
+      "name_zh": "批发和零售业",
+      "name_en": "Wholesale and retail trade",
+      "level": "section",
+      "parent_code": null
+    },
+    {
+      "code": "G",
+      "name_zh": "交通运输、仓储和邮政业",
+      "name_en": "Transport, storage and postal services",
+      "level": "section",
+      "parent_code": null
+    },
+    {
+      "code": "H",
+      "name_zh": "住宿和餐饮业",
+      "name_en": "Accommodation and food service activities",
+      "level": "section",
+      "parent_code": null
+    },
+    {
+      "code": "I",
+      "name_zh": "信息传输、软件和信息技术服务业",
+      "name_en": "Information transmission, software and IT services",
+      "level": "section",
+      "parent_code": null
+    },
+    {
+      "code": "J",
+      "name_zh": "金融业",
+      "name_en": "Financial activities",
+      "level": "section",
+      "parent_code": null
+    },
+    {
+      "code": "K",
+      "name_zh": "房地产业",
+      "name_en": "Real estate activities",
+      "level": "section",
+      "parent_code": null
+    },
+    {
+      "code": "L",
+      "name_zh": "租赁和商务服务业",
+      "name_en": "Leasing and business services",
+      "level": "section",
+      "parent_code": null
+    },
+    {
+      "code": "M",
+      "name_zh": "科学研究和技术服务业",
+      "name_en": "Scientific research and technical services",
+      "level": "section",
+      "parent_code": null
+    },
+    {
+      "code": "N",
+      "name_zh": "水利、环境和公共设施管理业",
+      "name_en": "Water, environment and public facilities management",
+      "level": "section",
+      "parent_code": null
+    },
+    {
+      "code": "O",
+      "name_zh": "居民服务、修理和其他服务业",
+      "name_en": "Resident services, repair and other services",
+      "level": "section",
+      "parent_code": null
+    },
+    {
+      "code": "P",
+      "name_zh": "教育",
+      "name_en": "Education",
+      "level": "section",
+      "parent_code": null
+    },
+    {
+      "code": "Q",
+      "name_zh": "卫生和社会工作",
+      "name_en": "Health and social work",
+      "level": "section",
+      "parent_code": null
+    },
+    {
+      "code": "R",
+      "name_zh": "文化、体育和娱乐业",
+      "name_en": "Culture, sports and entertainment",
+      "level": "section",
+      "parent_code": null
+    },
+    {
+      "code": "S",
+      "name_zh": "公共管理、社会保障和社会组织",
+      "name_en": "Public administration, social security and social organisations",
+      "level": "section",
+      "parent_code": null
+    },
+    {
+      "code": "T",
+      "name_zh": "国际组织",
+      "name_en": "International organisations",
+      "level": "section",
+      "parent_code": null
+    },
+    {
+      "code": "34",
+      "name_zh": "通用设备制造业",
+      "name_en": "Manufacture of general purpose machinery",
+      "level": "division",
+      "parent_code": "C"
+    },
+    {
+      "code": "35",
+      "name_zh": "专用设备制造业",
+      "name_en": "Manufacture of special purpose machinery",
+      "level": "division",
+      "parent_code": "C"
+    },
+    {
+      "code": "36",
+      "name_zh": "汽车制造业",
+      "name_en": "Manufacture of motor vehicles",
+      "level": "division",
+      "parent_code": "C"
+    },
+    {
+      "code": "38",
+      "name_zh": "电气机械和器材制造业",
+      "name_en": "Manufacture of electrical machinery and apparatus",
+      "level": "division",
+      "parent_code": "C"
+    },
+    {
+      "code": "39",
+      "name_zh": "计算机、通信和其他电子设备制造业",
+      "name_en": "Manufacture of computers, communication and other electronic equipment",
+      "level": "division",
+      "parent_code": "C"
+    },
+    {
+      "code": "40",
+      "name_zh": "仪器仪表制造业",
+      "name_en": "Manufacture of instruments and apparatus",
+      "level": "division",
+      "parent_code": "C"
+    },
+    {
+      "code": "342",
+      "name_zh": "金属加工机械制造",
+      "name_en": "Manufacture of metalworking machinery",
+      "level": "group",
+      "parent_code": "34"
+    },
+    {
+      "code": "343",
+      "name_zh": "物料搬运设备制造",
+      "name_en": "Manufacture of material handling equipment",
+      "level": "group",
+      "parent_code": "34"
+    },
+    {
+      "code": "344",
+      "name_zh": "泵、阀门、压缩机及类似机械制造",
+      "name_en": "Manufacture of pumps, valves, compressors and similar machinery",
+      "level": "group",
+      "parent_code": "34"
+    },
+    {
+      "code": "345",
+      "name_zh": "轴承、齿轮和传动部件制造",
+      "name_en": "Manufacture of bearings, gears and transmission components",
+      "level": "group",
+      "parent_code": "34"
+    },
+    {
+      "code": "348",
+      "name_zh": "通用零部件制造",
+      "name_en": "Manufacture of general components",
+      "level": "group",
+      "parent_code": "34"
+    }
+  ]
+}

@@ -6,6 +6,7 @@ from sqlalchemy import engine_from_config, pool
 
 from signallens.config import get_settings
 from signallens.db import Base
+from signallens import models  # noqa: F401  (register metadata)
 
 config = context.config
 

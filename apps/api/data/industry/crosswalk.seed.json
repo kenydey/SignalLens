@@ -1,0 +1,175 @@
+{
+  "source_url": "https://unstats.un.org/unsd/classifications/Econ/isic",
+  "retrieved_at": "2026-12-19T00:00:00Z",
+  "note": "section 级种子 crosswalk，部分映射已标注；细分级 crosswalk 待官方对照表。",
+  "mappings": [
+    {
+      "from_scheme": "GBT_4754_2017_XG1",
+      "from_code": "A",
+      "to_scheme": "ISIC_REV5",
+      "to_code": "A",
+      "is_partial": false,
+      "note": "section 级直映射"
+    },
+    {
+      "from_scheme": "GBT_4754_2017_XG1",
+      "from_code": "B",
+      "to_scheme": "ISIC_REV5",
+      "to_code": "B",
+      "is_partial": false,
+      "note": "section 级直映射"
+    },
+    {
+      "from_scheme": "GBT_4754_2017_XG1",
+      "from_code": "C",
+      "to_scheme": "ISIC_REV5",
+      "to_code": "C",
+      "is_partial": false,
+      "note": "section 级直映射"
+    },
+    {
+      "from_scheme": "GBT_4754_2017_XG1",
+      "from_code": "D",
+      "to_scheme": "ISIC_REV5",
+      "to_code": "D",
+      "is_partial": true,
+      "note": "部分映射：水的生产供应属于 ISIC E"
+    },
+    {
+      "from_scheme": "GBT_4754_2017_XG1",
+      "from_code": "E",
+      "to_scheme": "ISIC_REV5",
+      "to_code": "F",
+      "is_partial": false,
+      "note": "section 级直映射"
+    },
+    {
+      "from_scheme": "GBT_4754_2017_XG1",
+      "from_code": "F",
+      "to_scheme": "ISIC_REV5",
+      "to_code": "G",
+      "is_partial": false,
+      "note": "section 级直映射"
+    },
+    {
+      "from_scheme": "GBT_4754_2017_XG1",
+      "from_code": "G",
+      "to_scheme": "ISIC_REV5",
+      "to_code": "H",
+      "is_partial": false,
+      "note": "section 级直映射"
+    },
+    {
+      "from_scheme": "GBT_4754_2017_XG1",
+      "from_code": "H",
+      "to_scheme": "ISIC_REV5",
+      "to_code": "I",
+      "is_partial": false,
+      "note": "section 级直映射"
+    },
+    {
+      "from_scheme": "GBT_4754_2017_XG1",
+      "from_code": "I",
+      "to_scheme": "ISIC_REV5",
+      "to_code": "J",
+      "is_partial": false,
+      "note": "section 级直映射"
+    },
+    {
+      "from_scheme": "GBT_4754_2017_XG1",
+      "from_code": "J",
+      "to_scheme": "ISIC_REV5",
+      "to_code": "K",
+      "is_partial": false,
+      "note": "section 级直映射"
+    },
+    {
+      "from_scheme": "GBT_4754_2017_XG1",
+      "from_code": "K",
+      "to_scheme": "ISIC_REV5",
+      "to_code": "L",
+      "is_partial": false,
+      "note": "section 级直映射"
+    },
+    {
+      "from_scheme": "GBT_4754_2017_XG1",
+      "from_code": "L",
+      "to_scheme": "ISIC_REV5",
+      "to_code": "N",
+      "is_partial": false,
+      "note": "section 级直映射"
+    },
+    {
+      "from_scheme": "GBT_4754_2017_XG1",
+      "from_code": "M",
+      "to_scheme": "ISIC_REV5",
+      "to_code": "M",
+      "is_partial": false,
+      "note": "section 级直映射"
+    },
+    {
+      "from_scheme": "GBT_4754_2017_XG1",
+      "from_code": "N",
+      "to_scheme": "ISIC_REV5",
+      "to_code": "E",
+      "is_partial": true,
+      "note": "部分映射：公共设施管理按活动细分"
+    },
+    {
+      "from_scheme": "GBT_4754_2017_XG1",
+      "from_code": "O",
+      "to_scheme": "ISIC_REV5",
+      "to_code": "S",
+      "is_partial": true,
+      "note": "部分映射：家庭服务对应 ISIC T 的场景单独处理"
+    },
+    {
+      "from_scheme": "GBT_4754_2017_XG1",
+      "from_code": "P",
+      "to_scheme": "ISIC_REV5",
+      "to_code": "P",
+      "is_partial": false,
+      "note": "section 级直映射"
+    },
+    {
+      "from_scheme": "GBT_4754_2017_XG1",
+      "from_code": "Q",
+      "to_scheme": "ISIC_REV5",
+      "to_code": "Q",
+      "is_partial": false,
+      "note": "section 级直映射"
+    },
+    {
+      "from_scheme": "GBT_4754_2017_XG1",
+      "from_code": "R",
+      "to_scheme": "ISIC_REV5",
+      "to_code": "R",
+      "is_partial": false,
+      "note": "section 级直映射"
+    },
+    {
+      "from_scheme": "GBT_4754_2017_XG1",
+      "from_code": "S",
+      "to_scheme": "ISIC_REV5",
+      "to_code": "O",
+      "is_partial": false,
+      "note": "section 级直映射"
+    },
+    {
+      "from_scheme": "GBT_4754_2017_XG1",
+      "from_code": "T",
+      "to_scheme": "ISIC_REV5",
+      "to_code": "U",
+      "is_partial": false,
+      "note": "section 级直映射"
+    },
+    {
+      "from_scheme": "GBT_4754_2017_XG1",
+      "from_code": "D",
+      "to_scheme": "ISIC_REV5",
+      "to_code": "E",
+      "is_partial": true,
+      "note": "部分映射：水的生产供应"
+    }
+  ]
+}

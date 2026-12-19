@@ -20,9 +20,9 @@ out/
 .env.*
 !.env.example
 
-# 本地数据与日志
-data/
-.data/
+# 本地数据与日志（仅仓库根目录）
+/data/
+/.data/
 *.db
 *.db-wal
 *.db-shm
