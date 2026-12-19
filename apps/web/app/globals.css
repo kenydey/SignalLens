@@ -1,0 +1,4 @@
+:root { color-scheme: light; }
+body { margin: 0; font-family: system-ui, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+.page { max-width: 720px; margin: 0 auto; padding: 48px 24px; line-height: 1.7; }
+h1 { font-size: 28px; }
