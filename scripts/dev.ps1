@@ -19,9 +19,7 @@ try {
         Pop-Location
     }
 
-    $api = Start-Process -FilePath (Join-Path $venv "Scripts\python.exe") \
-        -ArgumentList "-m","uvicorn","signallens.main:app","--app-dir","apps/api/src","--host","127.0.0.1","--port","8000" \
-        -WorkingDirectory $root -PassThru
+    $api = Start-Process -FilePath (Join-Path $venv "Scripts\\python.exe") -ArgumentList @("-m","uvicorn","signallens.main:app","--app-dir","apps/api/src","--host","127.0.0.1","--port","8000") -WorkingDirectory $root -PassThru
     Write-Host "API: http://127.0.0.1:8000 (PID $($api.Id))"
 
     Push-Location (Join-Path $root "apps\web")

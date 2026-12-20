@@ -46,3 +46,7 @@ Thumbs.db
 test-results/
 playwright-report/
 
+
+# 私有参考目录（第三方示例，不入库）
+reference/
+
