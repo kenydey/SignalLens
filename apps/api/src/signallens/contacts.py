@@ -11,6 +11,12 @@ import phonenumbers
 from signallens.providers.base import FetchedDocument
 
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+
+# 通用/非个人业务邮箱本地部分（源自 intent-engine GENERIC_LOCAL_PARTS，MIT）：降噪开关，默认关闭
+GENERIC_LOCAL_PARTS = {
+    "info", "contact", "sales", "support", "office", "noreply", "no-reply",
+    "hello", "admin", "team", "marketing", "press", "careers", "jobs", "hr",
+}
 PHONE_RE = re.compile(r"(?<![0-9A-Za-z])(?:\+?\d{1,4}[\s-]?)?\(?\d{2,4}\)?[\s-]?\d{3,4}[\s-]?\d{4,6}(?![0-9A-Za-z])")
 TITLE_PATTERNS = ["采购", "供应链", "生产", "运营", "总经理", "副总裁", "总监", "负责人", "procurement", "supply chain", "director", "vp"]
 
@@ -37,13 +43,23 @@ class ContactPointDraft:
     evidence_id: int = 0
 
 
-def normalize_phone(value: str) -> str | None:
-    """E.164 规范化；失败返回 None（不猜测）。"""
+def normalize_phone(value: str, region: str = "CN") -> str | None:
+    """E.164 规范化（pass1）+ 重解析往返一致校验（pass2，源自 intent-engine 双通道思路，MIT）。
+
+    失败返回 None（不猜测）。
+    """
     try:
-        parsed = phonenumbers.parse(value, "CN")
+        parsed = phonenumbers.parse(value, region)
         if not phonenumbers.is_valid_number(parsed):
             return None
-        return phonenumbers.format_number(parsed, phonenumbers.PhoneNumberFormat.E164)
+        e164 = phonenumbers.format_number(parsed, phonenumbers.PhoneNumberFormat.E164)
+        # pass2：E.164 重解析后必须 is_possible + is_valid + 往返一致
+        reparsed = phonenumbers.parse(e164, None)
+        if not phonenumbers.is_possible_number(reparsed) or not phonenumbers.is_valid_number(reparsed):
+            return None
+        if phonenumbers.format_number(reparsed, phonenumbers.PhoneNumberFormat.E164) != e164:
+            return None
+        return e164
     except phonenumbers.NumberParseException:
         return None
 
@@ -61,12 +77,14 @@ def is_stale(last_verified_at: datetime | None, now: datetime | None = None, day
     return (now - last_verified_at) > timedelta(days=days)
 
 
-def extract_contact_points(doc: FetchedDocument) -> list[ContactPointDraft]:
+def extract_contact_points(doc: FetchedDocument, *, exclude_generic: bool = False) -> list[ContactPointDraft]:
     """从页面文本提取实际出现的邮箱/电话；每个点绑定该文档证据。"""
     text = doc.raw_excerpt or ""
     evidence_id = doc.metadata.get("evidence_id") or 0
     points: list[ContactPointDraft] = []
     for match in EMAIL_RE.findall(text):
+        if exclude_generic and match.split("@", 1)[0].lower() in GENERIC_LOCAL_PARTS:
+            continue
         points.append(
             ContactPointDraft(
                 kind="email", value=match, normalized=match.lower(),

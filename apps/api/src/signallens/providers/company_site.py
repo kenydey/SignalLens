@@ -10,14 +10,24 @@ from signallens.providers.base import FetchedDocument, Provider, ProviderError, 
 from signallens.providers.http_client import HttpFetcher
 from signallens.providers.robots import check_robots_allowed
 
+# 指纹合并自 SignalLens 自有 + intent-engine(MIT, Copyright 2026 Abdul Wasay) signals.py TECH_FOOTPRINTS
 TECH_FINGERPRINTS: dict[str, list[str]] = {
     "wordpress": ["wp-content", "wp-includes"],
-    "shopify": ["cdn.shopify.com", "Shopify.theme"],
-    "react": ["react.production", "react-dom", "_reactRoot"],
+    "shopify": ["cdn.shopify.com", "shopify.theme", "myshopify.com", "shopify.shop"],
+    "react": ["react.production", "react-dom", "_reactroot", "data-reactroot"],
     "vue": ["vue.js", "__vue__"],
-    "next.js": ["/_next/", "__NEXT_DATA__"],
+    "next.js": ["/_next/", "__next_data__"],
     "angular": ["ng-version"],
     "jquery": ["jquery.min.js"],
+    "salesforce": ["salesforce.com", "force.com", "salesforce-live-agent", "pardot"],
+    "hubspot": ["js.hs-scripts.com", "hubspot.com", "hs-analytics", "hsforms.net"],
+    "stripe": ["js.stripe.com", "stripe.com/v3", "checkout.stripe.com"],
+    "google-analytics": ["google-analytics.com", "googletagmanager.com", "gtag("],
+    "intercom": ["widget.intercom.io", "intercomcdn.com"],
+    "segment": ["cdn.segment.com", "analytics.js"],
+    "mailchimp": ["chimpstatic.com", "mailchimp.com"],
+    "zendesk": ["static.zdassets.com", "zendesk.com/embeddable"],
+    "hotjar": ["static.hotjar.com", "hotjar.com"],
 }
 
 TITLE_RE = re.compile(r"<title[^>]*>([\s\S]*?)</title>", re.IGNORECASE)
@@ -48,7 +58,8 @@ class CompanySiteProvider(Provider):
             await fetcher.aclose()
         title_match = TITLE_RE.search(text)
         title = title_match.group(1).strip() if title_match else url
-        detected = [name for name, patterns in TECH_FINGERPRINTS.items() if any(p in text for p in patterns)]
+        lowered = text.lower()
+        detected = [name for name, patterns in TECH_FINGERPRINTS.items() if any(p in lowered for p in patterns)]
         digest = hashlib.sha256(text.encode("utf-8")).hexdigest()
         excerpt = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", text))[:2000]
         return FetchedDocument(

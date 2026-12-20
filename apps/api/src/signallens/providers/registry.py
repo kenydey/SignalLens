@@ -17,7 +17,12 @@ from signallens.providers.china_media import ChinaMediaProvider
 from signallens.providers.cninfo import CninfoProvider
 from signallens.providers.company_site import CompanySiteProvider
 from signallens.providers.google_news import GoogleNewsProvider
-from signallens.providers.search_providers import BraveProvider, ExaProvider, TavilyProvider
+from signallens.providers.search_providers import (
+    BraveProvider,
+    DuckDuckGoHtmlProvider,
+    ExaProvider,
+    TavilyProvider,
+)
 from signallens.providers.sec_edgar import SecEdgarProvider
 from signallens.providers.source_policy import SourcePolicyRegistry
 
@@ -65,6 +70,7 @@ REGISTRY: dict[str, Provider] = {
     "tavily": TavilyProvider(),
     "brave": BraveProvider(),
     "exa": ExaProvider(),
+    "duckduckgo_html": DuckDuckGoHtmlProvider(),
 }
 
 

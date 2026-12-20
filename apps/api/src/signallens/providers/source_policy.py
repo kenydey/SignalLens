@@ -28,6 +28,10 @@ DEFAULT_POLICIES: dict[str, SourcePolicy] = {
     "sec_edgar": SourcePolicy("sec_edgar", "tier1", terms_status="approved",
                               terms_url="https://www.sec.gov/edgar"),
     "china_media": SourcePolicy("china_media", "tier1", terms_status="unreviewed"),
+    "duckduckgo_html": SourcePolicy(
+        "duckduckgo_html", "tier1", terms_status="unreviewed",
+        terms_url="https://html.duckduckgo.com/html/",
+    ),
     "tavily": SourcePolicy("tavily", "optional", requires_key=True, key_field="tavily_api_key",
                            terms_url="https://tavily.com"),
     "brave": SourcePolicy("brave", "optional", requires_key=True, key_field="brave_search_api_key",

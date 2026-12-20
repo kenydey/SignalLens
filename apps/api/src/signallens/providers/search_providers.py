@@ -1,7 +1,10 @@
-"""可选商业搜索 Provider（默认关闭、BYOK）。"""
+"""可选商业搜索 Provider（默认关闭、BYOK）+ DDG HTML 降级源。"""
 from __future__ import annotations
 
 from typing import Any
+from urllib.parse import parse_qs, urlparse
+
+from bs4 import BeautifulSoup
 
 from signallens.providers.base import Provider, RunContext, SearchHit
 from signallens.providers.http_client import HttpFetcher
@@ -107,3 +110,62 @@ class ExaProvider(Provider):
             )
             for i, item in enumerate(results)
         ]
+
+
+class DuckDuckGoHtmlProvider(Provider):
+    """DDG HTML 结果页解析（选择器源自 intent-engine scraper.py，MIT）。
+
+    Tier-1 且 terms_status=unreviewed：默认由 source_policy 禁用，仅供显式开启。
+    """
+
+    name = "duckduckgo_html"
+    tier = "tier1"
+    terms_status = "unreviewed"
+    terms_url = "https://html.duckduckgo.com/html/"
+
+    SEARCH_URL = "https://html.duckduckgo.com/html/"
+
+    @staticmethod
+    def _unpack_uddg(href: str) -> str:
+        """解 DDG 重定向包装 uddg= 参数。"""
+        if "duckduckgo.com" in href:
+            query = parse_qs(urlparse(href).query)
+            target = query.get("uddg", [""])[0]
+            if target:
+                return target
+        return href
+
+    async def search(self, query: str, ctx: RunContext, settings: Any) -> list[SearchHit]:
+        from signallens.providers.http_client import HttpFetcher
+
+        fetcher = HttpFetcher(
+            self.name,
+            cache_dir=settings.data_dir / "cache" / self.name,
+            cache_ttl=settings.http_cache_ttl_seconds,
+            min_interval=settings.http_min_interval_seconds,
+            robots_policy=settings.robots_unknown_policy,
+        )
+        try:
+            html = await fetcher.request_text("GET", self.SEARCH_URL, params={"q": query})
+        finally:
+            await fetcher.aclose()
+        soup = BeautifulSoup(html, "html.parser")
+        hits: list[SearchHit] = []
+        for rank, result in enumerate(soup.select(".result"), start=1):
+            link = result.select_one(".result__a")
+            if link is None:
+                continue
+            snippet_node = result.select_one(".result__snippet")
+            hits.append(
+                SearchHit(
+                    provider=self.name,
+                    query=query,
+                    rank=rank,
+                    title=link.get_text(strip=True),
+                    url=self._unpack_uddg(link.get("href", "")),
+                    snippet=snippet_node.get_text(strip=True) if snippet_node else "",
+                    locale="",
+                    published_at=None,
+                )
+            )
+        return hits
