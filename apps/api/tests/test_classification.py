@@ -47,9 +47,9 @@ def test_section_counts_and_versions():
             IndustryCode.version == "ISIC_REV5",
         )
     ).all()
-    assert len(base) == 20
-    assert len(isic) == 21
-    assert len(xg1) == 31  # 20 门类 + 6 大类 + 5 中类
+    assert len(base) == 1971  # 全量：20 门类 + 97 大类 + 473 中类 + 1381 小类
+    assert len(isic) == 830  # 全量：22 section + 87 division + 258 group + 463 class
+    assert len(xg1) == 31  # 种子：20 门类 + 6 大类 + 5 中类
     assert all(row.retrieved_at is not None and row.source_url for row in xg1)
 
 
@@ -59,8 +59,9 @@ def test_include_descendants_respects_version():
     known, unknown = expand_include_descendants(session, "GBT_4754_2017_XG1", "GBT_4754_2017_XG1", {"C"})
     assert unknown == set()
     assert {"C", "34", "35", "36", "38", "39", "40", "342", "343", "344", "345", "348"} <= known
+    assert "3421" not in known  # XG1 种子不含 4 级
     base_known, _ = expand_include_descendants(session, "GBT_4754_2017", "GBT_4754_2017", {"C"})
-    assert base_known == {"C"}  # 基础版只有门类，无后代
+    assert {"C", "34", "342", "3421"} <= base_known  # 全量版含四级后代
 
 
 def test_unknown_code_not_passed():

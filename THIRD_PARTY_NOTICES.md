@@ -57,3 +57,7 @@ SignalLens 借鉴/移植了以下开源项目的代码或设计。本项目自�
 - `apps/api/src/signallens/research.py`：schema 驱动多轮 orchestrator + coverage reviewer + left-join 富化模式；复用已按 AGPL 登记的 `util/identity.py`。
 - `apps/api/src/signallens/providers/contact_provider.py`：ContactProvider 协议 + capabilities 端点 + env 门控模式（猜测类能力一律禁用）。
 - `apps/api/src/signallens/llm.py` 的 `LlmRouter`：MODEL_MAP + ProviderHealth 冷却（本地 Ollama 优先）；使用已按 AGPL 登记的 `waterfall.ProviderHealth`。
+
+## 数据文件（行业字典）
+- `apps/api/data/industry/gbt4754_2017.full.json`：提取自国家标准 GB/T 4754—2017 全文（来源：浙江省统计局发布页，2026-12-20 检索），结构化提取的代码+名称表；再分发版权政策需自行确认。
+- `apps/api/data/industry/isic_rev5.full.json`：源自 UNSD 官方 ISIC Rev.5 结构 CSV（经 huggingface.co/datasets/ronnieaban/isic 镜像获取，镜像声明 cc-by-sa-4.0；原始数据版权归联合国）。本文件保留 CC-BY-SA-4.0 署名要求，详见 data/industry/DATA_LICENSES.md。

@@ -1,0 +1,5821 @@
+{
+ "scheme": "ISIC_REV5",
+ "version": "ISIC_REV5",
+ "source_url": "https://huggingface.co/datasets/ronnieaban/isic/resolve/main/ISIC_Rev_5_english.csv",
+ "source_original": "UNSD official ISIC_Rev_5_english_structure.csv",
+ "retrieved_at": "2026-12-20T00:00:00+00:00",
+ "is_complete": true,
+ "coverage_note": "全量四级结构（section/division/group/class，源自 UNSD 官方结构 CSV 镜像）；name_zh 暂沿用英文（待本地化）",
+ "codes": [
+  {
+   "code": "A",
+   "name_en": "Agriculture, forestry and fishing",
+   "name_zh": "Agriculture, forestry and fishing",
+   "level": "section",
+   "parent_code": null
+  },
+  {
+   "code": "01",
+   "name_en": "Crop and animal production, hunting and related service activities",
+   "name_zh": "Crop and animal production, hunting and related service activities",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "011",
+   "name_en": "Growing of non-perennial crops",
+   "name_zh": "Growing of non-perennial crops",
+   "level": "group",
+   "parent_code": "01"
+  },
+  {
+   "code": "0111",
+   "name_en": "Growing of cereals (except rice), leguminous crops and oil seeds",
+   "name_zh": "Growing of cereals (except rice), leguminous crops and oil seeds",
+   "level": "class",
+   "parent_code": "011"
+  },
+  {
+   "code": "0112",
+   "name_en": "Growing of rice",
+   "name_zh": "Growing of rice",
+   "level": "class",
+   "parent_code": "011"
+  },
+  {
+   "code": "0113",
+   "name_en": "Growing of vegetables and melons, roots and tubers",
+   "name_zh": "Growing of vegetables and melons, roots and tubers",
+   "level": "class",
+   "parent_code": "011"
+  },
+  {
+   "code": "0114",
+   "name_en": "Growing of sugar cane",
+   "name_zh": "Growing of sugar cane",
+   "level": "class",
+   "parent_code": "011"
+  },
+  {
+   "code": "0115",
+   "name_en": "Growing of tobacco",
+   "name_zh": "Growing of tobacco",
+   "level": "class",
+   "parent_code": "011"
+  },
+  {
+   "code": "0116",
+   "name_en": "Growing of fibre crops",
+   "name_zh": "Growing of fibre crops",
+   "level": "class",
+   "parent_code": "011"
+  },
+  {
+   "code": "0119",
+   "name_en": "Growing of other non-perennial crops",
+   "name_zh": "Growing of other non-perennial crops",
+   "level": "class",
+   "parent_code": "011"
+  },
+  {
+   "code": "012",
+   "name_en": "Growing of perennial crops",
+   "name_zh": "Growing of perennial crops",
+   "level": "group",
+   "parent_code": "01"
+  },
+  {
+   "code": "0121",
+   "name_en": "Growing of grapes",
+   "name_zh": "Growing of grapes",
+   "level": "class",
+   "parent_code": "012"
+  },
+  {
+   "code": "0122",
+   "name_en": "Growing of tropical and subtropical fruits",
+   "name_zh": "Growing of tropical and subtropical fruits",
+   "level": "class",
+   "parent_code": "012"
+  },
+  {
+   "code": "0123",
+   "name_en": "Growing of citrus fruits",
+   "name_zh": "Growing of citrus fruits",
+   "level": "class",
+   "parent_code": "012"
+  },
+  {
+   "code": "0124",
+   "name_en": "Growing of pome fruits and stone fruits",
+   "name_zh": "Growing of pome fruits and stone fruits",
+   "level": "class",
+   "parent_code": "012"
+  },
+  {
+   "code": "0125",
+   "name_en": "Growing of other tree and bush fruits and nuts",
+   "name_zh": "Growing of other tree and bush fruits and nuts",
+   "level": "class",
+   "parent_code": "012"
+  },
+  {
+   "code": "0126",
+   "name_en": "Growing of oleaginous fruits",
+   "name_zh": "Growing of oleaginous fruits",
+   "level": "class",
+   "parent_code": "012"
+  },
+  {
+   "code": "0127",
+   "name_en": "Growing of beverage crops",
+   "name_zh": "Growing of beverage crops",
+   "level": "class",
+   "parent_code": "012"
+  },
+  {
+   "code": "0128",
+   "name_en": "Growing of spices, aromatic, drug and pharmaceutical crops",
+   "name_zh": "Growing of spices, aromatic, drug and pharmaceutical crops",
+   "level": "class",
+   "parent_code": "012"
+  },
+  {
+   "code": "0129",
+   "name_en": "Growing of other perennial crops",
+   "name_zh": "Growing of other perennial crops",
+   "level": "class",
+   "parent_code": "012"
+  },
+  {
+   "code": "013",
+   "name_en": "Plant propagation",
+   "name_zh": "Plant propagation",
+   "level": "group",
+   "parent_code": "01"
+  },
+  {
+   "code": "0130",
+   "name_en": "Plant propagation",
+   "name_zh": "Plant propagation",
+   "level": "class",
+   "parent_code": "013"
+  },
+  {
+   "code": "014",
+   "name_en": "Animal production",
+   "name_zh": "Animal production",
+   "level": "group",
+   "parent_code": "01"
+  },
+  {
+   "code": "0141",
+   "name_en": "Raising of cattle and buffaloes",
+   "name_zh": "Raising of cattle and buffaloes",
+   "level": "class",
+   "parent_code": "014"
+  },
+  {
+   "code": "0142",
+   "name_en": "Raising of horses and other equines",
+   "name_zh": "Raising of horses and other equines",
+   "level": "class",
+   "parent_code": "014"
+  },
+  {
+   "code": "0143",
+   "name_en": "Raising of camels and camelids",
+   "name_zh": "Raising of camels and camelids",
+   "level": "class",
+   "parent_code": "014"
+  },
+  {
+   "code": "0144",
+   "name_en": "Raising of sheep and goats",
+   "name_zh": "Raising of sheep and goats",
+   "level": "class",
+   "parent_code": "014"
+  },
+  {
+   "code": "0145",
+   "name_en": "Raising of swine and pigs",
+   "name_zh": "Raising of swine and pigs",
+   "level": "class",
+   "parent_code": "014"
+  },
+  {
+   "code": "0146",
+   "name_en": "Raising of poultry",
+   "name_zh": "Raising of poultry",
+   "level": "class",
+   "parent_code": "014"
+  },
+  {
+   "code": "0149",
+   "name_en": "Raising of other animals",
+   "name_zh": "Raising of other animals",
+   "level": "class",
+   "parent_code": "014"
+  },
+  {
+   "code": "015",
+   "name_en": "Mixed farming",
+   "name_zh": "Mixed farming",
+   "level": "group",
+   "parent_code": "01"
+  },
+  {
+   "code": "0150",
+   "name_en": "Mixed farming",
+   "name_zh": "Mixed farming",
+   "level": "class",
+   "parent_code": "015"
+  },
+  {
+   "code": "016",
+   "name_en": "Support activities to agriculture and post-harvest crop activities",
+   "name_zh": "Support activities to agriculture and post-harvest crop activities",
+   "level": "group",
+   "parent_code": "01"
+  },
+  {
+   "code": "0161",
+   "name_en": "Support activities for crop production",
+   "name_zh": "Support activities for crop production",
+   "level": "class",
+   "parent_code": "016"
+  },
+  {
+   "code": "0162",
+   "name_en": "Support activities for animal production",
+   "name_zh": "Support activities for animal production",
+   "level": "class",
+   "parent_code": "016"
+  },
+  {
+   "code": "0163",
+   "name_en": "Post-harvest crop activities",
+   "name_zh": "Post-harvest crop activities",
+   "level": "class",
+   "parent_code": "016"
+  },
+  {
+   "code": "0164",
+   "name_en": "Seed processing for propagation",
+   "name_zh": "Seed processing for propagation",
+   "level": "class",
+   "parent_code": "016"
+  },
+  {
+   "code": "017",
+   "name_en": "Hunting, trapping and related service activities",
+   "name_zh": "Hunting, trapping and related service activities",
+   "level": "group",
+   "parent_code": "01"
+  },
+  {
+   "code": "0170",
+   "name_en": "Hunting, trapping and related service activities",
+   "name_zh": "Hunting, trapping and related service activities",
+   "level": "class",
+   "parent_code": "017"
+  },
+  {
+   "code": "02",
+   "name_en": "Forestry and logging",
+   "name_zh": "Forestry and logging",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "021",
+   "name_en": "Silviculture and other forestry activities",
+   "name_zh": "Silviculture and other forestry activities",
+   "level": "group",
+   "parent_code": "02"
+  },
+  {
+   "code": "0210",
+   "name_en": "Silviculture and other forestry activities",
+   "name_zh": "Silviculture and other forestry activities",
+   "level": "class",
+   "parent_code": "021"
+  },
+  {
+   "code": "022",
+   "name_en": "Logging",
+   "name_zh": "Logging",
+   "level": "group",
+   "parent_code": "02"
+  },
+  {
+   "code": "0220",
+   "name_en": "Logging",
+   "name_zh": "Logging",
+   "level": "class",
+   "parent_code": "022"
+  },
+  {
+   "code": "023",
+   "name_en": "Gathering of non-wood forest products",
+   "name_zh": "Gathering of non-wood forest products",
+   "level": "group",
+   "parent_code": "02"
+  },
+  {
+   "code": "0230",
+   "name_en": "Gathering of non-wood forest products",
+   "name_zh": "Gathering of non-wood forest products",
+   "level": "class",
+   "parent_code": "023"
+  },
+  {
+   "code": "024",
+   "name_en": "Support services to forestry",
+   "name_zh": "Support services to forestry",
+   "level": "group",
+   "parent_code": "02"
+  },
+  {
+   "code": "0240",
+   "name_en": "Support services to forestry",
+   "name_zh": "Support services to forestry",
+   "level": "class",
+   "parent_code": "024"
+  },
+  {
+   "code": "03",
+   "name_en": "Fishing and aquaculture",
+   "name_zh": "Fishing and aquaculture",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "031",
+   "name_en": "Fishing",
+   "name_zh": "Fishing",
+   "level": "group",
+   "parent_code": "03"
+  },
+  {
+   "code": "0311",
+   "name_en": "Marine fishing",
+   "name_zh": "Marine fishing",
+   "level": "class",
+   "parent_code": "031"
+  },
+  {
+   "code": "0312",
+   "name_en": "Freshwater fishing",
+   "name_zh": "Freshwater fishing",
+   "level": "class",
+   "parent_code": "031"
+  },
+  {
+   "code": "032",
+   "name_en": "Aquaculture",
+   "name_zh": "Aquaculture",
+   "level": "group",
+   "parent_code": "03"
+  },
+  {
+   "code": "0321",
+   "name_en": "Marine aquaculture",
+   "name_zh": "Marine aquaculture",
+   "level": "class",
+   "parent_code": "032"
+  },
+  {
+   "code": "0322",
+   "name_en": "Freshwater aquaculture",
+   "name_zh": "Freshwater aquaculture",
+   "level": "class",
+   "parent_code": "032"
+  },
+  {
+   "code": "033",
+   "name_en": "Support activities for fishing and aquaculture",
+   "name_zh": "Support activities for fishing and aquaculture",
+   "level": "group",
+   "parent_code": "03"
+  },
+  {
+   "code": "0330",
+   "name_en": "Support activities for fishing and aquaculture",
+   "name_zh": "Support activities for fishing and aquaculture",
+   "level": "class",
+   "parent_code": "033"
+  },
+  {
+   "code": "B",
+   "name_en": "Mining and quarrying",
+   "name_zh": "Mining and quarrying",
+   "level": "section",
+   "parent_code": null
+  },
+  {
+   "code": "05",
+   "name_en": "Mining of coal and lignite",
+   "name_zh": "Mining of coal and lignite",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "051",
+   "name_en": "Mining of hard coal",
+   "name_zh": "Mining of hard coal",
+   "level": "group",
+   "parent_code": "05"
+  },
+  {
+   "code": "0510",
+   "name_en": "Mining of hard coal",
+   "name_zh": "Mining of hard coal",
+   "level": "class",
+   "parent_code": "051"
+  },
+  {
+   "code": "052",
+   "name_en": "Mining of lignite",
+   "name_zh": "Mining of lignite",
+   "level": "group",
+   "parent_code": "05"
+  },
+  {
+   "code": "0520",
+   "name_en": "Mining of lignite",
+   "name_zh": "Mining of lignite",
+   "level": "class",
+   "parent_code": "052"
+  },
+  {
+   "code": "06",
+   "name_en": "Extraction of crude petroleum and natural gas",
+   "name_zh": "Extraction of crude petroleum and natural gas",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "061",
+   "name_en": "Extraction of crude petroleum",
+   "name_zh": "Extraction of crude petroleum",
+   "level": "group",
+   "parent_code": "06"
+  },
+  {
+   "code": "0610",
+   "name_en": "Extraction of crude petroleum",
+   "name_zh": "Extraction of crude petroleum",
+   "level": "class",
+   "parent_code": "061"
+  },
+  {
+   "code": "062",
+   "name_en": "Extraction of natural gas",
+   "name_zh": "Extraction of natural gas",
+   "level": "group",
+   "parent_code": "06"
+  },
+  {
+   "code": "0620",
+   "name_en": "Extraction of natural gas",
+   "name_zh": "Extraction of natural gas",
+   "level": "class",
+   "parent_code": "062"
+  },
+  {
+   "code": "07",
+   "name_en": "Mining of metal ores",
+   "name_zh": "Mining of metal ores",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "071",
+   "name_en": "Mining of iron ores",
+   "name_zh": "Mining of iron ores",
+   "level": "group",
+   "parent_code": "07"
+  },
+  {
+   "code": "0710",
+   "name_en": "Mining of iron ores",
+   "name_zh": "Mining of iron ores",
+   "level": "class",
+   "parent_code": "071"
+  },
+  {
+   "code": "072",
+   "name_en": "Mining of non-ferrous metal ores",
+   "name_zh": "Mining of non-ferrous metal ores",
+   "level": "group",
+   "parent_code": "07"
+  },
+  {
+   "code": "0721",
+   "name_en": "Mining of uranium and thorium ores",
+   "name_zh": "Mining of uranium and thorium ores",
+   "level": "class",
+   "parent_code": "072"
+  },
+  {
+   "code": "0729",
+   "name_en": "Mining of other non-ferrous metal ores",
+   "name_zh": "Mining of other non-ferrous metal ores",
+   "level": "class",
+   "parent_code": "072"
+  },
+  {
+   "code": "08",
+   "name_en": "Other mining and quarrying",
+   "name_zh": "Other mining and quarrying",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "081",
+   "name_en": "Quarrying of stone, sand and clay",
+   "name_zh": "Quarrying of stone, sand and clay",
+   "level": "group",
+   "parent_code": "08"
+  },
+  {
+   "code": "0810",
+   "name_en": "Quarrying of stone, sand and clay",
+   "name_zh": "Quarrying of stone, sand and clay",
+   "level": "class",
+   "parent_code": "081"
+  },
+  {
+   "code": "089",
+   "name_en": "Mining and quarrying n.e.c.",
+   "name_zh": "Mining and quarrying n.e.c.",
+   "level": "group",
+   "parent_code": "08"
+  },
+  {
+   "code": "0891",
+   "name_en": "Mining of chemical and fertilizer minerals",
+   "name_zh": "Mining of chemical and fertilizer minerals",
+   "level": "class",
+   "parent_code": "089"
+  },
+  {
+   "code": "0892",
+   "name_en": "Extraction of peat",
+   "name_zh": "Extraction of peat",
+   "level": "class",
+   "parent_code": "089"
+  },
+  {
+   "code": "0893",
+   "name_en": "Extraction of salt",
+   "name_zh": "Extraction of salt",
+   "level": "class",
+   "parent_code": "089"
+  },
+  {
+   "code": "0899",
+   "name_en": "Other mining and quarrying n.e.c.",
+   "name_zh": "Other mining and quarrying n.e.c.",
+   "level": "class",
+   "parent_code": "089"
+  },
+  {
+   "code": "09",
+   "name_en": "Mining support service activities",
+   "name_zh": "Mining support service activities",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "091",
+   "name_en": "Support activities for petroleum and natural gas extraction",
+   "name_zh": "Support activities for petroleum and natural gas extraction",
+   "level": "group",
+   "parent_code": "09"
+  },
+  {
+   "code": "0910",
+   "name_en": "Support activities for petroleum and natural gas extraction",
+   "name_zh": "Support activities for petroleum and natural gas extraction",
+   "level": "class",
+   "parent_code": "091"
+  },
+  {
+   "code": "099",
+   "name_en": "Support activities for other mining and quarrying",
+   "name_zh": "Support activities for other mining and quarrying",
+   "level": "group",
+   "parent_code": "09"
+  },
+  {
+   "code": "0990",
+   "name_en": "Support activities for other mining and quarrying",
+   "name_zh": "Support activities for other mining and quarrying",
+   "level": "class",
+   "parent_code": "099"
+  },
+  {
+   "code": "C",
+   "name_en": "Manufacturing",
+   "name_zh": "Manufacturing",
+   "level": "section",
+   "parent_code": null
+  },
+  {
+   "code": "10",
+   "name_en": "Manufacture of food products",
+   "name_zh": "Manufacture of food products",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "101",
+   "name_en": "Processing and preserving of meat",
+   "name_zh": "Processing and preserving of meat",
+   "level": "group",
+   "parent_code": "10"
+  },
+  {
+   "code": "1010",
+   "name_en": "Processing and preserving of meat",
+   "name_zh": "Processing and preserving of meat",
+   "level": "class",
+   "parent_code": "101"
+  },
+  {
+   "code": "102",
+   "name_en": "Processing and preserving of fish, crustaceans and molluscs",
+   "name_zh": "Processing and preserving of fish, crustaceans and molluscs",
+   "level": "group",
+   "parent_code": "10"
+  },
+  {
+   "code": "1020",
+   "name_en": "Processing and preserving of fish, crustaceans and molluscs",
+   "name_zh": "Processing and preserving of fish, crustaceans and molluscs",
+   "level": "class",
+   "parent_code": "102"
+  },
+  {
+   "code": "103",
+   "name_en": "Processing and preserving of fruit and vegetables",
+   "name_zh": "Processing and preserving of fruit and vegetables",
+   "level": "group",
+   "parent_code": "10"
+  },
+  {
+   "code": "1030",
+   "name_en": "Processing and preserving of fruit and vegetables",
+   "name_zh": "Processing and preserving of fruit and vegetables",
+   "level": "class",
+   "parent_code": "103"
+  },
+  {
+   "code": "104",
+   "name_en": "Manufacture of vegetable and animal oils and fats",
+   "name_zh": "Manufacture of vegetable and animal oils and fats",
+   "level": "group",
+   "parent_code": "10"
+  },
+  {
+   "code": "1040",
+   "name_en": "Manufacture of vegetable and animal oils and fats",
+   "name_zh": "Manufacture of vegetable and animal oils and fats",
+   "level": "class",
+   "parent_code": "104"
+  },
+  {
+   "code": "105",
+   "name_en": "Manufacture of dairy products",
+   "name_zh": "Manufacture of dairy products",
+   "level": "group",
+   "parent_code": "10"
+  },
+  {
+   "code": "1050",
+   "name_en": "Manufacture of dairy products",
+   "name_zh": "Manufacture of dairy products",
+   "level": "class",
+   "parent_code": "105"
+  },
+  {
+   "code": "106",
+   "name_en": "Manufacture of grain mill products, starches and starch products",
+   "name_zh": "Manufacture of grain mill products, starches and starch products",
+   "level": "group",
+   "parent_code": "10"
+  },
+  {
+   "code": "1061",
+   "name_en": "Manufacture of grain mill products",
+   "name_zh": "Manufacture of grain mill products",
+   "level": "class",
+   "parent_code": "106"
+  },
+  {
+   "code": "1062",
+   "name_en": "Manufacture of starches and starch products",
+   "name_zh": "Manufacture of starches and starch products",
+   "level": "class",
+   "parent_code": "106"
+  },
+  {
+   "code": "107",
+   "name_en": "Manufacture of other food products",
+   "name_zh": "Manufacture of other food products",
+   "level": "group",
+   "parent_code": "10"
+  },
+  {
+   "code": "1071",
+   "name_en": "Manufacture of bakery products",
+   "name_zh": "Manufacture of bakery products",
+   "level": "class",
+   "parent_code": "107"
+  },
+  {
+   "code": "1072",
+   "name_en": "Manufacture of sugar",
+   "name_zh": "Manufacture of sugar",
+   "level": "class",
+   "parent_code": "107"
+  },
+  {
+   "code": "1073",
+   "name_en": "Manufacture of cocoa, chocolate and sugar confectionery",
+   "name_zh": "Manufacture of cocoa, chocolate and sugar confectionery",
+   "level": "class",
+   "parent_code": "107"
+  },
+  {
+   "code": "1074",
+   "name_en": "Manufacture of macaroni, noodles, couscous and similar farinaceous products",
+   "name_zh": "Manufacture of macaroni, noodles, couscous and similar farinaceous products",
+   "level": "class",
+   "parent_code": "107"
+  },
+  {
+   "code": "1075",
+   "name_en": "Manufacture of prepared meals and dishes",
+   "name_zh": "Manufacture of prepared meals and dishes",
+   "level": "class",
+   "parent_code": "107"
+  },
+  {
+   "code": "1076",
+   "name_en": "Processing of coffee and tea",
+   "name_zh": "Processing of coffee and tea",
+   "level": "class",
+   "parent_code": "107"
+  },
+  {
+   "code": "1079",
+   "name_en": "Manufacture of other food products n.e.c.",
+   "name_zh": "Manufacture of other food products n.e.c.",
+   "level": "class",
+   "parent_code": "107"
+  },
+  {
+   "code": "108",
+   "name_en": "Manufacture of prepared animal feeds",
+   "name_zh": "Manufacture of prepared animal feeds",
+   "level": "group",
+   "parent_code": "10"
+  },
+  {
+   "code": "1080",
+   "name_en": "Manufacture of prepared animal feeds",
+   "name_zh": "Manufacture of prepared animal feeds",
+   "level": "class",
+   "parent_code": "108"
+  },
+  {
+   "code": "11",
+   "name_en": "Manufacture of beverages",
+   "name_zh": "Manufacture of beverages",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "110",
+   "name_en": "Manufacture of beverages",
+   "name_zh": "Manufacture of beverages",
+   "level": "group",
+   "parent_code": "11"
+  },
+  {
+   "code": "1101",
+   "name_en": "Distilling, rectifying and blending of spirits",
+   "name_zh": "Distilling, rectifying and blending of spirits",
+   "level": "class",
+   "parent_code": "110"
+  },
+  {
+   "code": "1102",
+   "name_en": "Manufacture of wines",
+   "name_zh": "Manufacture of wines",
+   "level": "class",
+   "parent_code": "110"
+  },
+  {
+   "code": "1103",
+   "name_en": "Manufacture of beer",
+   "name_zh": "Manufacture of beer",
+   "level": "class",
+   "parent_code": "110"
+  },
+  {
+   "code": "1104",
+   "name_en": "Manufacture of malt",
+   "name_zh": "Manufacture of malt",
+   "level": "class",
+   "parent_code": "110"
+  },
+  {
+   "code": "1105",
+   "name_en": "Manufacture of soft drinks; production of mineral waters and other bottled waters",
+   "name_zh": "Manufacture of soft drinks; production of mineral waters and other bottled waters",
+   "level": "class",
+   "parent_code": "110"
+  },
+  {
+   "code": "12",
+   "name_en": "Manufacture of tobacco products",
+   "name_zh": "Manufacture of tobacco products",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "120",
+   "name_en": "Manufacture of tobacco products",
+   "name_zh": "Manufacture of tobacco products",
+   "level": "group",
+   "parent_code": "12"
+  },
+  {
+   "code": "1200",
+   "name_en": "Manufacture of tobacco products",
+   "name_zh": "Manufacture of tobacco products",
+   "level": "class",
+   "parent_code": "120"
+  },
+  {
+   "code": "13",
+   "name_en": "Manufacture of textiles",
+   "name_zh": "Manufacture of textiles",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "131",
+   "name_en": "Spinning, weaving and finishing of textiles",
+   "name_zh": "Spinning, weaving and finishing of textiles",
+   "level": "group",
+   "parent_code": "13"
+  },
+  {
+   "code": "1311",
+   "name_en": "Preparation and spinning of textile fibres",
+   "name_zh": "Preparation and spinning of textile fibres",
+   "level": "class",
+   "parent_code": "131"
+  },
+  {
+   "code": "1312",
+   "name_en": "Weaving of textiles",
+   "name_zh": "Weaving of textiles",
+   "level": "class",
+   "parent_code": "131"
+  },
+  {
+   "code": "1313",
+   "name_en": "Finishing of textiles",
+   "name_zh": "Finishing of textiles",
+   "level": "class",
+   "parent_code": "131"
+  },
+  {
+   "code": "139",
+   "name_en": "Manufacture of other textiles",
+   "name_zh": "Manufacture of other textiles",
+   "level": "group",
+   "parent_code": "13"
+  },
+  {
+   "code": "1391",
+   "name_en": "Manufacture of knitted and crocheted fabrics",
+   "name_zh": "Manufacture of knitted and crocheted fabrics",
+   "level": "class",
+   "parent_code": "139"
+  },
+  {
+   "code": "1392",
+   "name_en": "Manufacture of made-up textile articles, except apparel",
+   "name_zh": "Manufacture of made-up textile articles, except apparel",
+   "level": "class",
+   "parent_code": "139"
+  },
+  {
+   "code": "1393",
+   "name_en": "Manufacture of carpets and rugs",
+   "name_zh": "Manufacture of carpets and rugs",
+   "level": "class",
+   "parent_code": "139"
+  },
+  {
+   "code": "1394",
+   "name_en": "Manufacture of cordage, rope, twine and netting",
+   "name_zh": "Manufacture of cordage, rope, twine and netting",
+   "level": "class",
+   "parent_code": "139"
+  },
+  {
+   "code": "1399",
+   "name_en": "Manufacture of other textiles n.e.c.",
+   "name_zh": "Manufacture of other textiles n.e.c.",
+   "level": "class",
+   "parent_code": "139"
+  },
+  {
+   "code": "14",
+   "name_en": "Manufacture of wearing apparel",
+   "name_zh": "Manufacture of wearing apparel",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "141",
+   "name_en": "Manufacture of wearing apparel, except fur apparel",
+   "name_zh": "Manufacture of wearing apparel, except fur apparel",
+   "level": "group",
+   "parent_code": "14"
+  },
+  {
+   "code": "1410",
+   "name_en": "Manufacture of wearing apparel, except fur apparel",
+   "name_zh": "Manufacture of wearing apparel, except fur apparel",
+   "level": "class",
+   "parent_code": "141"
+  },
+  {
+   "code": "142",
+   "name_en": "Manufacture of articles of fur",
+   "name_zh": "Manufacture of articles of fur",
+   "level": "group",
+   "parent_code": "14"
+  },
+  {
+   "code": "1420",
+   "name_en": "Manufacture of articles of fur",
+   "name_zh": "Manufacture of articles of fur",
+   "level": "class",
+   "parent_code": "142"
+  },
+  {
+   "code": "143",
+   "name_en": "Manufacture of knitted and crocheted apparel",
+   "name_zh": "Manufacture of knitted and crocheted apparel",
+   "level": "group",
+   "parent_code": "14"
+  },
+  {
+   "code": "1430",
+   "name_en": "Manufacture of knitted and crocheted apparel",
+   "name_zh": "Manufacture of knitted and crocheted apparel",
+   "level": "class",
+   "parent_code": "143"
+  },
+  {
+   "code": "15",
+   "name_en": "Manufacture of leather and related products",
+   "name_zh": "Manufacture of leather and related products",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "151",
+   "name_en": "Tanning, dyeing, dressing of leather and fur; manufacture of luggage, handbags, saddlery and harness",
+   "name_zh": "Tanning, dyeing, dressing of leather and fur; manufacture of luggage, handbags, saddlery and harness",
+   "level": "group",
+   "parent_code": "15"
+  },
+  {
+   "code": "1511",
+   "name_en": "Tanning and dressing of leather; dressing and dyeing of fur",
+   "name_zh": "Tanning and dressing of leather; dressing and dyeing of fur",
+   "level": "class",
+   "parent_code": "151"
+  },
+  {
+   "code": "1512",
+   "name_en": "Manufacture of luggage, handbags and the like, saddlery and harness of any material",
+   "name_zh": "Manufacture of luggage, handbags and the like, saddlery and harness of any material",
+   "level": "class",
+   "parent_code": "151"
+  },
+  {
+   "code": "152",
+   "name_en": "Manufacture of footwear",
+   "name_zh": "Manufacture of footwear",
+   "level": "group",
+   "parent_code": "15"
+  },
+  {
+   "code": "1520",
+   "name_en": "Manufacture of footwear",
+   "name_zh": "Manufacture of footwear",
+   "level": "class",
+   "parent_code": "152"
+  },
+  {
+   "code": "16",
+   "name_en": "Manufacture of wood and of products of wood and cork, except furniture; manufacture of articles of straw and plaiting materials",
+   "name_zh": "Manufacture of wood and of products of wood and cork, except furniture; manufacture of articles of straw and plaiting materials",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "161",
+   "name_en": "Sawmilling and planing of wood",
+   "name_zh": "Sawmilling and planing of wood",
+   "level": "group",
+   "parent_code": "16"
+  },
+  {
+   "code": "1610",
+   "name_en": "Sawmilling and planing of wood",
+   "name_zh": "Sawmilling and planing of wood",
+   "level": "class",
+   "parent_code": "161"
+  },
+  {
+   "code": "162",
+   "name_en": "Manufacture of products of wood, cork, straw and plaiting materials",
+   "name_zh": "Manufacture of products of wood, cork, straw and plaiting materials",
+   "level": "group",
+   "parent_code": "16"
+  },
+  {
+   "code": "1621",
+   "name_en": "Manufacture of veneer sheets and wood-based panels",
+   "name_zh": "Manufacture of veneer sheets and wood-based panels",
+   "level": "class",
+   "parent_code": "162"
+  },
+  {
+   "code": "1622",
+   "name_en": "Manufacture of builders' carpentry and joinery",
+   "name_zh": "Manufacture of builders' carpentry and joinery",
+   "level": "class",
+   "parent_code": "162"
+  },
+  {
+   "code": "1623",
+   "name_en": "Manufacture of wooden containers",
+   "name_zh": "Manufacture of wooden containers",
+   "level": "class",
+   "parent_code": "162"
+  },
+  {
+   "code": "1629",
+   "name_en": "Manufacture of other products of wood; manufacture of articles of cork, straw and plaiting materials",
+   "name_zh": "Manufacture of other products of wood; manufacture of articles of cork, straw and plaiting materials",
+   "level": "class",
+   "parent_code": "162"
+  },
+  {
+   "code": "17",
+   "name_en": "Manufacture of paper and paper products",
+   "name_zh": "Manufacture of paper and paper products",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "170",
+   "name_en": "Manufacture of paper and paper products",
+   "name_zh": "Manufacture of paper and paper products",
+   "level": "group",
+   "parent_code": "17"
+  },
+  {
+   "code": "1701",
+   "name_en": "Manufacture of pulp, paper and paperboard",
+   "name_zh": "Manufacture of pulp, paper and paperboard",
+   "level": "class",
+   "parent_code": "170"
+  },
+  {
+   "code": "1702",
+   "name_en": "Manufacture of corrugated paper and paperboard and of containers of paper and paperboard",
+   "name_zh": "Manufacture of corrugated paper and paperboard and of containers of paper and paperboard",
+   "level": "class",
+   "parent_code": "170"
+  },
+  {
+   "code": "1709",
+   "name_en": "Manufacture of other articles of paper and paperboard",
+   "name_zh": "Manufacture of other articles of paper and paperboard",
+   "level": "class",
+   "parent_code": "170"
+  },
+  {
+   "code": "18",
+   "name_en": "Printing and reproduction of recorded media",
+   "name_zh": "Printing and reproduction of recorded media",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "181",
+   "name_en": "Printing and service activities related to printing",
+   "name_zh": "Printing and service activities related to printing",
+   "level": "group",
+   "parent_code": "18"
+  },
+  {
+   "code": "1811",
+   "name_en": "Printing",
+   "name_zh": "Printing",
+   "level": "class",
+   "parent_code": "181"
+  },
+  {
+   "code": "1812",
+   "name_en": "Service activities related to printing",
+   "name_zh": "Service activities related to printing",
+   "level": "class",
+   "parent_code": "181"
+  },
+  {
+   "code": "182",
+   "name_en": "Reproduction of recorded media",
+   "name_zh": "Reproduction of recorded media",
+   "level": "group",
+   "parent_code": "18"
+  },
+  {
+   "code": "1820",
+   "name_en": "Reproduction of recorded media",
+   "name_zh": "Reproduction of recorded media",
+   "level": "class",
+   "parent_code": "182"
+  },
+  {
+   "code": "19",
+   "name_en": "Manufacture of coke and refined petroleum products",
+   "name_zh": "Manufacture of coke and refined petroleum products",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "191",
+   "name_en": "Manufacture of coke oven products",
+   "name_zh": "Manufacture of coke oven products",
+   "level": "group",
+   "parent_code": "19"
+  },
+  {
+   "code": "1910",
+   "name_en": "Manufacture of coke oven products",
+   "name_zh": "Manufacture of coke oven products",
+   "level": "class",
+   "parent_code": "191"
+  },
+  {
+   "code": "192",
+   "name_en": "Manufacture of refined petroleum products; manufacture of fossil fuel products",
+   "name_zh": "Manufacture of refined petroleum products; manufacture of fossil fuel products",
+   "level": "group",
+   "parent_code": "19"
+  },
+  {
+   "code": "1920",
+   "name_en": "Manufacture of refined petroleum products; manufacture of fossil fuel products",
+   "name_zh": "Manufacture of refined petroleum products; manufacture of fossil fuel products",
+   "level": "class",
+   "parent_code": "192"
+  },
+  {
+   "code": "20",
+   "name_en": "Manufacture of chemicals and chemical products",
+   "name_zh": "Manufacture of chemicals and chemical products",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "201",
+   "name_en": "Manufacture of basic chemicals, fertilizers and nitrogen compounds, plastics and synthetic rubber in primary forms",
+   "name_zh": "Manufacture of basic chemicals, fertilizers and nitrogen compounds, plastics and synthetic rubber in primary forms",
+   "level": "group",
+   "parent_code": "20"
+  },
+  {
+   "code": "2011",
+   "name_en": "Manufacture of basic chemicals",
+   "name_zh": "Manufacture of basic chemicals",
+   "level": "class",
+   "parent_code": "201"
+  },
+  {
+   "code": "2012",
+   "name_en": "Manufacture of fertilizers and nitrogen compounds",
+   "name_zh": "Manufacture of fertilizers and nitrogen compounds",
+   "level": "class",
+   "parent_code": "201"
+  },
+  {
+   "code": "2013",
+   "name_en": "Manufacture of plastics and synthetic rubber in primary forms",
+   "name_zh": "Manufacture of plastics and synthetic rubber in primary forms",
+   "level": "class",
+   "parent_code": "201"
+  },
+  {
+   "code": "202",
+   "name_en": "Manufacture of other chemical products",
+   "name_zh": "Manufacture of other chemical products",
+   "level": "group",
+   "parent_code": "20"
+  },
+  {
+   "code": "2021",
+   "name_en": "Manufacture of pesticides and other agrochemical products",
+   "name_zh": "Manufacture of pesticides and other agrochemical products",
+   "level": "class",
+   "parent_code": "202"
+  },
+  {
+   "code": "2022",
+   "name_en": "Manufacture of paints, varnishes and similar coatings, printing ink and mastics",
+   "name_zh": "Manufacture of paints, varnishes and similar coatings, printing ink and mastics",
+   "level": "class",
+   "parent_code": "202"
+  },
+  {
+   "code": "2023",
+   "name_en": "Manufacture of soap and detergents, cleaning and polishing preparations, perfumes and toilet preparations",
+   "name_zh": "Manufacture of soap and detergents, cleaning and polishing preparations, perfumes and toilet preparations",
+   "level": "class",
+   "parent_code": "202"
+  },
+  {
+   "code": "2029",
+   "name_en": "Manufacture of other chemical products n.e.c.",
+   "name_zh": "Manufacture of other chemical products n.e.c.",
+   "level": "class",
+   "parent_code": "202"
+  },
+  {
+   "code": "203",
+   "name_en": "Manufacture of man-made fibres",
+   "name_zh": "Manufacture of man-made fibres",
+   "level": "group",
+   "parent_code": "20"
+  },
+  {
+   "code": "2030",
+   "name_en": "Manufacture of man-made fibres",
+   "name_zh": "Manufacture of man-made fibres",
+   "level": "class",
+   "parent_code": "203"
+  },
+  {
+   "code": "21",
+   "name_en": "Manufacture of basic pharmaceutical products and pharmaceutical preparations",
+   "name_zh": "Manufacture of basic pharmaceutical products and pharmaceutical preparations",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "210",
+   "name_en": "Manufacture of pharmaceuticals, medicinal chemical and botanical products",
+   "name_zh": "Manufacture of pharmaceuticals, medicinal chemical and botanical products",
+   "level": "group",
+   "parent_code": "21"
+  },
+  {
+   "code": "2100",
+   "name_en": "Manufacture of pharmaceuticals, medicinal chemical and botanical products",
+   "name_zh": "Manufacture of pharmaceuticals, medicinal chemical and botanical products",
+   "level": "class",
+   "parent_code": "210"
+  },
+  {
+   "code": "22",
+   "name_en": "Manufacture of rubber and plastic products",
+   "name_zh": "Manufacture of rubber and plastic products",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "221",
+   "name_en": "Manufacture of rubber products",
+   "name_zh": "Manufacture of rubber products",
+   "level": "group",
+   "parent_code": "22"
+  },
+  {
+   "code": "2211",
+   "name_en": "Manufacture of rubber tyres and tubes; retreading and rebuilding of rubber tyres",
+   "name_zh": "Manufacture of rubber tyres and tubes; retreading and rebuilding of rubber tyres",
+   "level": "class",
+   "parent_code": "221"
+  },
+  {
+   "code": "2219",
+   "name_en": "Manufacture of other rubber products",
+   "name_zh": "Manufacture of other rubber products",
+   "level": "class",
+   "parent_code": "221"
+  },
+  {
+   "code": "222",
+   "name_en": "Manufacture of plastics products",
+   "name_zh": "Manufacture of plastics products",
+   "level": "group",
+   "parent_code": "22"
+  },
+  {
+   "code": "2220",
+   "name_en": "Manufacture of plastics products",
+   "name_zh": "Manufacture of plastics products",
+   "level": "class",
+   "parent_code": "222"
+  },
+  {
+   "code": "23",
+   "name_en": "Manufacture of other non-metallic mineral products",
+   "name_zh": "Manufacture of other non-metallic mineral products",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "231",
+   "name_en": "Manufacture of glass and glass products",
+   "name_zh": "Manufacture of glass and glass products",
+   "level": "group",
+   "parent_code": "23"
+  },
+  {
+   "code": "2310",
+   "name_en": "Manufacture of glass and glass products",
+   "name_zh": "Manufacture of glass and glass products",
+   "level": "class",
+   "parent_code": "231"
+  },
+  {
+   "code": "239",
+   "name_en": "Manufacture of non-metallic mineral products n.e.c.",
+   "name_zh": "Manufacture of non-metallic mineral products n.e.c.",
+   "level": "group",
+   "parent_code": "23"
+  },
+  {
+   "code": "2391",
+   "name_en": "Manufacture of refractory products",
+   "name_zh": "Manufacture of refractory products",
+   "level": "class",
+   "parent_code": "239"
+  },
+  {
+   "code": "2392",
+   "name_en": "Manufacture of clay building materials",
+   "name_zh": "Manufacture of clay building materials",
+   "level": "class",
+   "parent_code": "239"
+  },
+  {
+   "code": "2393",
+   "name_en": "Manufacture of other porcelain and ceramic products",
+   "name_zh": "Manufacture of other porcelain and ceramic products",
+   "level": "class",
+   "parent_code": "239"
+  },
+  {
+   "code": "2394",
+   "name_en": "Manufacture of cement, lime and plaster",
+   "name_zh": "Manufacture of cement, lime and plaster",
+   "level": "class",
+   "parent_code": "239"
+  },
+  {
+   "code": "2395",
+   "name_en": "Manufacture of articles of concrete, cement and plaster",
+   "name_zh": "Manufacture of articles of concrete, cement and plaster",
+   "level": "class",
+   "parent_code": "239"
+  },
+  {
+   "code": "2396",
+   "name_en": "Cutting, shaping and finishing of stone",
+   "name_zh": "Cutting, shaping and finishing of stone",
+   "level": "class",
+   "parent_code": "239"
+  },
+  {
+   "code": "2399",
+   "name_en": "Manufacture of other non-metallic mineral products n.e.c.",
+   "name_zh": "Manufacture of other non-metallic mineral products n.e.c.",
+   "level": "class",
+   "parent_code": "239"
+  },
+  {
+   "code": "24",
+   "name_en": "Manufacture of basic metals",
+   "name_zh": "Manufacture of basic metals",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "241",
+   "name_en": "Manufacture of basic iron and steel",
+   "name_zh": "Manufacture of basic iron and steel",
+   "level": "group",
+   "parent_code": "24"
+  },
+  {
+   "code": "2410",
+   "name_en": "Manufacture of basic iron and steel",
+   "name_zh": "Manufacture of basic iron and steel",
+   "level": "class",
+   "parent_code": "241"
+  },
+  {
+   "code": "242",
+   "name_en": "Manufacture of basic precious and other non-ferrous metals",
+   "name_zh": "Manufacture of basic precious and other non-ferrous metals",
+   "level": "group",
+   "parent_code": "24"
+  },
+  {
+   "code": "2420",
+   "name_en": "Manufacture of basic precious and other non-ferrous metals",
+   "name_zh": "Manufacture of basic precious and other non-ferrous metals",
+   "level": "class",
+   "parent_code": "242"
+  },
+  {
+   "code": "243",
+   "name_en": "Casting of metals",
+   "name_zh": "Casting of metals",
+   "level": "group",
+   "parent_code": "24"
+  },
+  {
+   "code": "2431",
+   "name_en": "Casting of iron and steel",
+   "name_zh": "Casting of iron and steel",
+   "level": "class",
+   "parent_code": "243"
+  },
+  {
+   "code": "2432",
+   "name_en": "Casting of non-ferrous metals",
+   "name_zh": "Casting of non-ferrous metals",
+   "level": "class",
+   "parent_code": "243"
+  },
+  {
+   "code": "25",
+   "name_en": "Manufacture of fabricated metal products, except machinery and equipment",
+   "name_zh": "Manufacture of fabricated metal products, except machinery and equipment",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "251",
+   "name_en": "Manufacture of structural metal products, tanks, reservoirs and steam generators",
+   "name_zh": "Manufacture of structural metal products, tanks, reservoirs and steam generators",
+   "level": "group",
+   "parent_code": "25"
+  },
+  {
+   "code": "2511",
+   "name_en": "Manufacture of structural metal products",
+   "name_zh": "Manufacture of structural metal products",
+   "level": "class",
+   "parent_code": "251"
+  },
+  {
+   "code": "2512",
+   "name_en": "Manufacture of tanks, reservoirs and containers of metal",
+   "name_zh": "Manufacture of tanks, reservoirs and containers of metal",
+   "level": "class",
+   "parent_code": "251"
+  },
+  {
+   "code": "2513",
+   "name_en": "Manufacture of steam generators, except central heating hot water boilers",
+   "name_zh": "Manufacture of steam generators, except central heating hot water boilers",
+   "level": "class",
+   "parent_code": "251"
+  },
+  {
+   "code": "252",
+   "name_en": "Manufacture of weapons and ammunition",
+   "name_zh": "Manufacture of weapons and ammunition",
+   "level": "group",
+   "parent_code": "25"
+  },
+  {
+   "code": "2520",
+   "name_en": "Manufacture of weapons and ammunition",
+   "name_zh": "Manufacture of weapons and ammunition",
+   "level": "class",
+   "parent_code": "252"
+  },
+  {
+   "code": "259",
+   "name_en": "Manufacture of other fabricated metal products; metalworking service activities",
+   "name_zh": "Manufacture of other fabricated metal products; metalworking service activities",
+   "level": "group",
+   "parent_code": "25"
+  },
+  {
+   "code": "2591",
+   "name_en": "Forging, pressing, stamping and roll-forming of metal; powder metallurgy",
+   "name_zh": "Forging, pressing, stamping and roll-forming of metal; powder metallurgy",
+   "level": "class",
+   "parent_code": "259"
+  },
+  {
+   "code": "2592",
+   "name_en": "Treatment and coating of metals; machining",
+   "name_zh": "Treatment and coating of metals; machining",
+   "level": "class",
+   "parent_code": "259"
+  },
+  {
+   "code": "2593",
+   "name_en": "Manufacture of cutlery, hand tools and general hardware",
+   "name_zh": "Manufacture of cutlery, hand tools and general hardware",
+   "level": "class",
+   "parent_code": "259"
+  },
+  {
+   "code": "2599",
+   "name_en": "Manufacture of other fabricated metal products n.e.c.",
+   "name_zh": "Manufacture of other fabricated metal products n.e.c.",
+   "level": "class",
+   "parent_code": "259"
+  },
+  {
+   "code": "26",
+   "name_en": "Manufacture of computer, electronic and optical products",
+   "name_zh": "Manufacture of computer, electronic and optical products",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "261",
+   "name_en": "Manufacture of electronic components and boards",
+   "name_zh": "Manufacture of electronic components and boards",
+   "level": "group",
+   "parent_code": "26"
+  },
+  {
+   "code": "2611",
+   "name_en": "Manufacture of solar cells, solar panels and photovoltaic inverters",
+   "name_zh": "Manufacture of solar cells, solar panels and photovoltaic inverters",
+   "level": "class",
+   "parent_code": "261"
+  },
+  {
+   "code": "2619",
+   "name_en": "Manufacture of other electronic components and boards",
+   "name_zh": "Manufacture of other electronic components and boards",
+   "level": "class",
+   "parent_code": "261"
+  },
+  {
+   "code": "262",
+   "name_en": "Manufacture of computers and peripheral equipment",
+   "name_zh": "Manufacture of computers and peripheral equipment",
+   "level": "group",
+   "parent_code": "26"
+  },
+  {
+   "code": "2620",
+   "name_en": "Manufacture of computers and peripheral equipment",
+   "name_zh": "Manufacture of computers and peripheral equipment",
+   "level": "class",
+   "parent_code": "262"
+  },
+  {
+   "code": "263",
+   "name_en": "Manufacture of communication equipment",
+   "name_zh": "Manufacture of communication equipment",
+   "level": "group",
+   "parent_code": "26"
+  },
+  {
+   "code": "2630",
+   "name_en": "Manufacture of communication equipment",
+   "name_zh": "Manufacture of communication equipment",
+   "level": "class",
+   "parent_code": "263"
+  },
+  {
+   "code": "264",
+   "name_en": "Manufacture of consumer electronics",
+   "name_zh": "Manufacture of consumer electronics",
+   "level": "group",
+   "parent_code": "26"
+  },
+  {
+   "code": "2640",
+   "name_en": "Manufacture of consumer electronics",
+   "name_zh": "Manufacture of consumer electronics",
+   "level": "class",
+   "parent_code": "264"
+  },
+  {
+   "code": "265",
+   "name_en": "Manufacture of measuring, testing, navigating and control equipment; watches and clocks",
+   "name_zh": "Manufacture of measuring, testing, navigating and control equipment; watches and clocks",
+   "level": "group",
+   "parent_code": "26"
+  },
+  {
+   "code": "2651",
+   "name_en": "Manufacture of measuring, testing, navigating and control equipment",
+   "name_zh": "Manufacture of measuring, testing, navigating and control equipment",
+   "level": "class",
+   "parent_code": "265"
+  },
+  {
+   "code": "2652",
+   "name_en": "Manufacture of watches and clocks",
+   "name_zh": "Manufacture of watches and clocks",
+   "level": "class",
+   "parent_code": "265"
+  },
+  {
+   "code": "266",
+   "name_en": "Manufacture of irradiation, electromedical and electrotherapeutic equipment",
+   "name_zh": "Manufacture of irradiation, electromedical and electrotherapeutic equipment",
+   "level": "group",
+   "parent_code": "26"
+  },
+  {
+   "code": "2660",
+   "name_en": "Manufacture of irradiation, electromedical and electrotherapeutic equipment",
+   "name_zh": "Manufacture of irradiation, electromedical and electrotherapeutic equipment",
+   "level": "class",
+   "parent_code": "266"
+  },
+  {
+   "code": "267",
+   "name_en": "Manufacture of optical instruments and photographic equipment",
+   "name_zh": "Manufacture of optical instruments and photographic equipment",
+   "level": "group",
+   "parent_code": "26"
+  },
+  {
+   "code": "2670",
+   "name_en": "Manufacture of optical instruments and photographic equipment",
+   "name_zh": "Manufacture of optical instruments and photographic equipment",
+   "level": "class",
+   "parent_code": "267"
+  },
+  {
+   "code": "268",
+   "name_en": "Manufacture of magnetic and optical media",
+   "name_zh": "Manufacture of magnetic and optical media",
+   "level": "group",
+   "parent_code": "26"
+  },
+  {
+   "code": "2680",
+   "name_en": "Manufacture of magnetic and optical media",
+   "name_zh": "Manufacture of magnetic and optical media",
+   "level": "class",
+   "parent_code": "268"
+  },
+  {
+   "code": "27",
+   "name_en": "Manufacture of electrical equipment",
+   "name_zh": "Manufacture of electrical equipment",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "271",
+   "name_en": "Manufacture of electric motors, generators, transformers and electricity distribution and control apparatus",
+   "name_zh": "Manufacture of electric motors, generators, transformers and electricity distribution and control apparatus",
+   "level": "group",
+   "parent_code": "27"
+  },
+  {
+   "code": "2710",
+   "name_en": "Manufacture of electric motors, generators, transformers and electricity distribution and control apparatus",
+   "name_zh": "Manufacture of electric motors, generators, transformers and electricity distribution and control apparatus",
+   "level": "class",
+   "parent_code": "271"
+  },
+  {
+   "code": "272",
+   "name_en": "Manufacture of batteries and accumulators",
+   "name_zh": "Manufacture of batteries and accumulators",
+   "level": "group",
+   "parent_code": "27"
+  },
+  {
+   "code": "2720",
+   "name_en": "Manufacture of batteries and accumulators",
+   "name_zh": "Manufacture of batteries and accumulators",
+   "level": "class",
+   "parent_code": "272"
+  },
+  {
+   "code": "273",
+   "name_en": "Manufacture of wiring and wiring devices",
+   "name_zh": "Manufacture of wiring and wiring devices",
+   "level": "group",
+   "parent_code": "27"
+  },
+  {
+   "code": "2731",
+   "name_en": "Manufacture of fibre optic cables",
+   "name_zh": "Manufacture of fibre optic cables",
+   "level": "class",
+   "parent_code": "273"
+  },
+  {
+   "code": "2732",
+   "name_en": "Manufacture of other electronic and electric wires and cables",
+   "name_zh": "Manufacture of other electronic and electric wires and cables",
+   "level": "class",
+   "parent_code": "273"
+  },
+  {
+   "code": "2733",
+   "name_en": "Manufacture of wiring devices",
+   "name_zh": "Manufacture of wiring devices",
+   "level": "class",
+   "parent_code": "273"
+  },
+  {
+   "code": "274",
+   "name_en": "Manufacture of lighting equipment",
+   "name_zh": "Manufacture of lighting equipment",
+   "level": "group",
+   "parent_code": "27"
+  },
+  {
+   "code": "2740",
+   "name_en": "Manufacture of lighting equipment",
+   "name_zh": "Manufacture of lighting equipment",
+   "level": "class",
+   "parent_code": "274"
+  },
+  {
+   "code": "275",
+   "name_en": "Manufacture of domestic appliances",
+   "name_zh": "Manufacture of domestic appliances",
+   "level": "group",
+   "parent_code": "27"
+  },
+  {
+   "code": "2750",
+   "name_en": "Manufacture of domestic appliances",
+   "name_zh": "Manufacture of domestic appliances",
+   "level": "class",
+   "parent_code": "275"
+  },
+  {
+   "code": "279",
+   "name_en": "Manufacture of other electrical equipment",
+   "name_zh": "Manufacture of other electrical equipment",
+   "level": "group",
+   "parent_code": "27"
+  },
+  {
+   "code": "2790",
+   "name_en": "Manufacture of other electrical equipment",
+   "name_zh": "Manufacture of other electrical equipment",
+   "level": "class",
+   "parent_code": "279"
+  },
+  {
+   "code": "28",
+   "name_en": "Manufacture of machinery and equipment n.e.c.",
+   "name_zh": "Manufacture of machinery and equipment n.e.c.",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "281",
+   "name_en": "Manufacture of general-purpose machinery",
+   "name_zh": "Manufacture of general-purpose machinery",
+   "level": "group",
+   "parent_code": "28"
+  },
+  {
+   "code": "2811",
+   "name_en": "Manufacture of engines and turbines, except aircraft, vehicle and cycle engines",
+   "name_zh": "Manufacture of engines and turbines, except aircraft, vehicle and cycle engines",
+   "level": "class",
+   "parent_code": "281"
+  },
+  {
+   "code": "2812",
+   "name_en": "Manufacture of fluid power equipment",
+   "name_zh": "Manufacture of fluid power equipment",
+   "level": "class",
+   "parent_code": "281"
+  },
+  {
+   "code": "2813",
+   "name_en": "Manufacture of other pumps, compressors, taps and valves",
+   "name_zh": "Manufacture of other pumps, compressors, taps and valves",
+   "level": "class",
+   "parent_code": "281"
+  },
+  {
+   "code": "2814",
+   "name_en": "Manufacture of bearings, gears, gearing and driving elements",
+   "name_zh": "Manufacture of bearings, gears, gearing and driving elements",
+   "level": "class",
+   "parent_code": "281"
+  },
+  {
+   "code": "2815",
+   "name_en": "Manufacture of ovens, furnaces and permanent household heating equipment",
+   "name_zh": "Manufacture of ovens, furnaces and permanent household heating equipment",
+   "level": "class",
+   "parent_code": "281"
+  },
+  {
+   "code": "2816",
+   "name_en": "Manufacture of lifting and handling equipment",
+   "name_zh": "Manufacture of lifting and handling equipment",
+   "level": "class",
+   "parent_code": "281"
+  },
+  {
+   "code": "2817",
+   "name_en": "Manufacture of office machinery and equipment (except computers and peripheral equipment)",
+   "name_zh": "Manufacture of office machinery and equipment (except computers and peripheral equipment)",
+   "level": "class",
+   "parent_code": "281"
+  },
+  {
+   "code": "2818",
+   "name_en": "Manufacture of power-driven hand tools",
+   "name_zh": "Manufacture of power-driven hand tools",
+   "level": "class",
+   "parent_code": "281"
+  },
+  {
+   "code": "2819",
+   "name_en": "Manufacture of other general-purpose machinery",
+   "name_zh": "Manufacture of other general-purpose machinery",
+   "level": "class",
+   "parent_code": "281"
+  },
+  {
+   "code": "282",
+   "name_en": "Manufacture of special-purpose machinery",
+   "name_zh": "Manufacture of special-purpose machinery",
+   "level": "group",
+   "parent_code": "28"
+  },
+  {
+   "code": "2821",
+   "name_en": "Manufacture of agricultural and forestry machinery",
+   "name_zh": "Manufacture of agricultural and forestry machinery",
+   "level": "class",
+   "parent_code": "282"
+  },
+  {
+   "code": "2822",
+   "name_en": "Manufacture of metal-forming machinery and machine tools",
+   "name_zh": "Manufacture of metal-forming machinery and machine tools",
+   "level": "class",
+   "parent_code": "282"
+  },
+  {
+   "code": "2823",
+   "name_en": "Manufacture of machinery for metallurgy",
+   "name_zh": "Manufacture of machinery for metallurgy",
+   "level": "class",
+   "parent_code": "282"
+  },
+  {
+   "code": "2824",
+   "name_en": "Manufacture of machinery for mining, quarrying and construction",
+   "name_zh": "Manufacture of machinery for mining, quarrying and construction",
+   "level": "class",
+   "parent_code": "282"
+  },
+  {
+   "code": "2825",
+   "name_en": "Manufacture of machinery for food, beverage and tobacco processing",
+   "name_zh": "Manufacture of machinery for food, beverage and tobacco processing",
+   "level": "class",
+   "parent_code": "282"
+  },
+  {
+   "code": "2826",
+   "name_en": "Manufacture of machinery for textile, apparel and leather production",
+   "name_zh": "Manufacture of machinery for textile, apparel and leather production",
+   "level": "class",
+   "parent_code": "282"
+  },
+  {
+   "code": "2829",
+   "name_en": "Manufacture of other special-purpose machinery",
+   "name_zh": "Manufacture of other special-purpose machinery",
+   "level": "class",
+   "parent_code": "282"
+  },
+  {
+   "code": "29",
+   "name_en": "Manufacture of motor vehicles, trailers and semi-trailers",
+   "name_zh": "Manufacture of motor vehicles, trailers and semi-trailers",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "291",
+   "name_en": "Manufacture of motor vehicles",
+   "name_zh": "Manufacture of motor vehicles",
+   "level": "group",
+   "parent_code": "29"
+  },
+  {
+   "code": "2910",
+   "name_en": "Manufacture of motor vehicles",
+   "name_zh": "Manufacture of motor vehicles",
+   "level": "class",
+   "parent_code": "291"
+  },
+  {
+   "code": "292",
+   "name_en": "Manufacture of bodies (coachwork) for motor vehicles; manufacture of trailers and semi-trailers",
+   "name_zh": "Manufacture of bodies (coachwork) for motor vehicles; manufacture of trailers and semi-trailers",
+   "level": "group",
+   "parent_code": "29"
+  },
+  {
+   "code": "2920",
+   "name_en": "Manufacture of bodies (coachwork) for motor vehicles; manufacture of trailers and semi-trailers",
+   "name_zh": "Manufacture of bodies (coachwork) for motor vehicles; manufacture of trailers and semi-trailers",
+   "level": "class",
+   "parent_code": "292"
+  },
+  {
+   "code": "293",
+   "name_en": "Manufacture of parts and accessories for motor vehicles",
+   "name_zh": "Manufacture of parts and accessories for motor vehicles",
+   "level": "group",
+   "parent_code": "29"
+  },
+  {
+   "code": "2930",
+   "name_en": "Manufacture of parts and accessories for motor vehicles",
+   "name_zh": "Manufacture of parts and accessories for motor vehicles",
+   "level": "class",
+   "parent_code": "293"
+  },
+  {
+   "code": "30",
+   "name_en": "Manufacture of other transport equipment",
+   "name_zh": "Manufacture of other transport equipment",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "301",
+   "name_en": "Building of ships and boats",
+   "name_zh": "Building of ships and boats",
+   "level": "group",
+   "parent_code": "30"
+  },
+  {
+   "code": "3011",
+   "name_en": "Building of ships and floating structures",
+   "name_zh": "Building of ships and floating structures",
+   "level": "class",
+   "parent_code": "301"
+  },
+  {
+   "code": "3012",
+   "name_en": "Building of pleasure and sporting boats",
+   "name_zh": "Building of pleasure and sporting boats",
+   "level": "class",
+   "parent_code": "301"
+  },
+  {
+   "code": "302",
+   "name_en": "Manufacture of railway locomotives and rolling stock",
+   "name_zh": "Manufacture of railway locomotives and rolling stock",
+   "level": "group",
+   "parent_code": "30"
+  },
+  {
+   "code": "3020",
+   "name_en": "Manufacture of railway locomotives and rolling stock",
+   "name_zh": "Manufacture of railway locomotives and rolling stock",
+   "level": "class",
+   "parent_code": "302"
+  },
+  {
+   "code": "303",
+   "name_en": "Manufacture of air and spacecraft and related machinery",
+   "name_zh": "Manufacture of air and spacecraft and related machinery",
+   "level": "group",
+   "parent_code": "30"
+  },
+  {
+   "code": "3030",
+   "name_en": "Manufacture of air and spacecraft and related machinery",
+   "name_zh": "Manufacture of air and spacecraft and related machinery",
+   "level": "class",
+   "parent_code": "303"
+  },
+  {
+   "code": "304",
+   "name_en": "Manufacture of military fighting vehicles",
+   "name_zh": "Manufacture of military fighting vehicles",
+   "level": "group",
+   "parent_code": "30"
+  },
+  {
+   "code": "3040",
+   "name_en": "Manufacture of military fighting vehicles",
+   "name_zh": "Manufacture of military fighting vehicles",
+   "level": "class",
+   "parent_code": "304"
+  },
+  {
+   "code": "309",
+   "name_en": "Manufacture of transport equipment n.e.c.",
+   "name_zh": "Manufacture of transport equipment n.e.c.",
+   "level": "group",
+   "parent_code": "30"
+  },
+  {
+   "code": "3091",
+   "name_en": "Manufacture of motorcycles",
+   "name_zh": "Manufacture of motorcycles",
+   "level": "class",
+   "parent_code": "309"
+  },
+  {
+   "code": "3092",
+   "name_en": "Manufacture of bicycles and invalid carriages",
+   "name_zh": "Manufacture of bicycles and invalid carriages",
+   "level": "class",
+   "parent_code": "309"
+  },
+  {
+   "code": "3099",
+   "name_en": "Manufacture of other transport equipment n.e.c.",
+   "name_zh": "Manufacture of other transport equipment n.e.c.",
+   "level": "class",
+   "parent_code": "309"
+  },
+  {
+   "code": "31",
+   "name_en": "Manufacture of furniture",
+   "name_zh": "Manufacture of furniture",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "310",
+   "name_en": "Manufacture of furniture",
+   "name_zh": "Manufacture of furniture",
+   "level": "group",
+   "parent_code": "31"
+  },
+  {
+   "code": "3101",
+   "name_en": "Manufacture of wooden furniture",
+   "name_zh": "Manufacture of wooden furniture",
+   "level": "class",
+   "parent_code": "310"
+  },
+  {
+   "code": "3102",
+   "name_en": "Manufacture of other furniture",
+   "name_zh": "Manufacture of other furniture",
+   "level": "class",
+   "parent_code": "310"
+  },
+  {
+   "code": "32",
+   "name_en": "Other manufacturing",
+   "name_zh": "Other manufacturing",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "321",
+   "name_en": "Manufacture of jewellery, bijouterie and related articles",
+   "name_zh": "Manufacture of jewellery, bijouterie and related articles",
+   "level": "group",
+   "parent_code": "32"
+  },
+  {
+   "code": "3211",
+   "name_en": "Manufacture of jewellery and related articles",
+   "name_zh": "Manufacture of jewellery and related articles",
+   "level": "class",
+   "parent_code": "321"
+  },
+  {
+   "code": "3212",
+   "name_en": "Manufacture of imitation jewellery and related articles",
+   "name_zh": "Manufacture of imitation jewellery and related articles",
+   "level": "class",
+   "parent_code": "321"
+  },
+  {
+   "code": "322",
+   "name_en": "Manufacture of musical instruments",
+   "name_zh": "Manufacture of musical instruments",
+   "level": "group",
+   "parent_code": "32"
+  },
+  {
+   "code": "3220",
+   "name_en": "Manufacture of musical instruments",
+   "name_zh": "Manufacture of musical instruments",
+   "level": "class",
+   "parent_code": "322"
+  },
+  {
+   "code": "323",
+   "name_en": "Manufacture of sports goods",
+   "name_zh": "Manufacture of sports goods",
+   "level": "group",
+   "parent_code": "32"
+  },
+  {
+   "code": "3230",
+   "name_en": "Manufacture of sports goods",
+   "name_zh": "Manufacture of sports goods",
+   "level": "class",
+   "parent_code": "323"
+  },
+  {
+   "code": "324",
+   "name_en": "Manufacture of games and toys",
+   "name_zh": "Manufacture of games and toys",
+   "level": "group",
+   "parent_code": "32"
+  },
+  {
+   "code": "3240",
+   "name_en": "Manufacture of games and toys",
+   "name_zh": "Manufacture of games and toys",
+   "level": "class",
+   "parent_code": "324"
+  },
+  {
+   "code": "325",
+   "name_en": "Manufacture of medical and dental instruments and supplies",
+   "name_zh": "Manufacture of medical and dental instruments and supplies",
+   "level": "group",
+   "parent_code": "32"
+  },
+  {
+   "code": "3250",
+   "name_en": "Manufacture of medical and dental instruments and supplies",
+   "name_zh": "Manufacture of medical and dental instruments and supplies",
+   "level": "class",
+   "parent_code": "325"
+  },
+  {
+   "code": "329",
+   "name_en": "Other manufacturing n.e.c.",
+   "name_zh": "Other manufacturing n.e.c.",
+   "level": "group",
+   "parent_code": "32"
+  },
+  {
+   "code": "3290",
+   "name_en": "Other manufacturing n.e.c.",
+   "name_zh": "Other manufacturing n.e.c.",
+   "level": "class",
+   "parent_code": "329"
+  },
+  {
+   "code": "33",
+   "name_en": "Repair, maintenance and installation of machinery and equipment",
+   "name_zh": "Repair, maintenance and installation of machinery and equipment",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "331",
+   "name_en": "Repair and maintenance of fabricated metal products, machinery and equipment",
+   "name_zh": "Repair and maintenance of fabricated metal products, machinery and equipment",
+   "level": "group",
+   "parent_code": "33"
+  },
+  {
+   "code": "3311",
+   "name_en": "Repair and maintenance of fabricated metal products",
+   "name_zh": "Repair and maintenance of fabricated metal products",
+   "level": "class",
+   "parent_code": "331"
+  },
+  {
+   "code": "3312",
+   "name_en": "Repair and maintenance of machinery",
+   "name_zh": "Repair and maintenance of machinery",
+   "level": "class",
+   "parent_code": "331"
+  },
+  {
+   "code": "3313",
+   "name_en": "Repair and maintenance of electronic and optical equipment",
+   "name_zh": "Repair and maintenance of electronic and optical equipment",
+   "level": "class",
+   "parent_code": "331"
+  },
+  {
+   "code": "3314",
+   "name_en": "Repair and maintenance of electrical equipment",
+   "name_zh": "Repair and maintenance of electrical equipment",
+   "level": "class",
+   "parent_code": "331"
+  },
+  {
+   "code": "3315",
+   "name_en": "Repair and maintenance of transport equipment, except motor vehicles",
+   "name_zh": "Repair and maintenance of transport equipment, except motor vehicles",
+   "level": "class",
+   "parent_code": "331"
+  },
+  {
+   "code": "3319",
+   "name_en": "Repair and maintenance of other equipment",
+   "name_zh": "Repair and maintenance of other equipment",
+   "level": "class",
+   "parent_code": "331"
+  },
+  {
+   "code": "332",
+   "name_en": "Installation of industrial machinery and equipment",
+   "name_zh": "Installation of industrial machinery and equipment",
+   "level": "group",
+   "parent_code": "33"
+  },
+  {
+   "code": "3320",
+   "name_en": "Installation of industrial machinery and equipment",
+   "name_zh": "Installation of industrial machinery and equipment",
+   "level": "class",
+   "parent_code": "332"
+  },
+  {
+   "code": "D",
+   "name_en": "Electricity, gas, steam and air conditioning supply",
+   "name_zh": "Electricity, gas, steam and air conditioning supply",
+   "level": "section",
+   "parent_code": null
+  },
+  {
+   "code": "35",
+   "name_en": "Electricity, gas, steam and air conditioning supply",
+   "name_zh": "Electricity, gas, steam and air conditioning supply",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "351",
+   "name_en": "Electric power generation, transmission and distribution activities",
+   "name_zh": "Electric power generation, transmission and distribution activities",
+   "level": "group",
+   "parent_code": "35"
+  },
+  {
+   "code": "3511",
+   "name_en": "Electric power generation activities from non-renewable sources",
+   "name_zh": "Electric power generation activities from non-renewable sources",
+   "level": "class",
+   "parent_code": "351"
+  },
+  {
+   "code": "3512",
+   "name_en": "Electric power generation activities from renewable sources",
+   "name_zh": "Electric power generation activities from renewable sources",
+   "level": "class",
+   "parent_code": "351"
+  },
+  {
+   "code": "3513",
+   "name_en": "Electric power transmission and distribution activities",
+   "name_zh": "Electric power transmission and distribution activities",
+   "level": "class",
+   "parent_code": "351"
+  },
+  {
+   "code": "352",
+   "name_en": "Manufacture of gas; distribution of gaseous fuels through mains",
+   "name_zh": "Manufacture of gas; distribution of gaseous fuels through mains",
+   "level": "group",
+   "parent_code": "35"
+  },
+  {
+   "code": "3520",
+   "name_en": "Manufacture of gas; distribution of gaseous fuels through mains",
+   "name_zh": "Manufacture of gas; distribution of gaseous fuels through mains",
+   "level": "class",
+   "parent_code": "352"
+  },
+  {
+   "code": "353",
+   "name_en": "Steam and air conditioning supply",
+   "name_zh": "Steam and air conditioning supply",
+   "level": "group",
+   "parent_code": "35"
+  },
+  {
+   "code": "3530",
+   "name_en": "Steam and air conditioning supply",
+   "name_zh": "Steam and air conditioning supply",
+   "level": "class",
+   "parent_code": "353"
+  },
+  {
+   "code": "354",
+   "name_en": "Activities of brokers and agents for electric power and natural gas",
+   "name_zh": "Activities of brokers and agents for electric power and natural gas",
+   "level": "group",
+   "parent_code": "35"
+  },
+  {
+   "code": "3540",
+   "name_en": "Activities of brokers and agents for electric power and natural gas",
+   "name_zh": "Activities of brokers and agents for electric power and natural gas",
+   "level": "class",
+   "parent_code": "354"
+  },
+  {
+   "code": "E",
+   "name_en": "Water supply; sewerage, waste management and remediation activities",
+   "name_zh": "Water supply; sewerage, waste management and remediation activities",
+   "level": "section",
+   "parent_code": null
+  },
+  {
+   "code": "36",
+   "name_en": "Water collection, treatment and supply",
+   "name_zh": "Water collection, treatment and supply",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "360",
+   "name_en": "Water collection, treatment and supply",
+   "name_zh": "Water collection, treatment and supply",
+   "level": "group",
+   "parent_code": "36"
+  },
+  {
+   "code": "3600",
+   "name_en": "Water collection, treatment and supply",
+   "name_zh": "Water collection, treatment and supply",
+   "level": "class",
+   "parent_code": "360"
+  },
+  {
+   "code": "37",
+   "name_en": "Sewerage",
+   "name_zh": "Sewerage",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "370",
+   "name_en": "Sewerage",
+   "name_zh": "Sewerage",
+   "level": "group",
+   "parent_code": "37"
+  },
+  {
+   "code": "3700",
+   "name_en": "Sewerage",
+   "name_zh": "Sewerage",
+   "level": "class",
+   "parent_code": "370"
+  },
+  {
+   "code": "38",
+   "name_en": "Waste collection, treatment and disposal, and recovery activities",
+   "name_zh": "Waste collection, treatment and disposal, and recovery activities",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "381",
+   "name_en": "Waste collection activities",
+   "name_zh": "Waste collection activities",
+   "level": "group",
+   "parent_code": "38"
+  },
+  {
+   "code": "3811",
+   "name_en": "Collection of non-hazardous waste",
+   "name_zh": "Collection of non-hazardous waste",
+   "level": "class",
+   "parent_code": "381"
+  },
+  {
+   "code": "3812",
+   "name_en": "Collection of hazardous waste",
+   "name_zh": "Collection of hazardous waste",
+   "level": "class",
+   "parent_code": "381"
+  },
+  {
+   "code": "382",
+   "name_en": "Waste treatment and disposal",
+   "name_zh": "Waste treatment and disposal",
+   "level": "group",
+   "parent_code": "38"
+  },
+  {
+   "code": "3821",
+   "name_en": "Treatment and disposal of non-hazardous waste",
+   "name_zh": "Treatment and disposal of non-hazardous waste",
+   "level": "class",
+   "parent_code": "382"
+  },
+  {
+   "code": "3822",
+   "name_en": "Treatment and disposal of hazardous waste",
+   "name_zh": "Treatment and disposal of hazardous waste",
+   "level": "class",
+   "parent_code": "382"
+  },
+  {
+   "code": "383",
+   "name_en": "Materials and other waste recovery",
+   "name_zh": "Materials and other waste recovery",
+   "level": "group",
+   "parent_code": "38"
+  },
+  {
+   "code": "3830",
+   "name_en": "Materials and other waste recovery",
+   "name_zh": "Materials and other waste recovery",
+   "level": "class",
+   "parent_code": "383"
+  },
+  {
+   "code": "39",
+   "name_en": "Remediation and other waste management service activities",
+   "name_zh": "Remediation and other waste management service activities",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "390",
+   "name_en": "Remediation and other waste management service activities",
+   "name_zh": "Remediation and other waste management service activities",
+   "level": "group",
+   "parent_code": "39"
+  },
+  {
+   "code": "3900",
+   "name_en": "Remediation and other waste management service activities",
+   "name_zh": "Remediation and other waste management service activities",
+   "level": "class",
+   "parent_code": "390"
+  },
+  {
+   "code": "F",
+   "name_en": "Construction",
+   "name_zh": "Construction",
+   "level": "section",
+   "parent_code": null
+  },
+  {
+   "code": "41",
+   "name_en": "Construction of residential and non-residential buildings",
+   "name_zh": "Construction of residential and non-residential buildings",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "410",
+   "name_en": "Construction of residential and non-residential buildings",
+   "name_zh": "Construction of residential and non-residential buildings",
+   "level": "group",
+   "parent_code": "41"
+  },
+  {
+   "code": "4100",
+   "name_en": "Construction of residential and non-residential buildings",
+   "name_zh": "Construction of residential and non-residential buildings",
+   "level": "class",
+   "parent_code": "410"
+  },
+  {
+   "code": "42",
+   "name_en": "Civil engineering",
+   "name_zh": "Civil engineering",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "421",
+   "name_en": "Construction of roads and railways",
+   "name_zh": "Construction of roads and railways",
+   "level": "group",
+   "parent_code": "42"
+  },
+  {
+   "code": "4210",
+   "name_en": "Construction of roads and railways",
+   "name_zh": "Construction of roads and railways",
+   "level": "class",
+   "parent_code": "421"
+  },
+  {
+   "code": "422",
+   "name_en": "Construction of utility projects",
+   "name_zh": "Construction of utility projects",
+   "level": "group",
+   "parent_code": "42"
+  },
+  {
+   "code": "4220",
+   "name_en": "Construction of utility projects",
+   "name_zh": "Construction of utility projects",
+   "level": "class",
+   "parent_code": "422"
+  },
+  {
+   "code": "429",
+   "name_en": "Construction of other civil engineering projects",
+   "name_zh": "Construction of other civil engineering projects",
+   "level": "group",
+   "parent_code": "42"
+  },
+  {
+   "code": "4290",
+   "name_en": "Construction of other civil engineering projects",
+   "name_zh": "Construction of other civil engineering projects",
+   "level": "class",
+   "parent_code": "429"
+  },
+  {
+   "code": "43",
+   "name_en": "Specialized construction activities",
+   "name_zh": "Specialized construction activities",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "431",
+   "name_en": "Demolition and site preparation",
+   "name_zh": "Demolition and site preparation",
+   "level": "group",
+   "parent_code": "43"
+  },
+  {
+   "code": "4311",
+   "name_en": "Demolition",
+   "name_zh": "Demolition",
+   "level": "class",
+   "parent_code": "431"
+  },
+  {
+   "code": "4312",
+   "name_en": "Site preparation",
+   "name_zh": "Site preparation",
+   "level": "class",
+   "parent_code": "431"
+  },
+  {
+   "code": "432",
+   "name_en": "Electrical, plumbing and other construction installation activities",
+   "name_zh": "Electrical, plumbing and other construction installation activities",
+   "level": "group",
+   "parent_code": "43"
+  },
+  {
+   "code": "4321",
+   "name_en": "Electrical installation",
+   "name_zh": "Electrical installation",
+   "level": "class",
+   "parent_code": "432"
+  },
+  {
+   "code": "4322",
+   "name_en": "Plumbing, heat and air-conditioning installation",
+   "name_zh": "Plumbing, heat and air-conditioning installation",
+   "level": "class",
+   "parent_code": "432"
+  },
+  {
+   "code": "4329",
+   "name_en": "Other construction installation",
+   "name_zh": "Other construction installation",
+   "level": "class",
+   "parent_code": "432"
+  },
+  {
+   "code": "433",
+   "name_en": "Building completion and finishing",
+   "name_zh": "Building completion and finishing",
+   "level": "group",
+   "parent_code": "43"
+  },
+  {
+   "code": "4330",
+   "name_en": "Building completion and finishing",
+   "name_zh": "Building completion and finishing",
+   "level": "class",
+   "parent_code": "433"
+  },
+  {
+   "code": "434",
+   "name_en": "Intermediation service activities for specialized construction services",
+   "name_zh": "Intermediation service activities for specialized construction services",
+   "level": "group",
+   "parent_code": "43"
+  },
+  {
+   "code": "4340",
+   "name_en": "Intermediation service activities for specialized construction services",
+   "name_zh": "Intermediation service activities for specialized construction services",
+   "level": "class",
+   "parent_code": "434"
+  },
+  {
+   "code": "439",
+   "name_en": "Other specialized construction activities",
+   "name_zh": "Other specialized construction activities",
+   "level": "group",
+   "parent_code": "43"
+  },
+  {
+   "code": "4390",
+   "name_en": "Other specialized construction activities",
+   "name_zh": "Other specialized construction activities",
+   "level": "class",
+   "parent_code": "439"
+  },
+  {
+   "code": "G",
+   "name_en": "Wholesale and retail trade",
+   "name_zh": "Wholesale and retail trade",
+   "level": "section",
+   "parent_code": null
+  },
+  {
+   "code": "46",
+   "name_en": "Wholesale trade",
+   "name_zh": "Wholesale trade",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "461",
+   "name_en": "Wholesale on a fee or contract basis",
+   "name_zh": "Wholesale on a fee or contract basis",
+   "level": "group",
+   "parent_code": "46"
+  },
+  {
+   "code": "4610",
+   "name_en": "Wholesale on a fee or contract basis",
+   "name_zh": "Wholesale on a fee or contract basis",
+   "level": "class",
+   "parent_code": "461"
+  },
+  {
+   "code": "462",
+   "name_en": "Wholesale of agricultural raw materials and live animals",
+   "name_zh": "Wholesale of agricultural raw materials and live animals",
+   "level": "group",
+   "parent_code": "46"
+  },
+  {
+   "code": "4620",
+   "name_en": "Wholesale of agricultural raw materials and live animals",
+   "name_zh": "Wholesale of agricultural raw materials and live animals",
+   "level": "class",
+   "parent_code": "462"
+  },
+  {
+   "code": "463",
+   "name_en": "Wholesale of food, beverages and tobacco",
+   "name_zh": "Wholesale of food, beverages and tobacco",
+   "level": "group",
+   "parent_code": "46"
+  },
+  {
+   "code": "4630",
+   "name_en": "Wholesale of food, beverages and tobacco",
+   "name_zh": "Wholesale of food, beverages and tobacco",
+   "level": "class",
+   "parent_code": "463"
+  },
+  {
+   "code": "464",
+   "name_en": "Wholesale of household goods",
+   "name_zh": "Wholesale of household goods",
+   "level": "group",
+   "parent_code": "46"
+  },
+  {
+   "code": "4641",
+   "name_en": "Wholesale of textiles, clothing and footwear",
+   "name_zh": "Wholesale of textiles, clothing and footwear",
+   "level": "class",
+   "parent_code": "464"
+  },
+  {
+   "code": "4642",
+   "name_en": "Wholesale of household, office and shop furniture, carpets and lighting equipment",
+   "name_zh": "Wholesale of household, office and shop furniture, carpets and lighting equipment",
+   "level": "class",
+   "parent_code": "464"
+  },
+  {
+   "code": "4649",
+   "name_en": "Wholesale of other household goods",
+   "name_zh": "Wholesale of other household goods",
+   "level": "class",
+   "parent_code": "464"
+  },
+  {
+   "code": "465",
+   "name_en": "Wholesale of machinery, equipment and supplies",
+   "name_zh": "Wholesale of machinery, equipment and supplies",
+   "level": "group",
+   "parent_code": "46"
+  },
+  {
+   "code": "4651",
+   "name_en": "Wholesale of computers, computer peripheral equipment and software",
+   "name_zh": "Wholesale of computers, computer peripheral equipment and software",
+   "level": "class",
+   "parent_code": "465"
+  },
+  {
+   "code": "4652",
+   "name_en": "Wholesale of electronic and telecommunications equipment and parts",
+   "name_zh": "Wholesale of electronic and telecommunications equipment and parts",
+   "level": "class",
+   "parent_code": "465"
+  },
+  {
+   "code": "4653",
+   "name_en": "Wholesale of agricultural machinery, equipment and supplies",
+   "name_zh": "Wholesale of agricultural machinery, equipment and supplies",
+   "level": "class",
+   "parent_code": "465"
+  },
+  {
+   "code": "4659",
+   "name_en": "Wholesale of other machinery and equipment",
+   "name_zh": "Wholesale of other machinery and equipment",
+   "level": "class",
+   "parent_code": "465"
+  },
+  {
+   "code": "466",
+   "name_en": "Wholesale of motor vehicles, motorcycles and related parts and accessories",
+   "name_zh": "Wholesale of motor vehicles, motorcycles and related parts and accessories",
+   "level": "group",
+   "parent_code": "46"
+  },
+  {
+   "code": "4661",
+   "name_en": "Wholesale of motor vehicles",
+   "name_zh": "Wholesale of motor vehicles",
+   "level": "class",
+   "parent_code": "466"
+  },
+  {
+   "code": "4662",
+   "name_en": "Wholesale of motor vehicle parts and accessories",
+   "name_zh": "Wholesale of motor vehicle parts and accessories",
+   "level": "class",
+   "parent_code": "466"
+  },
+  {
+   "code": "4663",
+   "name_en": "Wholesale of motorcycles, motorcycle parts and accessories",
+   "name_zh": "Wholesale of motorcycles, motorcycle parts and accessories",
+   "level": "class",
+   "parent_code": "466"
+  },
+  {
+   "code": "467",
+   "name_en": "Other specialized wholesale",
+   "name_zh": "Other specialized wholesale",
+   "level": "group",
+   "parent_code": "46"
+  },
+  {
+   "code": "4671",
+   "name_en": "Wholesale of solid, liquid and gaseous fuels and related products",
+   "name_zh": "Wholesale of solid, liquid and gaseous fuels and related products",
+   "level": "class",
+   "parent_code": "467"
+  },
+  {
+   "code": "4672",
+   "name_en": "Wholesale of metals and metal ores",
+   "name_zh": "Wholesale of metals and metal ores",
+   "level": "class",
+   "parent_code": "467"
+  },
+  {
+   "code": "4673",
+   "name_en": "Wholesale of construction materials, hardware, plumbing and heating equipment and supplies",
+   "name_zh": "Wholesale of construction materials, hardware, plumbing and heating equipment and supplies",
+   "level": "class",
+   "parent_code": "467"
+  },
+  {
+   "code": "4679",
+   "name_en": "Wholesale of chemicals, waste and scrap and other products n.e.c.",
+   "name_zh": "Wholesale of chemicals, waste and scrap and other products n.e.c.",
+   "level": "class",
+   "parent_code": "467"
+  },
+  {
+   "code": "469",
+   "name_en": "Non-specialized wholesale trade",
+   "name_zh": "Non-specialized wholesale trade",
+   "level": "group",
+   "parent_code": "46"
+  },
+  {
+   "code": "4690",
+   "name_en": "Non-specialized wholesale trade",
+   "name_zh": "Non-specialized wholesale trade",
+   "level": "class",
+   "parent_code": "469"
+  },
+  {
+   "code": "47",
+   "name_en": "Retail trade",
+   "name_zh": "Retail trade",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "471",
+   "name_en": "Non-specialized retail sale",
+   "name_zh": "Non-specialized retail sale",
+   "level": "group",
+   "parent_code": "47"
+  },
+  {
+   "code": "4711",
+   "name_en": "Non-specialized retail sale with food, beverages or tobacco predominating",
+   "name_zh": "Non-specialized retail sale with food, beverages or tobacco predominating",
+   "level": "class",
+   "parent_code": "471"
+  },
+  {
+   "code": "4719",
+   "name_en": "Other non-specialized retail sale",
+   "name_zh": "Other non-specialized retail sale",
+   "level": "class",
+   "parent_code": "471"
+  },
+  {
+   "code": "472",
+   "name_en": "Retail sale of food, beverages and tobacco",
+   "name_zh": "Retail sale of food, beverages and tobacco",
+   "level": "group",
+   "parent_code": "47"
+  },
+  {
+   "code": "4721",
+   "name_en": "Retail sale of food",
+   "name_zh": "Retail sale of food",
+   "level": "class",
+   "parent_code": "472"
+  },
+  {
+   "code": "4722",
+   "name_en": "Retail sale of beverages",
+   "name_zh": "Retail sale of beverages",
+   "level": "class",
+   "parent_code": "472"
+  },
+  {
+   "code": "4723",
+   "name_en": "Retail sale of tobacco products",
+   "name_zh": "Retail sale of tobacco products",
+   "level": "class",
+   "parent_code": "472"
+  },
+  {
+   "code": "473",
+   "name_en": "Retail sale of automotive fuel",
+   "name_zh": "Retail sale of automotive fuel",
+   "level": "group",
+   "parent_code": "47"
+  },
+  {
+   "code": "4730",
+   "name_en": "Retail sale of automotive fuel",
+   "name_zh": "Retail sale of automotive fuel",
+   "level": "class",
+   "parent_code": "473"
+  },
+  {
+   "code": "474",
+   "name_en": "Retail sale of information and communication equipment",
+   "name_zh": "Retail sale of information and communication equipment",
+   "level": "group",
+   "parent_code": "47"
+  },
+  {
+   "code": "4740",
+   "name_en": "Retail sale of information and communication equipment",
+   "name_zh": "Retail sale of information and communication equipment",
+   "level": "class",
+   "parent_code": "474"
+  },
+  {
+   "code": "475",
+   "name_en": "Retail sale of other household equipment",
+   "name_zh": "Retail sale of other household equipment",
+   "level": "group",
+   "parent_code": "47"
+  },
+  {
+   "code": "4751",
+   "name_en": "Retail sale of textiles",
+   "name_zh": "Retail sale of textiles",
+   "level": "class",
+   "parent_code": "475"
+  },
+  {
+   "code": "4752",
+   "name_en": "Retail sale of hardware, building materials, paints and glass",
+   "name_zh": "Retail sale of hardware, building materials, paints and glass",
+   "level": "class",
+   "parent_code": "475"
+  },
+  {
+   "code": "4753",
+   "name_en": "Retail sale of carpets, rugs, wall and floor coverings",
+   "name_zh": "Retail sale of carpets, rugs, wall and floor coverings",
+   "level": "class",
+   "parent_code": "475"
+  },
+  {
+   "code": "4759",
+   "name_en": "Retail sale of electrical household appliances, furniture, lighting equipment and other household articles",
+   "name_zh": "Retail sale of electrical household appliances, furniture, lighting equipment and other household articles",
+   "level": "class",
+   "parent_code": "475"
+  },
+  {
+   "code": "476",
+   "name_en": "Retail sale of cultural and recreational goods",
+   "name_zh": "Retail sale of cultural and recreational goods",
+   "level": "group",
+   "parent_code": "47"
+  },
+  {
+   "code": "4761",
+   "name_en": "Retail sale of books, newspapers, stationery and office supplies",
+   "name_zh": "Retail sale of books, newspapers, stationery and office supplies",
+   "level": "class",
+   "parent_code": "476"
+  },
+  {
+   "code": "4762",
+   "name_en": "Retail sale of sporting equipment",
+   "name_zh": "Retail sale of sporting equipment",
+   "level": "class",
+   "parent_code": "476"
+  },
+  {
+   "code": "4763",
+   "name_en": "Retail sale of games and toys",
+   "name_zh": "Retail sale of games and toys",
+   "level": "class",
+   "parent_code": "476"
+  },
+  {
+   "code": "4769",
+   "name_en": "Retail sale of cultural and recreational goods n.e.c.",
+   "name_zh": "Retail sale of cultural and recreational goods n.e.c.",
+   "level": "class",
+   "parent_code": "476"
+  },
+  {
+   "code": "477",
+   "name_en": "Retail sale of other goods, except motor vehicles and motorcycles",
+   "name_zh": "Retail sale of other goods, except motor vehicles and motorcycles",
+   "level": "group",
+   "parent_code": "47"
+  },
+  {
+   "code": "4771",
+   "name_en": "Retail sale of clothing, footwear and leather articles",
+   "name_zh": "Retail sale of clothing, footwear and leather articles",
+   "level": "class",
+   "parent_code": "477"
+  },
+  {
+   "code": "4772",
+   "name_en": "Retail sale of pharmaceutical and medical goods, cosmetic and toilet articles",
+   "name_zh": "Retail sale of pharmaceutical and medical goods, cosmetic and toilet articles",
+   "level": "class",
+   "parent_code": "477"
+  },
+  {
+   "code": "4773",
+   "name_en": "Retail sale of other new goods n.e.c.",
+   "name_zh": "Retail sale of other new goods n.e.c.",
+   "level": "class",
+   "parent_code": "477"
+  },
+  {
+   "code": "4774",
+   "name_en": "Retail sale of second-hand goods",
+   "name_zh": "Retail sale of second-hand goods",
+   "level": "class",
+   "parent_code": "477"
+  },
+  {
+   "code": "478",
+   "name_en": "Retail sale of motor vehicles, motorcycles and related parts and accessories",
+   "name_zh": "Retail sale of motor vehicles, motorcycles and related parts and accessories",
+   "level": "group",
+   "parent_code": "47"
+  },
+  {
+   "code": "4781",
+   "name_en": "Retail sale of motor vehicles",
+   "name_zh": "Retail sale of motor vehicles",
+   "level": "class",
+   "parent_code": "478"
+  },
+  {
+   "code": "4782",
+   "name_en": "Retail sale of motor vehicle parts and accessories",
+   "name_zh": "Retail sale of motor vehicle parts and accessories",
+   "level": "class",
+   "parent_code": "478"
+  },
+  {
+   "code": "4783",
+   "name_en": "Retail sale of motorcycles, motorcycles parts and accessories",
+   "name_zh": "Retail sale of motorcycles, motorcycles parts and accessories",
+   "level": "class",
+   "parent_code": "478"
+  },
+  {
+   "code": "479",
+   "name_en": "Intermediation service activities for retail sale",
+   "name_zh": "Intermediation service activities for retail sale",
+   "level": "group",
+   "parent_code": "47"
+  },
+  {
+   "code": "4790",
+   "name_en": "Intermediation service activities for retail sale",
+   "name_zh": "Intermediation service activities for retail sale",
+   "level": "class",
+   "parent_code": "479"
+  },
+  {
+   "code": "H",
+   "name_en": "Transportation and storage",
+   "name_zh": "Transportation and storage",
+   "level": "section",
+   "parent_code": null
+  },
+  {
+   "code": "49",
+   "name_en": "Land transport and transport via pipelines",
+   "name_zh": "Land transport and transport via pipelines",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "491",
+   "name_en": "Transport via railways",
+   "name_zh": "Transport via railways",
+   "level": "group",
+   "parent_code": "49"
+  },
+  {
+   "code": "4911",
+   "name_en": "Passenger rail transport, interurban",
+   "name_zh": "Passenger rail transport, interurban",
+   "level": "class",
+   "parent_code": "491"
+  },
+  {
+   "code": "4912",
+   "name_en": "Freight rail transport",
+   "name_zh": "Freight rail transport",
+   "level": "class",
+   "parent_code": "491"
+  },
+  {
+   "code": "492",
+   "name_en": "Other land transport",
+   "name_zh": "Other land transport",
+   "level": "group",
+   "parent_code": "49"
+  },
+  {
+   "code": "4921",
+   "name_en": "Urban and suburban passenger land transport",
+   "name_zh": "Urban and suburban passenger land transport",
+   "level": "class",
+   "parent_code": "492"
+  },
+  {
+   "code": "4922",
+   "name_en": "Other passenger land transport",
+   "name_zh": "Other passenger land transport",
+   "level": "class",
+   "parent_code": "492"
+  },
+  {
+   "code": "4923",
+   "name_en": "Freight transport by road",
+   "name_zh": "Freight transport by road",
+   "level": "class",
+   "parent_code": "492"
+  },
+  {
+   "code": "493",
+   "name_en": "Transport via pipeline",
+   "name_zh": "Transport via pipeline",
+   "level": "group",
+   "parent_code": "49"
+  },
+  {
+   "code": "4930",
+   "name_en": "Transport via pipeline",
+   "name_zh": "Transport via pipeline",
+   "level": "class",
+   "parent_code": "493"
+  },
+  {
+   "code": "50",
+   "name_en": "Water transport",
+   "name_zh": "Water transport",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "501",
+   "name_en": "Sea and coastal water transport",
+   "name_zh": "Sea and coastal water transport",
+   "level": "group",
+   "parent_code": "50"
+  },
+  {
+   "code": "5011",
+   "name_en": "Sea and coastal passenger water transport",
+   "name_zh": "Sea and coastal passenger water transport",
+   "level": "class",
+   "parent_code": "501"
+  },
+  {
+   "code": "5012",
+   "name_en": "Sea and coastal freight water transport",
+   "name_zh": "Sea and coastal freight water transport",
+   "level": "class",
+   "parent_code": "501"
+  },
+  {
+   "code": "502",
+   "name_en": "Inland water transport",
+   "name_zh": "Inland water transport",
+   "level": "group",
+   "parent_code": "50"
+  },
+  {
+   "code": "5021",
+   "name_en": "Inland passenger water transport",
+   "name_zh": "Inland passenger water transport",
+   "level": "class",
+   "parent_code": "502"
+  },
+  {
+   "code": "5022",
+   "name_en": "Inland freight water transport",
+   "name_zh": "Inland freight water transport",
+   "level": "class",
+   "parent_code": "502"
+  },
+  {
+   "code": "51",
+   "name_en": "Air transport",
+   "name_zh": "Air transport",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "511",
+   "name_en": "Passenger air transport",
+   "name_zh": "Passenger air transport",
+   "level": "group",
+   "parent_code": "51"
+  },
+  {
+   "code": "5110",
+   "name_en": "Passenger air transport",
+   "name_zh": "Passenger air transport",
+   "level": "class",
+   "parent_code": "511"
+  },
+  {
+   "code": "512",
+   "name_en": "Freight air transport",
+   "name_zh": "Freight air transport",
+   "level": "group",
+   "parent_code": "51"
+  },
+  {
+   "code": "5120",
+   "name_en": "Freight air transport",
+   "name_zh": "Freight air transport",
+   "level": "class",
+   "parent_code": "512"
+  },
+  {
+   "code": "52",
+   "name_en": "Warehousing and support activities for transportation",
+   "name_zh": "Warehousing and support activities for transportation",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "521",
+   "name_en": "Warehousing and storage",
+   "name_zh": "Warehousing and storage",
+   "level": "group",
+   "parent_code": "52"
+  },
+  {
+   "code": "5210",
+   "name_en": "Warehousing and storage",
+   "name_zh": "Warehousing and storage",
+   "level": "class",
+   "parent_code": "521"
+  },
+  {
+   "code": "522",
+   "name_en": "Support activities for transportation",
+   "name_zh": "Support activities for transportation",
+   "level": "group",
+   "parent_code": "52"
+  },
+  {
+   "code": "5221",
+   "name_en": "Service activities incidental to land transportation",
+   "name_zh": "Service activities incidental to land transportation",
+   "level": "class",
+   "parent_code": "522"
+  },
+  {
+   "code": "5222",
+   "name_en": "Service activities incidental to water transportation",
+   "name_zh": "Service activities incidental to water transportation",
+   "level": "class",
+   "parent_code": "522"
+  },
+  {
+   "code": "5223",
+   "name_en": "Service activities incidental to air transportation",
+   "name_zh": "Service activities incidental to air transportation",
+   "level": "class",
+   "parent_code": "522"
+  },
+  {
+   "code": "5224",
+   "name_en": "Cargo handling",
+   "name_zh": "Cargo handling",
+   "level": "class",
+   "parent_code": "522"
+  },
+  {
+   "code": "5229",
+   "name_en": "Other support activities for transportation",
+   "name_zh": "Other support activities for transportation",
+   "level": "class",
+   "parent_code": "522"
+  },
+  {
+   "code": "523",
+   "name_en": "Intermediation service activities for transportation",
+   "name_zh": "Intermediation service activities for transportation",
+   "level": "group",
+   "parent_code": "52"
+  },
+  {
+   "code": "5231",
+   "name_en": "Intermediation service activities for freight transportation",
+   "name_zh": "Intermediation service activities for freight transportation",
+   "level": "class",
+   "parent_code": "523"
+  },
+  {
+   "code": "5232",
+   "name_en": "Intermediation service activities for passenger transportation",
+   "name_zh": "Intermediation service activities for passenger transportation",
+   "level": "class",
+   "parent_code": "523"
+  },
+  {
+   "code": "53",
+   "name_en": "Postal and courier activities",
+   "name_zh": "Postal and courier activities",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "531",
+   "name_en": "Postal activities",
+   "name_zh": "Postal activities",
+   "level": "group",
+   "parent_code": "53"
+  },
+  {
+   "code": "5310",
+   "name_en": "Postal activities",
+   "name_zh": "Postal activities",
+   "level": "class",
+   "parent_code": "531"
+  },
+  {
+   "code": "532",
+   "name_en": "Courier activities",
+   "name_zh": "Courier activities",
+   "level": "group",
+   "parent_code": "53"
+  },
+  {
+   "code": "5320",
+   "name_en": "Courier activities",
+   "name_zh": "Courier activities",
+   "level": "class",
+   "parent_code": "532"
+  },
+  {
+   "code": "533",
+   "name_en": "Intermediation service activities for postal and courier activities",
+   "name_zh": "Intermediation service activities for postal and courier activities",
+   "level": "group",
+   "parent_code": "53"
+  },
+  {
+   "code": "5330",
+   "name_en": "Intermediation service activities for postal and courier activities",
+   "name_zh": "Intermediation service activities for postal and courier activities",
+   "level": "class",
+   "parent_code": "533"
+  },
+  {
+   "code": "I",
+   "name_en": "Accommodation and food service activities",
+   "name_zh": "Accommodation and food service activities",
+   "level": "section",
+   "parent_code": null
+  },
+  {
+   "code": "55",
+   "name_en": "Accommodation",
+   "name_zh": "Accommodation",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "551",
+   "name_en": "Hotels and similar accommodation activities",
+   "name_zh": "Hotels and similar accommodation activities",
+   "level": "group",
+   "parent_code": "55"
+  },
+  {
+   "code": "5510",
+   "name_en": "Hotels and similar accommodation activities",
+   "name_zh": "Hotels and similar accommodation activities",
+   "level": "class",
+   "parent_code": "551"
+  },
+  {
+   "code": "552",
+   "name_en": "Other short term accommodation activities",
+   "name_zh": "Other short term accommodation activities",
+   "level": "group",
+   "parent_code": "55"
+  },
+  {
+   "code": "5520",
+   "name_en": "Other short term accommodation activities",
+   "name_zh": "Other short term accommodation activities",
+   "level": "class",
+   "parent_code": "552"
+  },
+  {
+   "code": "553",
+   "name_en": "Camping grounds, recreational vehicle parks and trailer parks",
+   "name_zh": "Camping grounds, recreational vehicle parks and trailer parks",
+   "level": "group",
+   "parent_code": "55"
+  },
+  {
+   "code": "5530",
+   "name_en": "Camping grounds, recreational vehicle parks and trailer parks",
+   "name_zh": "Camping grounds, recreational vehicle parks and trailer parks",
+   "level": "class",
+   "parent_code": "553"
+  },
+  {
+   "code": "554",
+   "name_en": "Intermediation service activities for accommodation",
+   "name_zh": "Intermediation service activities for accommodation",
+   "level": "group",
+   "parent_code": "55"
+  },
+  {
+   "code": "5540",
+   "name_en": "Intermediation service activities for accommodation",
+   "name_zh": "Intermediation service activities for accommodation",
+   "level": "class",
+   "parent_code": "554"
+  },
+  {
+   "code": "559",
+   "name_en": "Other accommodation n.e.c.",
+   "name_zh": "Other accommodation n.e.c.",
+   "level": "group",
+   "parent_code": "55"
+  },
+  {
+   "code": "5590",
+   "name_en": "Other accommodation n.e.c.",
+   "name_zh": "Other accommodation n.e.c.",
+   "level": "class",
+   "parent_code": "559"
+  },
+  {
+   "code": "56",
+   "name_en": "Food and beverage service activities",
+   "name_zh": "Food and beverage service activities",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "561",
+   "name_en": "Restaurants and mobile food service activities",
+   "name_zh": "Restaurants and mobile food service activities",
+   "level": "group",
+   "parent_code": "56"
+  },
+  {
+   "code": "5610",
+   "name_en": "Restaurants and mobile food service activities",
+   "name_zh": "Restaurants and mobile food service activities",
+   "level": "class",
+   "parent_code": "561"
+  },
+  {
+   "code": "562",
+   "name_en": "Event catering and other food service activities",
+   "name_zh": "Event catering and other food service activities",
+   "level": "group",
+   "parent_code": "56"
+  },
+  {
+   "code": "5621",
+   "name_en": "Event catering activities",
+   "name_zh": "Event catering activities",
+   "level": "class",
+   "parent_code": "562"
+  },
+  {
+   "code": "5629",
+   "name_en": "Other food service activities",
+   "name_zh": "Other food service activities",
+   "level": "class",
+   "parent_code": "562"
+  },
+  {
+   "code": "563",
+   "name_en": "Beverage serving activities",
+   "name_zh": "Beverage serving activities",
+   "level": "group",
+   "parent_code": "56"
+  },
+  {
+   "code": "5630",
+   "name_en": "Beverage serving activities",
+   "name_zh": "Beverage serving activities",
+   "level": "class",
+   "parent_code": "563"
+  },
+  {
+   "code": "564",
+   "name_en": "Intermediation service activities for food and beverage services activities",
+   "name_zh": "Intermediation service activities for food and beverage services activities",
+   "level": "group",
+   "parent_code": "56"
+  },
+  {
+   "code": "5640",
+   "name_en": "Intermediation service activities for food and beverage services activities",
+   "name_zh": "Intermediation service activities for food and beverage services activities",
+   "level": "class",
+   "parent_code": "564"
+  },
+  {
+   "code": "J",
+   "name_en": "Publishing, broadcasting, and content production and distribution activities",
+   "name_zh": "Publishing, broadcasting, and content production and distribution activities",
+   "level": "section",
+   "parent_code": null
+  },
+  {
+   "code": "58",
+   "name_en": "Publishing activities",
+   "name_zh": "Publishing activities",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "581",
+   "name_en": "Publishing of books, newspapers, periodicals and other publishing activities",
+   "name_zh": "Publishing of books, newspapers, periodicals and other publishing activities",
+   "level": "group",
+   "parent_code": "58"
+  },
+  {
+   "code": "5811",
+   "name_en": "Publishing of books",
+   "name_zh": "Publishing of books",
+   "level": "class",
+   "parent_code": "581"
+  },
+  {
+   "code": "5812",
+   "name_en": "Publishing of newspapers",
+   "name_zh": "Publishing of newspapers",
+   "level": "class",
+   "parent_code": "581"
+  },
+  {
+   "code": "5813",
+   "name_en": "Publishing of journals and periodicals",
+   "name_zh": "Publishing of journals and periodicals",
+   "level": "class",
+   "parent_code": "581"
+  },
+  {
+   "code": "5819",
+   "name_en": "Other publishing activities",
+   "name_zh": "Other publishing activities",
+   "level": "class",
+   "parent_code": "581"
+  },
+  {
+   "code": "582",
+   "name_en": "Software publishing",
+   "name_zh": "Software publishing",
+   "level": "group",
+   "parent_code": "58"
+  },
+  {
+   "code": "5821",
+   "name_en": "Publishing of video games",
+   "name_zh": "Publishing of video games",
+   "level": "class",
+   "parent_code": "582"
+  },
+  {
+   "code": "5829",
+   "name_en": "Other software publishing",
+   "name_zh": "Other software publishing",
+   "level": "class",
+   "parent_code": "582"
+  },
+  {
+   "code": "59",
+   "name_en": "Motion picture, video and television programme production, sound recording and music publishing activities",
+   "name_zh": "Motion picture, video and television programme production, sound recording and music publishing activities",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "591",
+   "name_en": "Motion picture, video and television programme activities",
+   "name_zh": "Motion picture, video and television programme activities",
+   "level": "group",
+   "parent_code": "59"
+  },
+  {
+   "code": "5911",
+   "name_en": "Motion picture, video and television programme production activities",
+   "name_zh": "Motion picture, video and television programme production activities",
+   "level": "class",
+   "parent_code": "591"
+  },
+  {
+   "code": "5912",
+   "name_en": "Motion picture, video and television programme post-production activities",
+   "name_zh": "Motion picture, video and television programme post-production activities",
+   "level": "class",
+   "parent_code": "591"
+  },
+  {
+   "code": "5913",
+   "name_en": "Motion picture, video and television programme distribution activities",
+   "name_zh": "Motion picture, video and television programme distribution activities",
+   "level": "class",
+   "parent_code": "591"
+  },
+  {
+   "code": "5914",
+   "name_en": "Motion picture projection activities",
+   "name_zh": "Motion picture projection activities",
+   "level": "class",
+   "parent_code": "591"
+  },
+  {
+   "code": "592",
+   "name_en": "Sound recording and music publishing activities",
+   "name_zh": "Sound recording and music publishing activities",
+   "level": "group",
+   "parent_code": "59"
+  },
+  {
+   "code": "5920",
+   "name_en": "Sound recording and music publishing activities",
+   "name_zh": "Sound recording and music publishing activities",
+   "level": "class",
+   "parent_code": "592"
+  },
+  {
+   "code": "60",
+   "name_en": "Programming, broadcasting, news agency and other content distribution activities",
+   "name_zh": "Programming, broadcasting, news agency and other content distribution activities",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "601",
+   "name_en": "Radio broadcasting and audio distribution activities",
+   "name_zh": "Radio broadcasting and audio distribution activities",
+   "level": "group",
+   "parent_code": "60"
+  },
+  {
+   "code": "6010",
+   "name_en": "Radio broadcasting and audio distribution activities",
+   "name_zh": "Radio broadcasting and audio distribution activities",
+   "level": "class",
+   "parent_code": "601"
+  },
+  {
+   "code": "602",
+   "name_en": "Television programming, broadcasting and video distribution activities",
+   "name_zh": "Television programming, broadcasting and video distribution activities",
+   "level": "group",
+   "parent_code": "60"
+  },
+  {
+   "code": "6020",
+   "name_en": "Television programming, broadcasting and video distribution activities",
+   "name_zh": "Television programming, broadcasting and video distribution activities",
+   "level": "class",
+   "parent_code": "602"
+  },
+  {
+   "code": "603",
+   "name_en": "News agency and other content distribution activities",
+   "name_zh": "News agency and other content distribution activities",
+   "level": "group",
+   "parent_code": "60"
+  },
+  {
+   "code": "6031",
+   "name_en": "News agency activities",
+   "name_zh": "News agency activities",
+   "level": "class",
+   "parent_code": "603"
+  },
+  {
+   "code": "6039",
+   "name_en": "Social network sites and other content distribution activities",
+   "name_zh": "Social network sites and other content distribution activities",
+   "level": "class",
+   "parent_code": "603"
+  },
+  {
+   "code": "K",
+   "name_en": "Telecommunications, computer programming, consultancy, computing infrastructure, and other information service activities",
+   "name_zh": "Telecommunications, computer programming, consultancy, computing infrastructure, and other information service activities",
+   "level": "section",
+   "parent_code": null
+  },
+  {
+   "code": "61",
+   "name_en": "Telecommunications",
+   "name_zh": "Telecommunications",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "611",
+   "name_en": "Wired, wireless, and satellite telecommunication activities",
+   "name_zh": "Wired, wireless, and satellite telecommunication activities",
+   "level": "group",
+   "parent_code": "61"
+  },
+  {
+   "code": "6110",
+   "name_en": "Wired, wireless, and satellite telecommunication activities",
+   "name_zh": "Wired, wireless, and satellite telecommunication activities",
+   "level": "class",
+   "parent_code": "611"
+  },
+  {
+   "code": "612",
+   "name_en": "Telecommunication resellingÂ activitiesÂ and intermediation serviceÂ activitiesÂ for telecommunication",
+   "name_zh": "Telecommunication resellingÂ activitiesÂ and intermediation serviceÂ activitiesÂ for telecommunication",
+   "level": "group",
+   "parent_code": "61"
+  },
+  {
+   "code": "6120",
+   "name_en": "Telecommunication resellingÂ activitiesÂ and intermediation serviceÂ activitiesÂ for telecommunication",
+   "name_zh": "Telecommunication resellingÂ activitiesÂ and intermediation serviceÂ activitiesÂ for telecommunication",
+   "level": "class",
+   "parent_code": "612"
+  },
+  {
+   "code": "619",
+   "name_en": "Other telecommunication activities",
+   "name_zh": "Other telecommunication activities",
+   "level": "group",
+   "parent_code": "61"
+  },
+  {
+   "code": "6190",
+   "name_en": "Other telecommunication activities",
+   "name_zh": "Other telecommunication activities",
+   "level": "class",
+   "parent_code": "619"
+  },
+  {
+   "code": "62",
+   "name_en": "Computer programming, consultancy and related activities",
+   "name_zh": "Computer programming, consultancy and related activities",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "621",
+   "name_en": "Computer programming activities",
+   "name_zh": "Computer programming activities",
+   "level": "group",
+   "parent_code": "62"
+  },
+  {
+   "code": "6211",
+   "name_en": "Development of video games, video game software, and video game software tools",
+   "name_zh": "Development of video games, video game software, and video game software tools",
+   "level": "class",
+   "parent_code": "621"
+  },
+  {
+   "code": "6219",
+   "name_en": "Other computer programming activities",
+   "name_zh": "Other computer programming activities",
+   "level": "class",
+   "parent_code": "621"
+  },
+  {
+   "code": "622",
+   "name_en": "Computer consultancy and computer facilities management activities",
+   "name_zh": "Computer consultancy and computer facilities management activities",
+   "level": "group",
+   "parent_code": "62"
+  },
+  {
+   "code": "6220",
+   "name_en": "Computer consultancy and computer facilities management activities",
+   "name_zh": "Computer consultancy and computer facilities management activities",
+   "level": "class",
+   "parent_code": "622"
+  },
+  {
+   "code": "629",
+   "name_en": "Other information technology and computer service activities",
+   "name_zh": "Other information technology and computer service activities",
+   "level": "group",
+   "parent_code": "62"
+  },
+  {
+   "code": "6290",
+   "name_en": "Other information technology and computer service activities",
+   "name_zh": "Other information technology and computer service activities",
+   "level": "class",
+   "parent_code": "629"
+  },
+  {
+   "code": "63",
+   "name_en": "Computing infrastructure, data processing, hosting, and other information service activities",
+   "name_zh": "Computing infrastructure, data processing, hosting, and other information service activities",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "631",
+   "name_en": "Computing infrastructure, data processing, hosting and related activities",
+   "name_zh": "Computing infrastructure, data processing, hosting and related activities",
+   "level": "group",
+   "parent_code": "63"
+  },
+  {
+   "code": "6310",
+   "name_en": "Computing infrastructure, data processing, hosting and related activities",
+   "name_zh": "Computing infrastructure, data processing, hosting and related activities",
+   "level": "class",
+   "parent_code": "631"
+  },
+  {
+   "code": "639",
+   "name_en": "Web search portals activities and other information service activities",
+   "name_zh": "Web search portals activities and other information service activities",
+   "level": "group",
+   "parent_code": "63"
+  },
+  {
+   "code": "6390",
+   "name_en": "Web search portals activities and other information service activities",
+   "name_zh": "Web search portals activities and other information service activities",
+   "level": "class",
+   "parent_code": "639"
+  },
+  {
+   "code": "L",
+   "name_en": "Financial and insurance activities",
+   "name_zh": "Financial and insurance activities",
+   "level": "section",
+   "parent_code": null
+  },
+  {
+   "code": "64",
+   "name_en": "Financial service activities, except insurance and pension funding",
+   "name_zh": "Financial service activities, except insurance and pension funding",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "641",
+   "name_en": "Monetary intermediation",
+   "name_zh": "Monetary intermediation",
+   "level": "group",
+   "parent_code": "64"
+  },
+  {
+   "code": "6411",
+   "name_en": "Central banking",
+   "name_zh": "Central banking",
+   "level": "class",
+   "parent_code": "641"
+  },
+  {
+   "code": "6419",
+   "name_en": "Other monetary intermediation",
+   "name_zh": "Other monetary intermediation",
+   "level": "class",
+   "parent_code": "641"
+  },
+  {
+   "code": "642",
+   "name_en": "Activities of holding companies and financing conduits",
+   "name_zh": "Activities of holding companies and financing conduits",
+   "level": "group",
+   "parent_code": "64"
+  },
+  {
+   "code": "6421",
+   "name_en": "Activities of holding companies",
+   "name_zh": "Activities of holding companies",
+   "level": "class",
+   "parent_code": "642"
+  },
+  {
+   "code": "6422",
+   "name_en": "Activities of financing conduits",
+   "name_zh": "Activities of financing conduits",
+   "level": "class",
+   "parent_code": "642"
+  },
+  {
+   "code": "643",
+   "name_en": "Activities of trusts, funds and similar financial entities",
+   "name_zh": "Activities of trusts, funds and similar financial entities",
+   "level": "group",
+   "parent_code": "64"
+  },
+  {
+   "code": "6431",
+   "name_en": "Activities of money market funds",
+   "name_zh": "Activities of money market funds",
+   "level": "class",
+   "parent_code": "643"
+  },
+  {
+   "code": "6432",
+   "name_en": "Activities of non-money market investments funds",
+   "name_zh": "Activities of non-money market investments funds",
+   "level": "class",
+   "parent_code": "643"
+  },
+  {
+   "code": "6433",
+   "name_en": "Activities of trust, estate and agency accounts",
+   "name_zh": "Activities of trust, estate and agency accounts",
+   "level": "class",
+   "parent_code": "643"
+  },
+  {
+   "code": "649",
+   "name_en": "Other financial service activities, except insurance and pension funding activities",
+   "name_zh": "Other financial service activities, except insurance and pension funding activities",
+   "level": "group",
+   "parent_code": "64"
+  },
+  {
+   "code": "6491",
+   "name_en": "Financial leasing activities",
+   "name_zh": "Financial leasing activities",
+   "level": "class",
+   "parent_code": "649"
+  },
+  {
+   "code": "6492",
+   "name_en": "International trade financing activities",
+   "name_zh": "International trade financing activities",
+   "level": "class",
+   "parent_code": "649"
+  },
+  {
+   "code": "6493",
+   "name_en": "Factoring activities",
+   "name_zh": "Factoring activities",
+   "level": "class",
+   "parent_code": "649"
+  },
+  {
+   "code": "6494",
+   "name_en": "Securitisation activities",
+   "name_zh": "Securitisation activities",
+   "level": "class",
+   "parent_code": "649"
+  },
+  {
+   "code": "6495",
+   "name_en": "Other credit granting activities",
+   "name_zh": "Other credit granting activities",
+   "level": "class",
+   "parent_code": "649"
+  },
+  {
+   "code": "6499",
+   "name_en": "Other financial service activities n.e.c., except insurance and pension funding activities",
+   "name_zh": "Other financial service activities n.e.c., except insurance and pension funding activities",
+   "level": "class",
+   "parent_code": "649"
+  },
+  {
+   "code": "65",
+   "name_en": "Insurance, reinsurance and pension funding, except compulsory social security",
+   "name_zh": "Insurance, reinsurance and pension funding, except compulsory social security",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "651",
+   "name_en": "Insurance",
+   "name_zh": "Insurance",
+   "level": "group",
+   "parent_code": "65"
+  },
+  {
+   "code": "6511",
+   "name_en": "Life insurance",
+   "name_zh": "Life insurance",
+   "level": "class",
+   "parent_code": "651"
+  },
+  {
+   "code": "6512",
+   "name_en": "Non-life insurance",
+   "name_zh": "Non-life insurance",
+   "level": "class",
+   "parent_code": "651"
+  },
+  {
+   "code": "652",
+   "name_en": "Reinsurance",
+   "name_zh": "Reinsurance",
+   "level": "group",
+   "parent_code": "65"
+  },
+  {
+   "code": "6520",
+   "name_en": "Reinsurance",
+   "name_zh": "Reinsurance",
+   "level": "class",
+   "parent_code": "652"
+  },
+  {
+   "code": "653",
+   "name_en": "Pension funding",
+   "name_zh": "Pension funding",
+   "level": "group",
+   "parent_code": "65"
+  },
+  {
+   "code": "6530",
+   "name_en": "Pension funding",
+   "name_zh": "Pension funding",
+   "level": "class",
+   "parent_code": "653"
+  },
+  {
+   "code": "66",
+   "name_en": "Activities auxiliary to financial service and insurance activities",
+   "name_zh": "Activities auxiliary to financial service and insurance activities",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "661",
+   "name_en": "Activities auxiliary to financial services, except insurance and pension funding",
+   "name_zh": "Activities auxiliary to financial services, except insurance and pension funding",
+   "level": "group",
+   "parent_code": "66"
+  },
+  {
+   "code": "6611",
+   "name_en": "Administration of financial markets",
+   "name_zh": "Administration of financial markets",
+   "level": "class",
+   "parent_code": "661"
+  },
+  {
+   "code": "6612",
+   "name_en": "Security and commodity contracts brokerage",
+   "name_zh": "Security and commodity contracts brokerage",
+   "level": "class",
+   "parent_code": "661"
+  },
+  {
+   "code": "6619",
+   "name_en": "Other activities auxiliary to financial service activities, except insurance and pension funding",
+   "name_zh": "Other activities auxiliary to financial service activities, except insurance and pension funding",
+   "level": "class",
+   "parent_code": "661"
+  },
+  {
+   "code": "662",
+   "name_en": "Activities auxiliary to insurance and pension funding",
+   "name_zh": "Activities auxiliary to insurance and pension funding",
+   "level": "group",
+   "parent_code": "66"
+  },
+  {
+   "code": "6621",
+   "name_en": "Risk and damage evaluation",
+   "name_zh": "Risk and damage evaluation",
+   "level": "class",
+   "parent_code": "662"
+  },
+  {
+   "code": "6622",
+   "name_en": "Activities of insurance agents and brokers",
+   "name_zh": "Activities of insurance agents and brokers",
+   "level": "class",
+   "parent_code": "662"
+  },
+  {
+   "code": "6629",
+   "name_en": "Other activities auxiliary to insurance and pension funding",
+   "name_zh": "Other activities auxiliary to insurance and pension funding",
+   "level": "class",
+   "parent_code": "662"
+  },
+  {
+   "code": "663",
+   "name_en": "Fund management activities",
+   "name_zh": "Fund management activities",
+   "level": "group",
+   "parent_code": "66"
+  },
+  {
+   "code": "6630",
+   "name_en": "Fund management activities",
+   "name_zh": "Fund management activities",
+   "level": "class",
+   "parent_code": "663"
+  },
+  {
+   "code": "M",
+   "name_en": "Real estate activities",
+   "name_zh": "Real estate activities",
+   "level": "section",
+   "parent_code": null
+  },
+  {
+   "code": "68",
+   "name_en": "Real estate activities",
+   "name_zh": "Real estate activities",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "681",
+   "name_en": "Real estate activities with own or leased property",
+   "name_zh": "Real estate activities with own or leased property",
+   "level": "group",
+   "parent_code": "68"
+  },
+  {
+   "code": "6810",
+   "name_en": "Real estate activities with own or leased property",
+   "name_zh": "Real estate activities with own or leased property",
+   "level": "class",
+   "parent_code": "681"
+  },
+  {
+   "code": "682",
+   "name_en": "Real estate activities on a fee or contract basis",
+   "name_zh": "Real estate activities on a fee or contract basis",
+   "level": "group",
+   "parent_code": "68"
+  },
+  {
+   "code": "6821",
+   "name_en": "Intermediation service activities for real estate",
+   "name_zh": "Intermediation service activities for real estate",
+   "level": "class",
+   "parent_code": "682"
+  },
+  {
+   "code": "6829",
+   "name_en": "Other real estate activities on a fee or contract basis",
+   "name_zh": "Other real estate activities on a fee or contract basis",
+   "level": "class",
+   "parent_code": "682"
+  },
+  {
+   "code": "N",
+   "name_en": "Professional, scientific and technical activities",
+   "name_zh": "Professional, scientific and technical activities",
+   "level": "section",
+   "parent_code": null
+  },
+  {
+   "code": "69",
+   "name_en": "Legal and accounting activities",
+   "name_zh": "Legal and accounting activities",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "691",
+   "name_en": "Legal activities",
+   "name_zh": "Legal activities",
+   "level": "group",
+   "parent_code": "69"
+  },
+  {
+   "code": "6910",
+   "name_en": "Legal activities",
+   "name_zh": "Legal activities",
+   "level": "class",
+   "parent_code": "691"
+  },
+  {
+   "code": "692",
+   "name_en": "Accounting, bookkeeping and auditing activities; tax consultancy",
+   "name_zh": "Accounting, bookkeeping and auditing activities; tax consultancy",
+   "level": "group",
+   "parent_code": "69"
+  },
+  {
+   "code": "6920",
+   "name_en": "Accounting, bookkeeping and auditing activities; tax consultancy",
+   "name_zh": "Accounting, bookkeeping and auditing activities; tax consultancy",
+   "level": "class",
+   "parent_code": "692"
+  },
+  {
+   "code": "70",
+   "name_en": "Activities of head offices; management consultancy activities",
+   "name_zh": "Activities of head offices; management consultancy activities",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "701",
+   "name_en": "Activities of head offices",
+   "name_zh": "Activities of head offices",
+   "level": "group",
+   "parent_code": "70"
+  },
+  {
+   "code": "7010",
+   "name_en": "Activities of head offices",
+   "name_zh": "Activities of head offices",
+   "level": "class",
+   "parent_code": "701"
+  },
+  {
+   "code": "702",
+   "name_en": "Business and other management consultancy activities",
+   "name_zh": "Business and other management consultancy activities",
+   "level": "group",
+   "parent_code": "70"
+  },
+  {
+   "code": "7020",
+   "name_en": "Business and other management consultancy activities",
+   "name_zh": "Business and other management consultancy activities",
+   "level": "class",
+   "parent_code": "702"
+  },
+  {
+   "code": "71",
+   "name_en": "Architectural and engineering activities; technical testing and analysis",
+   "name_zh": "Architectural and engineering activities; technical testing and analysis",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "711",
+   "name_en": "Architectural and engineering, and related technical consultancy activities",
+   "name_zh": "Architectural and engineering, and related technical consultancy activities",
+   "level": "group",
+   "parent_code": "71"
+  },
+  {
+   "code": "7110",
+   "name_en": "Architectural and engineering, and related technical consultancy activities",
+   "name_zh": "Architectural and engineering, and related technical consultancy activities",
+   "level": "class",
+   "parent_code": "711"
+  },
+  {
+   "code": "712",
+   "name_en": "Technical testing and analysis",
+   "name_zh": "Technical testing and analysis",
+   "level": "group",
+   "parent_code": "71"
+  },
+  {
+   "code": "7120",
+   "name_en": "Technical testing and analysis",
+   "name_zh": "Technical testing and analysis",
+   "level": "class",
+   "parent_code": "712"
+  },
+  {
+   "code": "72",
+   "name_en": "Scientific research and development",
+   "name_zh": "Scientific research and development",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "721",
+   "name_en": "Research and experimental development on natural sciences and engineering",
+   "name_zh": "Research and experimental development on natural sciences and engineering",
+   "level": "group",
+   "parent_code": "72"
+  },
+  {
+   "code": "7210",
+   "name_en": "Research and experimental development on natural sciences and engineering",
+   "name_zh": "Research and experimental development on natural sciences and engineering",
+   "level": "class",
+   "parent_code": "721"
+  },
+  {
+   "code": "722",
+   "name_en": "Research and experimental development on social sciences and humanities",
+   "name_zh": "Research and experimental development on social sciences and humanities",
+   "level": "group",
+   "parent_code": "72"
+  },
+  {
+   "code": "7220",
+   "name_en": "Research and experimental development on social sciences and humanities",
+   "name_zh": "Research and experimental development on social sciences and humanities",
+   "level": "class",
+   "parent_code": "722"
+  },
+  {
+   "code": "73",
+   "name_en": "Activities of advertising, market research and public relations",
+   "name_zh": "Activities of advertising, market research and public relations",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "731",
+   "name_en": "Advertising activities",
+   "name_zh": "Advertising activities",
+   "level": "group",
+   "parent_code": "73"
+  },
+  {
+   "code": "7310",
+   "name_en": "Advertising activities",
+   "name_zh": "Advertising activities",
+   "level": "class",
+   "parent_code": "731"
+  },
+  {
+   "code": "732",
+   "name_en": "Market research and public opinion polling activities",
+   "name_zh": "Market research and public opinion polling activities",
+   "level": "group",
+   "parent_code": "73"
+  },
+  {
+   "code": "7320",
+   "name_en": "Market research and public opinion polling activities",
+   "name_zh": "Market research and public opinion polling activities",
+   "level": "class",
+   "parent_code": "732"
+  },
+  {
+   "code": "733",
+   "name_en": "Public relations activities",
+   "name_zh": "Public relations activities",
+   "level": "group",
+   "parent_code": "73"
+  },
+  {
+   "code": "7330",
+   "name_en": "Public relations activities",
+   "name_zh": "Public relations activities",
+   "level": "class",
+   "parent_code": "733"
+  },
+  {
+   "code": "74",
+   "name_en": "Other professional, scientific and technical activities",
+   "name_zh": "Other professional, scientific and technical activities",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "741",
+   "name_en": "Specialized design activities",
+   "name_zh": "Specialized design activities",
+   "level": "group",
+   "parent_code": "74"
+  },
+  {
+   "code": "7410",
+   "name_en": "Specialized design activities",
+   "name_zh": "Specialized design activities",
+   "level": "class",
+   "parent_code": "741"
+  },
+  {
+   "code": "742",
+   "name_en": "Photographic activities",
+   "name_zh": "Photographic activities",
+   "level": "group",
+   "parent_code": "74"
+  },
+  {
+   "code": "7420",
+   "name_en": "Photographic activities",
+   "name_zh": "Photographic activities",
+   "level": "class",
+   "parent_code": "742"
+  },
+  {
+   "code": "743",
+   "name_en": "Translation and interpretation activities",
+   "name_zh": "Translation and interpretation activities",
+   "level": "group",
+   "parent_code": "74"
+  },
+  {
+   "code": "7430",
+   "name_en": "Translation and interpretation activities",
+   "name_zh": "Translation and interpretation activities",
+   "level": "class",
+   "parent_code": "743"
+  },
+  {
+   "code": "749",
+   "name_en": "Other professional, scientific and technical activities n.e.c.",
+   "name_zh": "Other professional, scientific and technical activities n.e.c.",
+   "level": "group",
+   "parent_code": "74"
+  },
+  {
+   "code": "7491",
+   "name_en": "Patent brokering and marketing service activities",
+   "name_zh": "Patent brokering and marketing service activities",
+   "level": "class",
+   "parent_code": "749"
+  },
+  {
+   "code": "7499",
+   "name_en": "All other professional, scientific and technical activities n.e.c.",
+   "name_zh": "All other professional, scientific and technical activities n.e.c.",
+   "level": "class",
+   "parent_code": "749"
+  },
+  {
+   "code": "75",
+   "name_en": "Veterinary activities",
+   "name_zh": "Veterinary activities",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "750",
+   "name_en": "Veterinary activities",
+   "name_zh": "Veterinary activities",
+   "level": "group",
+   "parent_code": "75"
+  },
+  {
+   "code": "7500",
+   "name_en": "Veterinary activities",
+   "name_zh": "Veterinary activities",
+   "level": "class",
+   "parent_code": "750"
+  },
+  {
+   "code": "O",
+   "name_en": "Administrative and support service activities",
+   "name_zh": "Administrative and support service activities",
+   "level": "section",
+   "parent_code": null
+  },
+  {
+   "code": "77",
+   "name_en": "Rental and leasing activities",
+   "name_zh": "Rental and leasing activities",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "771",
+   "name_en": "Rental and leasing of motor vehicles",
+   "name_zh": "Rental and leasing of motor vehicles",
+   "level": "group",
+   "parent_code": "77"
+  },
+  {
+   "code": "7710",
+   "name_en": "Rental and leasing of motor vehicles",
+   "name_zh": "Rental and leasing of motor vehicles",
+   "level": "class",
+   "parent_code": "771"
+  },
+  {
+   "code": "772",
+   "name_en": "Rental and leasing of personal and household goods",
+   "name_zh": "Rental and leasing of personal and household goods",
+   "level": "group",
+   "parent_code": "77"
+  },
+  {
+   "code": "7721",
+   "name_en": "Rental and leasing of recreational and sports goods",
+   "name_zh": "Rental and leasing of recreational and sports goods",
+   "level": "class",
+   "parent_code": "772"
+  },
+  {
+   "code": "7729",
+   "name_en": "Rental and leasing of other personal and household goods",
+   "name_zh": "Rental and leasing of other personal and household goods",
+   "level": "class",
+   "parent_code": "772"
+  },
+  {
+   "code": "773",
+   "name_en": "Rental and leasing of other machinery, equipment and tangible goods",
+   "name_zh": "Rental and leasing of other machinery, equipment and tangible goods",
+   "level": "group",
+   "parent_code": "77"
+  },
+  {
+   "code": "7730",
+   "name_en": "Rental and leasing of other machinery, equipment and tangible goods",
+   "name_zh": "Rental and leasing of other machinery, equipment and tangible goods",
+   "level": "class",
+   "parent_code": "773"
+  },
+  {
+   "code": "774",
+   "name_en": "Leasing of intellectual property and similar products, except copyrighted works",
+   "name_zh": "Leasing of intellectual property and similar products, except copyrighted works",
+   "level": "group",
+   "parent_code": "77"
+  },
+  {
+   "code": "7740",
+   "name_en": "Leasing of intellectual property and similar products, except copyrighted works",
+   "name_zh": "Leasing of intellectual property and similar products, except copyrighted works",
+   "level": "class",
+   "parent_code": "774"
+  },
+  {
+   "code": "775",
+   "name_en": "Intermediation service activities for rental and leasing of tangible goods and non-financial intangible assets",
+   "name_zh": "Intermediation service activities for rental and leasing of tangible goods and non-financial intangible assets",
+   "level": "group",
+   "parent_code": "77"
+  },
+  {
+   "code": "7751",
+   "name_en": "Intermediation service activities for rental and leasing of cars, motorhomes and trailers",
+   "name_zh": "Intermediation service activities for rental and leasing of cars, motorhomes and trailers",
+   "level": "class",
+   "parent_code": "775"
+  },
+  {
+   "code": "7752",
+   "name_en": "Intermediation service activities for rental and leasing of other tangible goods and non-financial intangible assets",
+   "name_zh": "Intermediation service activities for rental and leasing of other tangible goods and non-financial intangible assets",
+   "level": "class",
+   "parent_code": "775"
+  },
+  {
+   "code": "78",
+   "name_en": "Employment activities",
+   "name_zh": "Employment activities",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "781",
+   "name_en": "Activities of employment placement agencies",
+   "name_zh": "Activities of employment placement agencies",
+   "level": "group",
+   "parent_code": "78"
+  },
+  {
+   "code": "7810",
+   "name_en": "Activities of employment placement agencies",
+   "name_zh": "Activities of employment placement agencies",
+   "level": "class",
+   "parent_code": "781"
+  },
+  {
+   "code": "782",
+   "name_en": "Temporary employment agency activities and other human resource provisions",
+   "name_zh": "Temporary employment agency activities and other human resource provisions",
+   "level": "group",
+   "parent_code": "78"
+  },
+  {
+   "code": "7820",
+   "name_en": "Temporary employment agency activities and other human resource provisions",
+   "name_zh": "Temporary employment agency activities and other human resource provisions",
+   "level": "class",
+   "parent_code": "782"
+  },
+  {
+   "code": "79",
+   "name_en": "Travel agency, tour operator, and other travel related activities",
+   "name_zh": "Travel agency, tour operator, and other travel related activities",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "791",
+   "name_en": "Travel agency and tour operator activities",
+   "name_zh": "Travel agency and tour operator activities",
+   "level": "group",
+   "parent_code": "79"
+  },
+  {
+   "code": "7911",
+   "name_en": "Travel agency activities",
+   "name_zh": "Travel agency activities",
+   "level": "class",
+   "parent_code": "791"
+  },
+  {
+   "code": "7912",
+   "name_en": "Tour operator activities",
+   "name_zh": "Tour operator activities",
+   "level": "class",
+   "parent_code": "791"
+  },
+  {
+   "code": "799",
+   "name_en": "Other travel related activities",
+   "name_zh": "Other travel related activities",
+   "level": "group",
+   "parent_code": "79"
+  },
+  {
+   "code": "7990",
+   "name_en": "Other travel related activities",
+   "name_zh": "Other travel related activities",
+   "level": "class",
+   "parent_code": "799"
+  },
+  {
+   "code": "80",
+   "name_en": "Investigation and security activities",
+   "name_zh": "Investigation and security activities",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "801",
+   "name_en": "Investigation and security activities",
+   "name_zh": "Investigation and security activities",
+   "level": "group",
+   "parent_code": "80"
+  },
+  {
+   "code": "8011",
+   "name_en": "Investigation and private security activities",
+   "name_zh": "Investigation and private security activities",
+   "level": "class",
+   "parent_code": "801"
+  },
+  {
+   "code": "8019",
+   "name_en": "Security activities n.e.c.",
+   "name_zh": "Security activities n.e.c.",
+   "level": "class",
+   "parent_code": "801"
+  },
+  {
+   "code": "81",
+   "name_en": "Services to buildings and landscape activities",
+   "name_zh": "Services to buildings and landscape activities",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "811",
+   "name_en": "Combined facilities support activities",
+   "name_zh": "Combined facilities support activities",
+   "level": "group",
+   "parent_code": "81"
+  },
+  {
+   "code": "8110",
+   "name_en": "Combined facilities support activities",
+   "name_zh": "Combined facilities support activities",
+   "level": "class",
+   "parent_code": "811"
+  },
+  {
+   "code": "812",
+   "name_en": "Cleaning activities",
+   "name_zh": "Cleaning activities",
+   "level": "group",
+   "parent_code": "81"
+  },
+  {
+   "code": "8121",
+   "name_en": "General cleaning of buildings",
+   "name_zh": "General cleaning of buildings",
+   "level": "class",
+   "parent_code": "812"
+  },
+  {
+   "code": "8129",
+   "name_en": "Other cleaning activities",
+   "name_zh": "Other cleaning activities",
+   "level": "class",
+   "parent_code": "812"
+  },
+  {
+   "code": "813",
+   "name_en": "Landscape service activities",
+   "name_zh": "Landscape service activities",
+   "level": "group",
+   "parent_code": "81"
+  },
+  {
+   "code": "8130",
+   "name_en": "Landscape service activities",
+   "name_zh": "Landscape service activities",
+   "level": "class",
+   "parent_code": "813"
+  },
+  {
+   "code": "82",
+   "name_en": "Office administrative, office support and other business support activities",
+   "name_zh": "Office administrative, office support and other business support activities",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "821",
+   "name_en": "Office administrative and support activities",
+   "name_zh": "Office administrative and support activities",
+   "level": "group",
+   "parent_code": "82"
+  },
+  {
+   "code": "8210",
+   "name_en": "Office administrative and support activities",
+   "name_zh": "Office administrative and support activities",
+   "level": "class",
+   "parent_code": "821"
+  },
+  {
+   "code": "822",
+   "name_en": "Activities of call centres",
+   "name_zh": "Activities of call centres",
+   "level": "group",
+   "parent_code": "82"
+  },
+  {
+   "code": "8220",
+   "name_en": "Activities of call centres",
+   "name_zh": "Activities of call centres",
+   "level": "class",
+   "parent_code": "822"
+  },
+  {
+   "code": "823",
+   "name_en": "Organization of conventions and trade shows",
+   "name_zh": "Organization of conventions and trade shows",
+   "level": "group",
+   "parent_code": "82"
+  },
+  {
+   "code": "8230",
+   "name_en": "Organization of conventions and trade shows",
+   "name_zh": "Organization of conventions and trade shows",
+   "level": "class",
+   "parent_code": "823"
+  },
+  {
+   "code": "824",
+   "name_en": "Intermediation service activities for business support activities n.e.c., except financial intermediation",
+   "name_zh": "Intermediation service activities for business support activities n.e.c., except financial intermediation",
+   "level": "group",
+   "parent_code": "82"
+  },
+  {
+   "code": "8240",
+   "name_en": "Intermediation service activities for business support activities n.e.c., except financial intermediation",
+   "name_zh": "Intermediation service activities for business support activities n.e.c., except financial intermediation",
+   "level": "class",
+   "parent_code": "824"
+  },
+  {
+   "code": "829",
+   "name_en": "Business support service activities n.e.c.",
+   "name_zh": "Business support service activities n.e.c.",
+   "level": "group",
+   "parent_code": "82"
+  },
+  {
+   "code": "8291",
+   "name_en": "Activities of collection agencies and credit bureaus",
+   "name_zh": "Activities of collection agencies and credit bureaus",
+   "level": "class",
+   "parent_code": "829"
+  },
+  {
+   "code": "8292",
+   "name_en": "Packaging activities",
+   "name_zh": "Packaging activities",
+   "level": "class",
+   "parent_code": "829"
+  },
+  {
+   "code": "8299",
+   "name_en": "Other business support service activities n.e.c.",
+   "name_zh": "Other business support service activities n.e.c.",
+   "level": "class",
+   "parent_code": "829"
+  },
+  {
+   "code": "P",
+   "name_en": "Public administration and defence; compulsory social security",
+   "name_zh": "Public administration and defence; compulsory social security",
+   "level": "section",
+   "parent_code": null
+  },
+  {
+   "code": "84",
+   "name_en": "Public administration and defence; compulsory social security",
+   "name_zh": "Public administration and defence; compulsory social security",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "841",
+   "name_en": "Administration of the State and the economic, social and environmental policies of the community",
+   "name_zh": "Administration of the State and the economic, social and environmental policies of the community",
+   "level": "group",
+   "parent_code": "84"
+  },
+  {
+   "code": "8411",
+   "name_en": "General public administration activities",
+   "name_zh": "General public administration activities",
+   "level": "class",
+   "parent_code": "841"
+  },
+  {
+   "code": "8412",
+   "name_en": "Regulation of the activities of providing health care, education, cultural services and other social services, excluding social security and environment",
+   "name_zh": "Regulation of the activities of providing health care, education, cultural services and other social services, excluding social security and environment",
+   "level": "class",
+   "parent_code": "841"
+  },
+  {
+   "code": "8413",
+   "name_en": "Regulation of the activities of providing environmental services",
+   "name_zh": "Regulation of the activities of providing environmental services",
+   "level": "class",
+   "parent_code": "841"
+  },
+  {
+   "code": "8414",
+   "name_en": "Regulation of and contribution to more efficient operation of businesses",
+   "name_zh": "Regulation of and contribution to more efficient operation of businesses",
+   "level": "class",
+   "parent_code": "841"
+  },
+  {
+   "code": "842",
+   "name_en": "Provision of services to the community as a whole",
+   "name_zh": "Provision of services to the community as a whole",
+   "level": "group",
+   "parent_code": "84"
+  },
+  {
+   "code": "8421",
+   "name_en": "Foreign affairs",
+   "name_zh": "Foreign affairs",
+   "level": "class",
+   "parent_code": "842"
+  },
+  {
+   "code": "8422",
+   "name_en": "Defence activities",
+   "name_zh": "Defence activities",
+   "level": "class",
+   "parent_code": "842"
+  },
+  {
+   "code": "8423",
+   "name_en": "Public order and safety activities",
+   "name_zh": "Public order and safety activities",
+   "level": "class",
+   "parent_code": "842"
+  },
+  {
+   "code": "843",
+   "name_en": "Compulsory social security activities",
+   "name_zh": "Compulsory social security activities",
+   "level": "group",
+   "parent_code": "84"
+  },
+  {
+   "code": "8430",
+   "name_en": "Compulsory social security activities",
+   "name_zh": "Compulsory social security activities",
+   "level": "class",
+   "parent_code": "843"
+  },
+  {
+   "code": "Q",
+   "name_en": "Education",
+   "name_zh": "Education",
+   "level": "section",
+   "parent_code": null
+  },
+  {
+   "code": "85",
+   "name_en": "Education",
+   "name_zh": "Education",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "851",
+   "name_en": "Pre-primary education",
+   "name_zh": "Pre-primary education",
+   "level": "group",
+   "parent_code": "85"
+  },
+  {
+   "code": "8510",
+   "name_en": "Pre-primary education",
+   "name_zh": "Pre-primary education",
+   "level": "class",
+   "parent_code": "851"
+  },
+  {
+   "code": "852",
+   "name_en": "Primary education",
+   "name_zh": "Primary education",
+   "level": "group",
+   "parent_code": "85"
+  },
+  {
+   "code": "8520",
+   "name_en": "Primary education",
+   "name_zh": "Primary education",
+   "level": "class",
+   "parent_code": "852"
+  },
+  {
+   "code": "853",
+   "name_en": "Secondary and post-secondary non-tertiary education",
+   "name_zh": "Secondary and post-secondary non-tertiary education",
+   "level": "group",
+   "parent_code": "85"
+  },
+  {
+   "code": "8531",
+   "name_en": "General secondary education",
+   "name_zh": "General secondary education",
+   "level": "class",
+   "parent_code": "853"
+  },
+  {
+   "code": "8532",
+   "name_en": "Vocational secondary education",
+   "name_zh": "Vocational secondary education",
+   "level": "class",
+   "parent_code": "853"
+  },
+  {
+   "code": "8533",
+   "name_en": "Post-secondary non-tertiary education",
+   "name_zh": "Post-secondary non-tertiary education",
+   "level": "class",
+   "parent_code": "853"
+  },
+  {
+   "code": "854",
+   "name_en": "Tertiary education",
+   "name_zh": "Tertiary education",
+   "level": "group",
+   "parent_code": "85"
+  },
+  {
+   "code": "8540",
+   "name_en": "Tertiary education",
+   "name_zh": "Tertiary education",
+   "level": "class",
+   "parent_code": "854"
+  },
+  {
+   "code": "855",
+   "name_en": "Other education",
+   "name_zh": "Other education",
+   "level": "group",
+   "parent_code": "85"
+  },
+  {
+   "code": "8551",
+   "name_en": "Sports and recreation education",
+   "name_zh": "Sports and recreation education",
+   "level": "class",
+   "parent_code": "855"
+  },
+  {
+   "code": "8552",
+   "name_en": "Cultural education",
+   "name_zh": "Cultural education",
+   "level": "class",
+   "parent_code": "855"
+  },
+  {
+   "code": "8553",
+   "name_en": "Driving school activities",
+   "name_zh": "Driving school activities",
+   "level": "class",
+   "parent_code": "855"
+  },
+  {
+   "code": "8559",
+   "name_en": "Other education n.e.c.",
+   "name_zh": "Other education n.e.c.",
+   "level": "class",
+   "parent_code": "855"
+  },
+  {
+   "code": "856",
+   "name_en": "Educational support activities",
+   "name_zh": "Educational support activities",
+   "level": "group",
+   "parent_code": "85"
+  },
+  {
+   "code": "8561",
+   "name_en": "Intermediation service activities for courses and tutors",
+   "name_zh": "Intermediation service activities for courses and tutors",
+   "level": "class",
+   "parent_code": "856"
+  },
+  {
+   "code": "8569",
+   "name_en": "Other educational support activities",
+   "name_zh": "Other educational support activities",
+   "level": "class",
+   "parent_code": "856"
+  },
+  {
+   "code": "R",
+   "name_en": "Human health and social work activities",
+   "name_zh": "Human health and social work activities",
+   "level": "section",
+   "parent_code": null
+  },
+  {
+   "code": "86",
+   "name_en": "Human health activities",
+   "name_zh": "Human health activities",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "861",
+   "name_en": "Hospital activities",
+   "name_zh": "Hospital activities",
+   "level": "group",
+   "parent_code": "86"
+  },
+  {
+   "code": "8610",
+   "name_en": "Hospital activities",
+   "name_zh": "Hospital activities",
+   "level": "class",
+   "parent_code": "861"
+  },
+  {
+   "code": "862",
+   "name_en": "Medical and dental practice activities",
+   "name_zh": "Medical and dental practice activities",
+   "level": "group",
+   "parent_code": "86"
+  },
+  {
+   "code": "8620",
+   "name_en": "Medical and dental practice activities",
+   "name_zh": "Medical and dental practice activities",
+   "level": "class",
+   "parent_code": "862"
+  },
+  {
+   "code": "869",
+   "name_en": "Other human health activities",
+   "name_zh": "Other human health activities",
+   "level": "group",
+   "parent_code": "86"
+  },
+  {
+   "code": "8691",
+   "name_en": "Intermediation service activities for medical, dental, and other human health services",
+   "name_zh": "Intermediation service activities for medical, dental, and other human health services",
+   "level": "class",
+   "parent_code": "869"
+  },
+  {
+   "code": "8699",
+   "name_en": "Other human health activities n.e.c",
+   "name_zh": "Other human health activities n.e.c",
+   "level": "class",
+   "parent_code": "869"
+  },
+  {
+   "code": "87",
+   "name_en": "Residential care activities",
+   "name_zh": "Residential care activities",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "871",
+   "name_en": "Residential nursing care activities",
+   "name_zh": "Residential nursing care activities",
+   "level": "group",
+   "parent_code": "87"
+  },
+  {
+   "code": "8710",
+   "name_en": "Residential nursing care activities",
+   "name_zh": "Residential nursing care activities",
+   "level": "class",
+   "parent_code": "871"
+  },
+  {
+   "code": "872",
+   "name_en": "Residential care activities for persons living with or having a diagnosis of a mental illness or substance abuse",
+   "name_zh": "Residential care activities for persons living with or having a diagnosis of a mental illness or substance abuse",
+   "level": "group",
+   "parent_code": "87"
+  },
+  {
+   "code": "8720",
+   "name_en": "Residential care activities for persons living with or having a diagnosis of a mental illness or substance abuse",
+   "name_zh": "Residential care activities for persons living with or having a diagnosis of a mental illness or substance abuse",
+   "level": "class",
+   "parent_code": "872"
+  },
+  {
+   "code": "873",
+   "name_en": "Residential care activities for older persons or persons with physical disabilities",
+   "name_zh": "Residential care activities for older persons or persons with physical disabilities",
+   "level": "group",
+   "parent_code": "87"
+  },
+  {
+   "code": "8730",
+   "name_en": "Residential care activities for older persons or persons with physical disabilities",
+   "name_zh": "Residential care activities for older persons or persons with physical disabilities",
+   "level": "class",
+   "parent_code": "873"
+  },
+  {
+   "code": "879",
+   "name_en": "Other residential care activities",
+   "name_zh": "Other residential care activities",
+   "level": "group",
+   "parent_code": "87"
+  },
+  {
+   "code": "8791",
+   "name_en": "Intermediation service activities for residential care activities",
+   "name_zh": "Intermediation service activities for residential care activities",
+   "level": "class",
+   "parent_code": "879"
+  },
+  {
+   "code": "8799",
+   "name_en": "Other residential care activities n.e.c.",
+   "name_zh": "Other residential care activities n.e.c.",
+   "level": "class",
+   "parent_code": "879"
+  },
+  {
+   "code": "88",
+   "name_en": "Social work activities without accommodation",
+   "name_zh": "Social work activities without accommodation",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "881",
+   "name_en": "Social work activities without accommodation for older persons or persons with disabilities",
+   "name_zh": "Social work activities without accommodation for older persons or persons with disabilities",
+   "level": "group",
+   "parent_code": "88"
+  },
+  {
+   "code": "8810",
+   "name_en": "Social work activities without accommodation for older persons or persons with disabilities",
+   "name_zh": "Social work activities without accommodation for older persons or persons with disabilities",
+   "level": "class",
+   "parent_code": "881"
+  },
+  {
+   "code": "889",
+   "name_en": "Other social work activities without accommodation",
+   "name_zh": "Other social work activities without accommodation",
+   "level": "group",
+   "parent_code": "88"
+  },
+  {
+   "code": "8890",
+   "name_en": "Other social work activities without accommodation",
+   "name_zh": "Other social work activities without accommodation",
+   "level": "class",
+   "parent_code": "889"
+  },
+  {
+   "code": "S",
+   "name_en": "Arts, sports and recreation",
+   "name_zh": "Arts, sports and recreation",
+   "level": "section",
+   "parent_code": null
+  },
+  {
+   "code": "90",
+   "name_en": "Arts creation and performing arts activities",
+   "name_zh": "Arts creation and performing arts activities",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "901",
+   "name_en": "Arts creation activities",
+   "name_zh": "Arts creation activities",
+   "level": "group",
+   "parent_code": "90"
+  },
+  {
+   "code": "9011",
+   "name_en": "Literary creation and musical composition activities",
+   "name_zh": "Literary creation and musical composition activities",
+   "level": "class",
+   "parent_code": "901"
+  },
+  {
+   "code": "9012",
+   "name_en": "Visual arts creation activities",
+   "name_zh": "Visual arts creation activities",
+   "level": "class",
+   "parent_code": "901"
+  },
+  {
+   "code": "9013",
+   "name_en": "Other arts creation activities",
+   "name_zh": "Other arts creation activities",
+   "level": "class",
+   "parent_code": "901"
+  },
+  {
+   "code": "902",
+   "name_en": "Activities of performing arts",
+   "name_zh": "Activities of performing arts",
+   "level": "group",
+   "parent_code": "90"
+  },
+  {
+   "code": "9020",
+   "name_en": "Activities of performing arts",
+   "name_zh": "Activities of performing arts",
+   "level": "class",
+   "parent_code": "902"
+  },
+  {
+   "code": "903",
+   "name_en": "Support activities to arts creation and performing arts",
+   "name_zh": "Support activities to arts creation and performing arts",
+   "level": "group",
+   "parent_code": "90"
+  },
+  {
+   "code": "9031",
+   "name_en": "Operation of arts facilities and sites",
+   "name_zh": "Operation of arts facilities and sites",
+   "level": "class",
+   "parent_code": "903"
+  },
+  {
+   "code": "9039",
+   "name_en": "Other support activities to arts creation and performing arts",
+   "name_zh": "Other support activities to arts creation and performing arts",
+   "level": "class",
+   "parent_code": "903"
+  },
+  {
+   "code": "91",
+   "name_en": "Library, archives, museum and other cultural activities",
+   "name_zh": "Library, archives, museum and other cultural activities",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "911",
+   "name_en": "Library and archive activities",
+   "name_zh": "Library and archive activities",
+   "level": "group",
+   "parent_code": "91"
+  },
+  {
+   "code": "9111",
+   "name_en": "Library activities",
+   "name_zh": "Library activities",
+   "level": "class",
+   "parent_code": "911"
+  },
+  {
+   "code": "9112",
+   "name_en": "Archive activities",
+   "name_zh": "Archive activities",
+   "level": "class",
+   "parent_code": "911"
+  },
+  {
+   "code": "912",
+   "name_en": "Museum, collection, historical site and monument activities",
+   "name_zh": "Museum, collection, historical site and monument activities",
+   "level": "group",
+   "parent_code": "91"
+  },
+  {
+   "code": "9121",
+   "name_en": "Museum and collection activities",
+   "name_zh": "Museum and collection activities",
+   "level": "class",
+   "parent_code": "912"
+  },
+  {
+   "code": "9122",
+   "name_en": "Historical site and monument activities",
+   "name_zh": "Historical site and monument activities",
+   "level": "class",
+   "parent_code": "912"
+  },
+  {
+   "code": "913",
+   "name_en": "Conservation, restoration and other support activities for cultural heritage",
+   "name_zh": "Conservation, restoration and other support activities for cultural heritage",
+   "level": "group",
+   "parent_code": "91"
+  },
+  {
+   "code": "9130",
+   "name_en": "Conservation, restoration and other support activities for cultural heritage",
+   "name_zh": "Conservation, restoration and other support activities for cultural heritage",
+   "level": "class",
+   "parent_code": "913"
+  },
+  {
+   "code": "914",
+   "name_en": "Botanical and zoological garden and nature reserve activities",
+   "name_zh": "Botanical and zoological garden and nature reserve activities",
+   "level": "group",
+   "parent_code": "91"
+  },
+  {
+   "code": "9141",
+   "name_en": "Botanical and zoological garden activities",
+   "name_zh": "Botanical and zoological garden activities",
+   "level": "class",
+   "parent_code": "914"
+  },
+  {
+   "code": "9142",
+   "name_en": "Nature reserve activities",
+   "name_zh": "Nature reserve activities",
+   "level": "class",
+   "parent_code": "914"
+  },
+  {
+   "code": "92",
+   "name_en": "Gambling and betting activities",
+   "name_zh": "Gambling and betting activities",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "920",
+   "name_en": "Gambling and betting activities",
+   "name_zh": "Gambling and betting activities",
+   "level": "group",
+   "parent_code": "92"
+  },
+  {
+   "code": "9200",
+   "name_en": "Gambling and betting activities",
+   "name_zh": "Gambling and betting activities",
+   "level": "class",
+   "parent_code": "920"
+  },
+  {
+   "code": "93",
+   "name_en": "Sports activities and amusement and recreation activities",
+   "name_zh": "Sports activities and amusement and recreation activities",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "931",
+   "name_en": "Sports activities",
+   "name_zh": "Sports activities",
+   "level": "group",
+   "parent_code": "93"
+  },
+  {
+   "code": "9311",
+   "name_en": "Operation of sports facilities",
+   "name_zh": "Operation of sports facilities",
+   "level": "class",
+   "parent_code": "931"
+  },
+  {
+   "code": "9312",
+   "name_en": "Activities of sports clubs",
+   "name_zh": "Activities of sports clubs",
+   "level": "class",
+   "parent_code": "931"
+  },
+  {
+   "code": "9319",
+   "name_en": "Other sports activities",
+   "name_zh": "Other sports activities",
+   "level": "class",
+   "parent_code": "931"
+  },
+  {
+   "code": "932",
+   "name_en": "Amusement and recreation activities",
+   "name_zh": "Amusement and recreation activities",
+   "level": "group",
+   "parent_code": "93"
+  },
+  {
+   "code": "9321",
+   "name_en": "Activities of amusement parks and theme parks",
+   "name_zh": "Activities of amusement parks and theme parks",
+   "level": "class",
+   "parent_code": "932"
+  },
+  {
+   "code": "9329",
+   "name_en": "Other amusement and recreation activities",
+   "name_zh": "Other amusement and recreation activities",
+   "level": "class",
+   "parent_code": "932"
+  },
+  {
+   "code": "T",
+   "name_en": "Other service activities",
+   "name_zh": "Other service activities",
+   "level": "section",
+   "parent_code": null
+  },
+  {
+   "code": "94",
+   "name_en": "Activities of membership organizations",
+   "name_zh": "Activities of membership organizations",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "941",
+   "name_en": "Activities of business, employers and professional membership organizations",
+   "name_zh": "Activities of business, employers and professional membership organizations",
+   "level": "group",
+   "parent_code": "94"
+  },
+  {
+   "code": "9411",
+   "name_en": "Activities of business and employers membership organizations",
+   "name_zh": "Activities of business and employers membership organizations",
+   "level": "class",
+   "parent_code": "941"
+  },
+  {
+   "code": "9412",
+   "name_en": "Activities of professional membership organizations",
+   "name_zh": "Activities of professional membership organizations",
+   "level": "class",
+   "parent_code": "941"
+  },
+  {
+   "code": "942",
+   "name_en": "Activities of trade unions",
+   "name_zh": "Activities of trade unions",
+   "level": "group",
+   "parent_code": "94"
+  },
+  {
+   "code": "9420",
+   "name_en": "Activities of trade unions",
+   "name_zh": "Activities of trade unions",
+   "level": "class",
+   "parent_code": "942"
+  },
+  {
+   "code": "949",
+   "name_en": "Activities of other membership organizations",
+   "name_zh": "Activities of other membership organizations",
+   "level": "group",
+   "parent_code": "94"
+  },
+  {
+   "code": "9491",
+   "name_en": "Activities of religious organizations",
+   "name_zh": "Activities of religious organizations",
+   "level": "class",
+   "parent_code": "949"
+  },
+  {
+   "code": "9492",
+   "name_en": "Activities of political organizations",
+   "name_zh": "Activities of political organizations",
+   "level": "class",
+   "parent_code": "949"
+  },
+  {
+   "code": "9499",
+   "name_en": "Activities of other membership organizations n.e.c.",
+   "name_zh": "Activities of other membership organizations n.e.c.",
+   "level": "class",
+   "parent_code": "949"
+  },
+  {
+   "code": "95",
+   "name_en": "Repair and maintenance of computers, personal and household goods, and motor vehicles and motorcycles",
+   "name_zh": "Repair and maintenance of computers, personal and household goods, and motor vehicles and motorcycles",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "951",
+   "name_en": "Repair and maintenance of computers and communication equipment",
+   "name_zh": "Repair and maintenance of computers and communication equipment",
+   "level": "group",
+   "parent_code": "95"
+  },
+  {
+   "code": "9510",
+   "name_en": "Repair and maintenance of computers and communication equipment",
+   "name_zh": "Repair and maintenance of computers and communication equipment",
+   "level": "class",
+   "parent_code": "951"
+  },
+  {
+   "code": "952",
+   "name_en": "Repair and maintenance of personal and household goods",
+   "name_zh": "Repair and maintenance of personal and household goods",
+   "level": "group",
+   "parent_code": "95"
+  },
+  {
+   "code": "9521",
+   "name_en": "Repair and maintenance of consumer electronics",
+   "name_zh": "Repair and maintenance of consumer electronics",
+   "level": "class",
+   "parent_code": "952"
+  },
+  {
+   "code": "9522",
+   "name_en": "Repair and maintenance of household appliances and home and garden equipment",
+   "name_zh": "Repair and maintenance of household appliances and home and garden equipment",
+   "level": "class",
+   "parent_code": "952"
+  },
+  {
+   "code": "9523",
+   "name_en": "Repair and maintenance of footwear and leather goods",
+   "name_zh": "Repair and maintenance of footwear and leather goods",
+   "level": "class",
+   "parent_code": "952"
+  },
+  {
+   "code": "9524",
+   "name_en": "Repair and maintenance of furniture and home furnishings",
+   "name_zh": "Repair and maintenance of furniture and home furnishings",
+   "level": "class",
+   "parent_code": "952"
+  },
+  {
+   "code": "9529",
+   "name_en": "Repair and maintenance of other personal and household goods",
+   "name_zh": "Repair and maintenance of other personal and household goods",
+   "level": "class",
+   "parent_code": "952"
+  },
+  {
+   "code": "953",
+   "name_en": "Repair and maintenance of motor vehicles and motorcycles",
+   "name_zh": "Repair and maintenance of motor vehicles and motorcycles",
+   "level": "group",
+   "parent_code": "95"
+  },
+  {
+   "code": "9531",
+   "name_en": "Repair and maintenance of motor vehicles",
+   "name_zh": "Repair and maintenance of motor vehicles",
+   "level": "class",
+   "parent_code": "953"
+  },
+  {
+   "code": "9532",
+   "name_en": "Repair and maintenance of motorcycles",
+   "name_zh": "Repair and maintenance of motorcycles",
+   "level": "class",
+   "parent_code": "953"
+  },
+  {
+   "code": "954",
+   "name_en": "Intermediation service activities for repair and maintenance of computers, personal and household goods, and motor vehicles and motorcycles",
+   "name_zh": "Intermediation service activities for repair and maintenance of computers, personal and household goods, and motor vehicles and motorcycles",
+   "level": "group",
+   "parent_code": "95"
+  },
+  {
+   "code": "9540",
+   "name_en": "Intermediation service activities for repair and maintenance of computers, personal and household goods, and motor vehicles and motorcycles",
+   "name_zh": "Intermediation service activities for repair and maintenance of computers, personal and household goods, and motor vehicles and motorcycles",
+   "level": "class",
+   "parent_code": "954"
+  },
+  {
+   "code": "96",
+   "name_en": "Personal service activities",
+   "name_zh": "Personal service activities",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "961",
+   "name_en": "Washing and cleaning of textile and fur products",
+   "name_zh": "Washing and cleaning of textile and fur products",
+   "level": "group",
+   "parent_code": "96"
+  },
+  {
+   "code": "9610",
+   "name_en": "Washing and cleaning of textile and fur products",
+   "name_zh": "Washing and cleaning of textile and fur products",
+   "level": "class",
+   "parent_code": "961"
+  },
+  {
+   "code": "962",
+   "name_en": "Hairdressing, beauty treatment, day spa and similar activities",
+   "name_zh": "Hairdressing, beauty treatment, day spa and similar activities",
+   "level": "group",
+   "parent_code": "96"
+  },
+  {
+   "code": "9621",
+   "name_en": "Hairdressing and barber activities",
+   "name_zh": "Hairdressing and barber activities",
+   "level": "class",
+   "parent_code": "962"
+  },
+  {
+   "code": "9622",
+   "name_en": "Beauty care and other beauty treatment activities",
+   "name_zh": "Beauty care and other beauty treatment activities",
+   "level": "class",
+   "parent_code": "962"
+  },
+  {
+   "code": "9623",
+   "name_en": "Day spa, sauna and steam bath activities",
+   "name_zh": "Day spa, sauna and steam bath activities",
+   "level": "class",
+   "parent_code": "962"
+  },
+  {
+   "code": "963",
+   "name_en": "Funeral and related activities",
+   "name_zh": "Funeral and related activities",
+   "level": "group",
+   "parent_code": "96"
+  },
+  {
+   "code": "9630",
+   "name_en": "Funeral and related activities",
+   "name_zh": "Funeral and related activities",
+   "level": "class",
+   "parent_code": "963"
+  },
+  {
+   "code": "964",
+   "name_en": "Intermediation service activities for personal services",
+   "name_zh": "Intermediation service activities for personal services",
+   "level": "group",
+   "parent_code": "96"
+  },
+  {
+   "code": "9640",
+   "name_en": "Intermediation service activities for personal services",
+   "name_zh": "Intermediation service activities for personal services",
+   "level": "class",
+   "parent_code": "964"
+  },
+  {
+   "code": "969",
+   "name_en": "Other personal service activities n.e.c.",
+   "name_zh": "Other personal service activities n.e.c.",
+   "level": "group",
+   "parent_code": "96"
+  },
+  {
+   "code": "9690",
+   "name_en": "Other personal service activities n.e.c.",
+   "name_zh": "Other personal service activities n.e.c.",
+   "level": "class",
+   "parent_code": "969"
+  },
+  {
+   "code": "U",
+   "name_en": "Activities of households as employers; undifferentiated goods- and services-producing activities of households for own use",
+   "name_zh": "Activities of households as employers; undifferentiated goods- and services-producing activities of households for own use",
+   "level": "section",
+   "parent_code": null
+  },
+  {
+   "code": "97",
+   "name_en": "Activities of households as employers of domestic personnel",
+   "name_zh": "Activities of households as employers of domestic personnel",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "970",
+   "name_en": "Activities of households as employers of domestic personnel",
+   "name_zh": "Activities of households as employers of domestic personnel",
+   "level": "group",
+   "parent_code": "97"
+  },
+  {
+   "code": "9700",
+   "name_en": "Activities of households as employers of domestic personnel",
+   "name_zh": "Activities of households as employers of domestic personnel",
+   "level": "class",
+   "parent_code": "970"
+  },
+  {
+   "code": "98",
+   "name_en": "Undifferentiated goods- and services-producing activities of private households for own use",
+   "name_zh": "Undifferentiated goods- and services-producing activities of private households for own use",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "981",
+   "name_en": "Undifferentiated goods-producing activities of private households for own use",
+   "name_zh": "Undifferentiated goods-producing activities of private households for own use",
+   "level": "group",
+   "parent_code": "98"
+  },
+  {
+   "code": "9810",
+   "name_en": "Undifferentiated goods-producing activities of private households for own use",
+   "name_zh": "Undifferentiated goods-producing activities of private households for own use",
+   "level": "class",
+   "parent_code": "981"
+  },
+  {
+   "code": "982",
+   "name_en": "Undifferentiated service-producing activities of private households for own use",
+   "name_zh": "Undifferentiated service-producing activities of private households for own use",
+   "level": "group",
+   "parent_code": "98"
+  },
+  {
+   "code": "9820",
+   "name_en": "Undifferentiated service-producing activities of private households for own use",
+   "name_zh": "Undifferentiated service-producing activities of private households for own use",
+   "level": "class",
+   "parent_code": "982"
+  },
+  {
+   "code": "V",
+   "name_en": "Activities of extraterritorial organizations and bodies",
+   "name_zh": "Activities of extraterritorial organizations and bodies",
+   "level": "section",
+   "parent_code": null
+  },
+  {
+   "code": "99",
+   "name_en": "Activities of extraterritorial organizations and bodies",
+   "name_zh": "Activities of extraterritorial organizations and bodies",
+   "level": "division",
+   "parent_code": "A"
+  },
+  {
+   "code": "990",
+   "name_en": "Activities of extraterritorial organizations and bodies",
+   "name_zh": "Activities of extraterritorial organizations and bodies",
+   "level": "group",
+   "parent_code": "99"
+  },
+  {
+   "code": "9900",
+   "name_en": "Activities of extraterritorial organizations and bodies",
+   "name_zh": "Activities of extraterritorial organizations and bodies",
+   "level": "class",
+   "parent_code": "990"
+  }
+ ]
+}

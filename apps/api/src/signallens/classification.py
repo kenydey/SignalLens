@@ -22,10 +22,16 @@ def _parse_retrieved_at(value: str) -> datetime:
 
 
 def seed_industry_codes(session: Session) -> dict[str, int]:
-    """幂等导入三个字典与 crosswalk；返回各表新增/现有计数。"""
+    """幂等导入字典种子/全量文件与 crosswalk；返回各表新增/现有计数。"""
     imported = 0
     mappings_imported = 0
-    for filename in ("gbt4754_2017.seed.json", "gbt4754_2017_xg1.seed.json", "isic_rev5.seed.json"):
+    for filename in (
+        "gbt4754_2017.seed.json",
+        "gbt4754_2017_xg1.seed.json",
+        "isic_rev5.seed.json",
+        "gbt4754_2017.full.json",
+        "isic_rev5.full.json",
+    ):
         doc = _load(filename)
         retrieved_at = _parse_retrieved_at(doc["retrieved_at"])
         for row in doc["codes"]:
@@ -46,7 +52,7 @@ def seed_industry_codes(session: Session) -> dict[str, int]:
                     level=row["level"],
                     parent_code=row.get("parent_code"),
                     name_zh=row["name_zh"],
-                    name_en=row["name_en"],
+                    name_en=row.get("name_en", ""),
                     source_url=doc["source_url"],
                     retrieved_at=retrieved_at,
                     is_complete=bool(doc.get("is_complete", False)),
@@ -54,6 +60,7 @@ def seed_industry_codes(session: Session) -> dict[str, int]:
                 )
             )
             imported += 1
+        session.flush()
     crosswalk = _load("crosswalk.seed.json")
     for row in crosswalk["mappings"]:
         key = (row["from_scheme"], row["from_code"], row["to_scheme"], row["to_code"])
