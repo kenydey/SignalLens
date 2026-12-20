@@ -28,7 +28,7 @@ jobs:
         shell: bash
       - name: Run backend tests
         working-directory: apps/api
-        run: pytest
+        run: pytest -x
         shell: bash
 
   web:
