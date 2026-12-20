@@ -6,7 +6,7 @@ python -m pytest -x -q > ../pytest-ci.log 2>&1
 code=$?
 tail -n 150 ../pytest-ci.log
 if [ "$code" -ne 0 ]; then
-  git config user.email "ci@signallens.local"
+  git config user.email "ci@example.com"
   git config user.name "SignalLens CI"
   git add ../pytest-ci.log
   git commit -m "ci pytest log $(date -u +%s)" --allow-empty --quiet || true
