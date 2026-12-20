@@ -49,16 +49,22 @@ def waterfall(
         if early_stop:
             break
     return steps
+# SPDX-License-Identifier: AGPL-3.0-only（本类）
+# Ported verbatim (TypeScript → Python) from BraaMohammed/bricks
+# api/bricks-api/app/api/ai/provider-health.ts + waterfall.ts 冷却语义。
+CLIENT_ERROR_COOLDOWN_SECONDS = 10.0  # bricks waterfall.ts: 4xx(非429) 短冷却 10_000ms
 
 
 class ProviderHealth:
-    """提供商冷却状态机（设计源自 bricks provider-health/waterfall 429/5xx 冷却，AGPL 仅借鉴设计，独立实现）。
+    """提供商冷却状态机（bricks provider-health.ts 直译）。
 
-    429 按 rate-limit 冷却、5xx/网络按错误冷却、4xx 短冷却；状态可 JSON 持久化。
+    429 按 cooldownOnRateLimitMs 冷却；4xx(非429) 短冷却 10s；5xx/网络按 cooldownOnErrorMs；
+    成功调用 reset 清除。状态可 JSON 持久化。
     """
 
     def __init__(self) -> None:
         self._cooldown_until: dict[str, float] = {}
+        self._reason: dict[str, str] = {}
 
     def is_cooling(self, provider: str, now: float | None = None) -> bool:
         import time as _time
@@ -70,25 +76,41 @@ class ProviderHealth:
         import time as _time
 
         self._cooldown_until[provider] = _time.monotonic() + seconds
+        self._reason[provider] = "rate_limit"
 
     def mark_error(self, provider: str, seconds: float) -> None:
-        self.mark_rate_limited(provider, seconds)
+        import time as _time
+
+        self._cooldown_until[provider] = _time.monotonic() + seconds
+        self._reason[provider] = "error"
+
+    def reset(self, provider: str) -> None:
+        """对应 bricks health.reset：成功调用清除冷却。"""
+        self._cooldown_until.pop(provider, None)
+        self._reason.pop(provider, None)
 
     def clear(self, provider: str) -> None:
-        self._cooldown_until.pop(provider, None)
+        self.reset(provider)
 
     def eligible(self, provider: str) -> bool:
-        """全冷却时仍允许首个 provider 获得一次机会（源自 bricks waterfall 语义）。"""
         return not self.is_cooling(provider)
 
-    def to_dict(self, now: float | None = None) -> dict[str, float]:
+    def reason(self, provider: str) -> str | None:
+        return self._reason.get(provider)
+
+    def to_dict(self, now: float | None = None) -> dict[str, dict[str, float | str]]:
         import time as _time
 
         now = now if now is not None else _time.monotonic()
-        return {name: max(0.0, until - now) for name, until in self._cooldown_until.items()}
+        return {
+            name: {"remaining_seconds": max(0.0, until - now), "reason": self._reason.get(name, "unknown")}
+            for name, until in self._cooldown_until.items()
+        }
 
-    def from_dict(self, data: dict[str, float]) -> None:
+    def from_dict(self, data: dict[str, dict[str, float | str]]) -> None:
         import time as _time
 
         now = _time.monotonic()
-        self._cooldown_until = {name: now + float(seconds) for name, seconds in data.items()}
+        for name, entry in data.items():
+            self._cooldown_until[name] = now + float(entry["remaining_seconds"])
+            self._reason[name] = str(entry.get("reason", "unknown"))

@@ -26,12 +26,21 @@ SignalLens 借鉴/移植了以下开源项目的代码或设计。本项目自�
 ## 仅设计借鉴（未复制代码，独立重新实现）
 
 ### bricks — BraaMohammed/bricks（AGPL-3.0-only）
-- SignalLens 未复制 bricks 的任何源码或注释文本。仅借鉴以下设计思路并独立实现：
-  - 提供商冷却状态机（429/4xx/5xx 差异化冷却）→ `apps/api/src/signallens/waterfall.py ProviderHealth`
-  - 条件 UPDATE 认领锁与启动 stale-run 清扫思路（SignalLens 已有自己的 lease/心跳实现）
-  - 提示注入防御措辞（UNTRUSTED_DATA_RULES）→ `apps/api/src/signallens/llm.py`
-- 依据 AGPL-3.0：不构成其派生作品；SignalLens 保持 Apache-2.0。
+- 条件 UPDATE 认领锁与启动 stale-run 清扫思路（SignalLens 已有自己的 lease/心跳实现，独立编写）。
 
 ## 许可组合提示
 - bricks 自身依赖（如 @mozilla/readability MPL-2.0）组合未逐一审计；SignalLens 未引入其依赖树。
 - 本声明随每次移植变更同步更新。
+
+## 已复制代码（AGPL-3.0-only；用户于 2026-12-20 明确选择“接受 AGPL，直接复制可移植代码”）
+
+### bricks — BraaMohammed/bricks（AGPL-3.0-only）
+- 完整许可文本：`LICENSES/AGPL-3.0.txt`（从 bricks LICENSE 原样复制）。
+- 已复制的文件（TypeScript → Python 直译，文件头含 SPDX 与来源注释）：
+  - `apps/api/src/signallens/providers/redact.py` ← `api/bricks-api/lib/redact.ts`（redactSecrets）
+  - `apps/api/src/signallens/providers/antibot.py` ← `api/bricks-api/app/api/reader/route.ts`（isCaptchaOrChallenge、FETCH_USER_AGENTS）
+  - `apps/api/src/signallens/util/identity.py` ← `api/bricks-api/lib/deep-research/output-schema.ts`（normalizeIdentityPart/identityKeyForRecord/wholeRecordKey/appendUniqueRecords/leftJoinEnrichmentRecords）
+  - `apps/api/src/signallens/llm.py` 的 `UNTRUSTED_DATA_RULES` ← `api/bricks-api/lib/deep-research/prompt-defense.ts`
+  - `apps/api/src/signallens/waterfall.py` 的 `ProviderHealth`/`CLIENT_ERROR_COOLDOWN_SECONDS` ← `api/bricks-api/app/api/ai/provider-health.ts` + `waterfall.ts` 冷却语义
+- **法律后果（已向用户说明并获得确认）**：上述文件及其衍生作品受 AGPL-3.0 约束；对外分发或以网络服务提供包含这些文件的软件时，须满足 AGPL 义务（提供相应源码、保留许可与版权声明、注明修改）。SignalLens 其余文件仍为 Apache-2.0；两许可证并存于同一仓库，分发时须同时满足两者对各自覆盖部分的要求。
+- 未复制（仍为红线，与许可无关）：邮箱模式猜测、9 家商用验证 API 瀑布、find-phone 个人号码、Puppeteer 任意 JS 执行队列、双代理外联文案、Mastra+PGlite+Next.js 依赖栈、localStorage 存 key、前端 new Function 公式执行。

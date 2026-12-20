@@ -74,11 +74,13 @@ def test_provider_health_cooldown():
     health = ProviderHealth()
     health.mark_rate_limited("x", 60)
     assert health.is_cooling("x") is True
-    health.clear("x")
+    assert health.reason("x") == "rate_limit"
+    health.reset("x")
     assert health.is_cooling("x") is False
     health.mark_error("x", 10)
     snapshot = health.to_dict()
-    assert 0 < snapshot["x"] <= 10
+    assert 0 < snapshot["x"]["remaining_seconds"] <= 10
+    assert snapshot["x"]["reason"] == "error"
     health2 = ProviderHealth()
     health2.from_dict(snapshot)
     assert health2.is_cooling("x") is True

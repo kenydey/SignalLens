@@ -10,7 +10,7 @@
 
 | 仓库 | 许可证 | 对 SignalLens 的影响 |
 |---|---|---|
-| bricks（BraaMohammed/bricks） | AGPL-3.0-only（package.json 与 LICENSE 均确认） | **传染性**：代码不可直接复制进 Apache-2.0 闭源桌面分发；只能思路级借鉴或 clean-room 重写，且不得搬运其非平凡代码片段 |
+| bricks（BraaMohammed/bricks） | AGPL-3.0-only（package.json 与 LICENSE 均确认） | **用户已于 2026-12-20 确认接受 AGPL**：可移植且符合不变量的部分已直译复制（见 §4.1 第 10-14 项与 THIRD_PARTY_NOTICES.md），分发/提供服务须履行 AGPL 义务 |
 | opengtm（buildingopen/opengtm，commit c9a7ad6） | MIT（Copyright 2026 Federico De Ponte） | 安全；移植/派生文件需保留版权与许可声明。注意 analytics/context/keywords/blog/sitemap 五个模块头注释标注 “Ported from hyperniche/…”，其原始出处许可证在本仓内无法确认，移植前需核实 |
 | intent-engine（wasaybuilds/intent-engine） | MIT（Copyright 2026 Abdul Wasay） | 安全；实质拷贝的代码文件保留 MIT 声明（建议 THIRD_PARTY_NOTICES 或文件头注明） |
 
@@ -162,7 +162,10 @@ React18+Vite 前端（表格即产品）+ Next.js 15 App Router 后端（api/bri
 - opengtm：discover（无证据生成线索）；sync CRM webhook（自动外联+token 走 URL）；outreach 状态机；blog/keywords 内容管线；run_mentions；floom 绑定。
 - intent-engine：Celery/Redis/Postgres/Docker；Google Maps+stealth+住宅代理；Hunter/Apollo/Numverify；SMTP 邮箱猜测；冷邮件序列生成器；Clerk；全局单键 webhook；pandas 去重；手工 ALTER TABLE。
 
-## 5. 合规行动项
+## 5. 合规行动项（2026-12-20 更新：bricks 直译复制）
+
+- 用户明确选择“接受 AGPL，直接复制可移植代码”。已复制：`providers/redact.py`、`providers/antibot.py`、`util/identity.py`、`llm.py` 的 UNTRUSTED_DATA_RULES、`waterfall.py` 的 ProviderHealth/CLIENT_ERROR_COOLDOWN_SECONDS；`LICENSES/AGPL-3.0.txt` 已入库；NOTICE 已更新法律后果说明。
+- 仍不复制（与许可无关的红线）：邮箱猜测、商用验证瀑布、find-phone、Puppeteer 任意 JS、外联文案、Mastra/PGlite、localStorage 存 key、new Function。
 
 1. 已新增 `THIRD_PARTY_NOTICES.md`（登记两个 MIT 来源与 bricks 的“仅设计借鉴”声明）；被移植文件头部已加来源注释。
 2. opengtm 的 analytics/sitemap 等模块头注释标注 “Ported from hyperniche/…”，其上游许可证未在本仓确认——website_health 与 sitemap_crawler 落地时先按 MIT 标注并记录“上游出处待核实”，待核实后再定稿 NOTICE。
