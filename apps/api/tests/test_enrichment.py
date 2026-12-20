@@ -3,9 +3,7 @@ from __future__ import annotations
 
 from datetime import UTC, datetime
 
-import httpx
 import pytest
-import respx
 from pydantic import ValidationError
 from sqlalchemy.orm import Session
 
@@ -15,6 +13,7 @@ from signallens.db import Base, build_engine
 from signallens.models import Evidence, ICPProfile, SearchRun
 from signallens.pipeline import process_document
 from signallens.providers.base import FetchedDocument
+from signallens.providers.http_client import HttpFetcher
 from signallens.schemas_api import RunCreate
 
 
@@ -35,7 +34,7 @@ def test_enrichment_validator_accepts_known_keys():
     assert RunCreate(**payload).enrichment == {"website_health": True, "sitemap": False}
 
 
-def test_pipeline_enrichment_creates_evidence(tmp_path):
+def test_pipeline_enrichment_creates_evidence(tmp_path, monkeypatch):
     engine = build_engine("sqlite:///" + (tmp_path / "e.db").as_posix())
     Base.metadata.create_all(engine)
     settings = Settings(
@@ -78,11 +77,17 @@ def test_pipeline_enrichment_creates_evidence(tmp_path):
             author_publisher="Enrich Co",
             metadata={"industry_code": {"scheme": "GBT_4754_2017_XG1", "code": "34"}},
         )
-        with respx.mock:
-            respx.get("https://enrich.example.com/robots.txt").mock(return_value=httpx.Response(200, text="User-agent: *\nDisallow:\n"))
-            respx.get("https://enrich.example.com/").mock(return_value=httpx.Response(200, text=html))
-            respx.get("https://enrich.example.com/sitemap.xml").mock(return_value=httpx.Response(200, text=sitemap))
-            process_document(session, doc, run, icp, settings)
+        async def fake_request_text(self, _method, url, **kwargs):
+            if url.endswith("/robots.txt"):
+                return "User-agent: *\nDisallow:\n"
+            if url == "https://enrich.example.com/":
+                return html
+            if url.endswith("sitemap.xml"):
+                return sitemap
+            return ""
+
+        monkeypatch.setattr(HttpFetcher, "request_text", fake_request_text)
+        process_document(session, doc, run, icp, settings)
         session.commit()
         providers = {
             row.provider for row in session.query(Evidence).filter(Evidence.provider.in_(["website_health", "sitemap_crawler"]))
