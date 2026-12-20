@@ -1,0 +1,6 @@
+# 统一换行符，避免 Windows runner 上契约一致性检查因 CRLF 误报
+* text=auto
+
+# 契约生成物必须保持 LF
+contracts/openapi.json text eol=lf
+apps/web/types/api.d.ts text eol=lf
