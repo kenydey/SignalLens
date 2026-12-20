@@ -79,6 +79,18 @@ async def bootstrap(request: Request):
     return {"token": _state(request).auth.token}
 
 
+@router.get("/capabilities")
+async def capabilities():
+    """能力声明：猜测/验证类能力明确禁用，仅公开业务联系方式（无需 token）。"""
+    return {
+        "find_people": False,
+        "find_email": False,
+        "find_phone": False,
+        "verify_email": False,
+        "website_contacts": True,
+    }
+
+
 @router.post("/runs", status_code=202)
 async def create_run(payload: RunCreate, request: Request):
     _require_write(request)

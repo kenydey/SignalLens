@@ -7,6 +7,7 @@
             "items": {
               "type": "string"
             },
+            "maxItems": 500,
             "title": "Domains",
             "type": "array"
           },
@@ -14,6 +15,7 @@
             "items": {
               "type": "string"
             },
+            "maxItems": 100,
             "title": "Keywords",
             "type": "array"
           }
@@ -25,6 +27,7 @@
         "properties": {
           "comment": {
             "default": "",
+            "maxLength": 2000,
             "title": "Comment",
             "type": "string"
           },
@@ -102,6 +105,7 @@
             "items": {
               "type": "string"
             },
+            "maxItems": 50,
             "title": "Countries",
             "type": "array"
           },
@@ -122,6 +126,7 @@
             "items": {
               "type": "string"
             },
+            "maxItems": 50,
             "minItems": 1,
             "title": "Keywords",
             "type": "array"
@@ -143,6 +148,7 @@
           },
           "offer": {
             "default": "",
+            "maxLength": 2000,
             "title": "Offer",
             "type": "string"
           },
@@ -150,6 +156,7 @@
             "items": {
               "type": "string"
             },
+            "maxItems": 1000,
             "title": "Seed Domains",
             "type": "array"
           },
@@ -157,6 +164,7 @@
             "items": {
               "type": "string"
             },
+            "maxItems": 20,
             "title": "Signal Types",
             "type": "array"
           },
@@ -283,6 +291,7 @@
         "properties": {
           "reason": {
             "default": "",
+            "maxLength": 500,
             "title": "Reason",
             "type": "string"
           },
@@ -371,6 +380,23 @@
           }
         },
         "summary": "Bootstrap"
+      }
+    },
+    "/api/v1/capabilities": {
+      "get": {
+        "description": "\u80fd\u529b\u58f0\u660e\uff1a\u731c\u6d4b/\u9a8c\u8bc1\u7c7b\u80fd\u529b\u660e\u786e\u7981\u7528\uff0c\u4ec5\u516c\u5f00\u4e1a\u52a1\u8054\u7cfb\u65b9\u5f0f\uff08\u65e0\u9700 token\uff09\u3002",
+        "operationId": "capabilities_api_v1_capabilities_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Capabilities"
       }
     },
     "/api/v1/companies/{company_id}/timeline": {

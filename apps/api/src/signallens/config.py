@@ -21,6 +21,9 @@ class Settings(BaseSettings):
     deepseek_model: str = "deepseek-chat"
     llm_enabled: str = "auto"
     llm_request_timeout_seconds: int = 60
+    llm_provider_order: str = "ollama,deepseek"
+    ollama_base_url: str = "http://127.0.0.1:11434/v1"
+    ollama_model: str = "qwen2.5:7b"
 
     # 可选商业搜索（默认关闭、BYOK）
     search_provider_order: str = "tavily,brave,exa"

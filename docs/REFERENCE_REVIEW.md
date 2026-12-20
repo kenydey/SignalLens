@@ -143,18 +143,18 @@ React18+Vite 前端（表格即产品）+ Next.js 15 App Router 后端（api/bri
 | 8 | 官网 AEO 健康检查 29 项 + 分层封顶评分 | opengtm(MIT) | `providers/website_health.py` | 已完成（11 tests） |
 | 9 | sitemap 爬取 + 10 类 URL 分类（+SSRF/DTD 加固） | opengtm(MIT) | `providers/sitemap_crawler.py` | 已完成（15 tests） |
 
-### 4.2 下一阶段实施（P1，需设计评审后开工）
+### 4.2 P1 借鉴改造（2026-12-20 已全部实施）
 
 | # | 内容 | 落地模块 | 关键改造 |
 |---|---|---|---|
-| A | 六维 ICP 评分框架（维度+reasons+breakdown） | `scoring/icp_dimensions.py` | 行业档→标准码表；信号源→仅 Evidence；缺失维度→掩码重归一化 |
-| B | 七维网站审计 taxonomy（findings schema） | `llm.py` 提示 schema `website_audit_v1` | evidence 必须过引文校验，不过即丢弃 |
-| C | 话术草稿引擎（双语模板+确定性变体+正式称呼） | `contacts/outreach_drafts.py` | 仅文本草稿入导出合规包；勾子必须引用真实 Evidence；suppression 名单拒绝生成；绝不接发送通道 |
-| D | 23 字段公司画像 schema | Company/ICP 扩展 + `providers/company_profile.py` | 逐字段绑 Evidence；无法举证落空；降级标 provenance=derived |
-| E | Deep Research orchestrator 模式（schema 驱动+coverage reviewer+富化 left-join） | `research.py` | 记录必绑 Evidence 五字段；行业映射标准码；来源过 Tier 白名单 |
-| F | ContactProvider 协议 + `GET /api/capabilities` | `contacts.py`+routes | 只允许公开业务联系方式型 provider；过 suppression |
-| G | 输入硬化常量表 | `schemas_api.py` | 长度/深度/字节上限 |
-| H | LLM provider 路由（MODEL_MAP+冷却，本地 Ollama 优先） | `llm.py` | 不影响受约束解释不变量 |
+| A | 六维 ICP 评分框架（维度+reasons+breakdown） | `scoring/icp_dimensions.py` | ✅ 完成（9 tests）行业档→标准码表；信号源→仅 Evidence；缺失维度→掩码重归一化 |
+| B | 七维网站审计 taxonomy（findings schema） | `llm.py` 提示 schema `website_audit_v1` | ✅ 完成（5 tests）evidence 必须过引文校验，不过即丢弃 |
+| C | 话术草稿引擎（双语模板+确定性变体+正式称呼） | `contacts/outreach_drafts.py` | ✅ 完成（10 tests）仅文本草稿；勾子必须引用真实 Evidence；suppression 名单拒绝生成；绝不接发送通道 |
+| D | 23 字段公司画像 schema | CompanyProfile 表 + `providers/company_profile.py` | ✅ 完成（8 tests + 迁移）逐字段绑 Evidence；无法举证落空；降级标 provenance=derived |
+| E | Deep Research orchestrator 模式（schema 驱动+coverage reviewer+富化 left-join） | `research.py` | ✅ 完成（8 tests）字段值必须命中 raw_excerpt 才保留；复用 AGPL 登记的 util/identity |
+| F | ContactProvider 协议 + `GET /api/v1/capabilities` | `providers/contact_provider.py`+routes | ✅ 完成（5 tests）只允许公开业务联系方式型 provider；猜测类能力恒为 false |
+| G | 输入硬化常量表 | `schemas_api.py` | ✅ 完成（6 tests）长度/数量上限 |
+| H | LLM provider 路由（MODEL_MAP+冷却，本地 Ollama 优先） | `llm.py LlmRouter` | ✅ 完成（6 tests）429→冷却换 provider；成功 reset；输出仍过引文校验 |
 
 ### 4.3 不移植（P2 红线备忘）
 

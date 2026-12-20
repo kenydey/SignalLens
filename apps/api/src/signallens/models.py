@@ -173,6 +173,23 @@ class CompanyIndustry(TimestampMixin, Base):
     company: Mapped["Company"] = relationship()
 
 
+class CompanyProfile(TimestampMixin, Base):
+    """公司画像字段：逐字段绑 Evidence；derived 兜底无 evidence_id。"""
+
+    __tablename__ = "company_profiles"
+    __table_args__ = (
+        UniqueConstraint("company_id", "field", name="uq_company_profile_company_field"),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    company_id: Mapped[int] = mapped_column(ForeignKey("companies.id"), nullable=False)
+    field: Mapped[str] = mapped_column(String(64), nullable=False)
+    value: Mapped[str] = mapped_column(Text, nullable=False)
+    evidence_id: Mapped[int | None] = mapped_column(ForeignKey("evidences.id"))
+    provenance: Mapped[str] = mapped_column(String(24), nullable=False, default="extracted")
+    company: Mapped["Company"] = relationship()
+
+
 class Evidence(TimestampMixin, Base):
     __tablename__ = "evidences"
     __table_args__ = (

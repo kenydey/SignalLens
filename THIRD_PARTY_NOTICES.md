@@ -44,3 +44,16 @@ SignalLens 借鉴/移植了以下开源项目的代码或设计。本项目自�
   - `apps/api/src/signallens/waterfall.py` 的 `ProviderHealth`/`CLIENT_ERROR_COOLDOWN_SECONDS` ← `api/bricks-api/app/api/ai/provider-health.ts` + `waterfall.ts` 冷却语义
 - **法律后果（已向用户说明并获得确认）**：上述文件及其衍生作品受 AGPL-3.0 约束；对外分发或以网络服务提供包含这些文件的软件时，须满足 AGPL 义务（提供相应源码、保留许可与版权声明、注明修改）。SignalLens 其余文件仍为 Apache-2.0；两许可证并存于同一仓库，分发时须同时满足两者对各自覆盖部分的要求。
 - 未复制（仍为红线，与许可无关）：邮箱模式猜测、9 家商用验证 API 瀑布、find-phone 个人号码、Puppeteer 任意 JS 执行队列、双代理外联文案、Mastra+PGlite+Next.js 依赖栈、localStorage 存 key、前端 new Function 公式执行。
+
+## 已移植代码（P1 阶段补充）
+
+### opengtm — buildingopen/opengtm（MIT License，commit c9a7ad6）
+- `apps/api/src/signallens/contacts/outreach_drafts.py` ← `opengtm/opengtm/message.py` 模板与决策树（派生改写：仅生成文本草稿、suppression 拦截、勾子必须命中 Evidence.raw_excerpt、绝不发送）。
+- `apps/api/src/signallens/scoring/icp_dimensions.py` ← `opengtm/opengtm/qualify.py` 维度分解与 reasons/breakdown 结构（行业档按 SignalLens 标准码重写）。
+- `apps/api/src/signallens/providers/company_profile.py` ← `opengtm/opengtm/context.py` 20 字段画像 schema（+3 个 SignalLens 补充字段）。
+- `apps/api/src/signallens/llm.py` 的 `WEBSITE_AUDIT_FINDING_TYPES`/`WEBSITE_AUDIT_PROMPT` ← `opengtm/opengtm/research.py` findings taxonomy（evidence 经 check_citation 强校验）。
+
+### bricks — BraaMohammed/bricks（AGPL-3.0-only，仅设计借鉴，clean-room 独立实现）
+- `apps/api/src/signallens/research.py`：schema 驱动多轮 orchestrator + coverage reviewer + left-join 富化模式；复用已按 AGPL 登记的 `util/identity.py`。
+- `apps/api/src/signallens/providers/contact_provider.py`：ContactProvider 协议 + capabilities 端点 + env 门控模式（猜测类能力一律禁用）。
+- `apps/api/src/signallens/llm.py` 的 `LlmRouter`：MODEL_MAP + ProviderHealth 冷却（本地 Ollama 优先）；使用已按 AGPL 登记的 `waterfall.ProviderHealth`。
