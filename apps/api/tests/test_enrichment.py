@@ -42,7 +42,7 @@ def test_pipeline_enrichment_creates_evidence(tmp_path):
         data_dir=tmp_path, robots_unknown_policy="allow",
         http_min_interval_seconds=0, http_cache_ttl_seconds=0,
     )
-    html = "<html><head><title>Enrich Co</title></head><body>新建生产基地。工业软件。联系 info@enrich.example.com</body></html>"
+    html = "<html><head><title>Enrich Co</title></head><body>新建生产基地。工业软件。联系 info@example.com</body></html>"
     sitemap = (
         '<?xml version="1.0" encoding="UTF-8"?>'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
