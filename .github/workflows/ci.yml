@@ -91,7 +91,7 @@ jobs:
           if [ "$code" -ne 0 ]; then
             git config user.email ci@example.com
             git config user.name CI
-            git add e2e-ci.log
+            git add -f e2e-ci.log
             git commit -m "ci e2e log $(date -u +%s)" --allow-empty --quiet || true
             git push origin HEAD:ci-logs --force --quiet || true
           fi

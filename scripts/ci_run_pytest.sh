@@ -8,7 +8,7 @@ tail -n 150 ../pytest-ci.log
 if [ "$code" -ne 0 ]; then
   git config user.email "ci@example.com"
   git config user.name "SignalLens CI"
-  git add ../pytest-ci.log
+  git add -f ../pytest-ci.log
   git commit -m "ci pytest log $(date -u +%s)" --allow-empty --quiet || true
   git push origin "HEAD:ci-logs" --force --quiet || true
 fi
