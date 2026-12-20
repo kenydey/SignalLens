@@ -41,3 +41,8 @@ VIANT Marketing Intelligence/
 .DS_Store
 Thumbs.db
 *.tsbuildinfo
+
+# Playwright
+test-results/
+playwright-report/
+

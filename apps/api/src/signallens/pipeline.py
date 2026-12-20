@@ -26,11 +26,14 @@ from signallens.models import (
     Signal,
     SignalEvidence,
     Suppression,
+    UnresolvedLead,
 )
 from signallens.providers.base import FetchedDocument, RunContext
 from signallens.providers.fixture_provider import FixtureProvider
+from signallens.providers.http_client import HttpFetcher
 from signallens.providers.queryplan import build_query_plan
 from signallens.providers.registry import ProviderBudget, run_search
+from signallens.providers.robots import check_robots_allowed
 from signallens.scoring import buying_stage, compute_scores
 from signallens.signals import (
     TYPE_PATTERNS,
@@ -171,6 +174,39 @@ async def _run_providers(settings: Any, icp: dict[str, Any], ctx: RunContext, bu
     return hits
 
 
+async def _fetch_hit(hit, settings: Any, ctx: RunContext) -> FetchedDocument | None:
+    fetcher = HttpFetcher(
+        hit.provider,
+        cache_dir=settings.data_dir / "cache" / hit.provider,
+        cache_ttl=settings.http_cache_ttl_seconds,
+        min_interval=settings.http_min_interval_seconds,
+        robots_policy=settings.robots_unknown_policy,
+    )
+    try:
+        allowed = await check_robots_allowed(hit.url, fetcher, unknown_policy=settings.robots_unknown_policy)
+        if not allowed:
+            ctx.warn(hit.provider, f"robots 不允许抓取: {hit.url}")
+            return None
+        text = await fetcher.request_text("GET", hit.url)
+    finally:
+        await fetcher.aclose()
+    return FetchedDocument(
+        provider=hit.provider,
+        source_url=hit.url,
+        canonical_url=hit.url,
+        title=hit.title,
+        published_at=hit.published_at,
+        raw_excerpt=(text or "")[:4000],
+        author_publisher=hit.title,
+        signal_hints=[],
+        metadata={
+            "domain": canonical_domain(hit.url),
+            "verification": "unverified",
+            "publisher_role": None,
+        },
+    )
+
+
 def execute_run(settings: Any, run_id: int) -> None:
     """worker 入口：推进一个 run 到终态。"""
     engine = build_engine(settings.database_url)
@@ -198,9 +234,22 @@ def execute_run(settings: Any, run_id: int) -> None:
                 docs = FixtureProvider().documents()
             else:
                 budget = ProviderBudget(max_queries=settings.search_max_queries_per_run, max_results=64)
-                asyncio.run(_run_providers(settings, icp, ctx, budget))
-                # live 首版：搜索命中只做发现，原文抓取与实体核验在后续轮次接入
+                hits = asyncio.run(_run_providers(settings, icp, ctx, budget))
                 docs = []
+                for hit in hits:
+                    if _deadline_exceeded(started, settings.run_hard_timeout_seconds):
+                        raise TimeoutError("run deadline exceeded")
+                    try:
+                        doc = asyncio.run(_fetch_hit(hit, settings, ctx))
+                        if doc is not None:
+                            docs.append(doc)
+                    except Exception as exc:  # noqa: BLE001 - 单条命中失败进入未解决线索
+                        from signallens.providers.base import ProviderError as _ProviderError
+
+                        record_unresolved_lead(
+                            session, run_id, source_url=hit.url, title=hit.title,
+                            reason=str(exc)[:120] if isinstance(exc, _ProviderError) else "live 原文抓取失败",
+                        )
             for warning in ctx.warnings:
                 append_event(session, run_id, "provider_warning", warning, flush=False)
             for doc in docs:
@@ -210,7 +259,13 @@ def execute_run(settings: Any, run_id: int) -> None:
             run.stage = "scored"
             run.status = "completed"
             run.finished_at = datetime.now(UTC)
-            run.counts = {"opportunities": session.query(Opportunity).filter(Opportunity.run_id == run_id).count()}
+            from signallens.models import RunEvidence as _RunEvidence
+
+            run.counts = {
+                "opportunities": session.query(Opportunity).filter(Opportunity.run_id == run_id).count(),
+                "evidences": session.query(_RunEvidence).filter(_RunEvidence.run_id == run_id).count(),
+                "unresolved_leads": session.query(UnresolvedLead).filter(UnresolvedLead.run_id == run_id).count(),
+            }
             append_event(session, run_id, EVENT_COMPLETED, {"counts": run.counts}, flush=False)
             session.commit()
     except TimeoutError:
