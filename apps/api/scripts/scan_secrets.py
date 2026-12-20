@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-EXCLUDE_DIRS = {".git", "node_modules", ".venv", ".next", "out", "data", "__pycache__", "cache", "monitoring_cache", "monitoring_output", "VIANT Marketing Intelligence", "reference"}
+EXCLUDE_DIRS = {".git", "node_modules", ".venv", ".next", "out", "data", "__pycache__", "cache", "monitoring_cache", "monitoring_output", "VIANT Marketing Intelligence", "reference", ".venv312"}
 ALLOW_FILES = {"apps/api/tests/providers/test_recorder_ccgp.py"}
 KEY_PATTERNS = [
     (r"sk-[A-Za-z0-9]{16,}", "疑似 OpenAI 风格密钥"),
