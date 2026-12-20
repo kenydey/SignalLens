@@ -78,6 +78,7 @@ def test_pipeline_enrichment_creates_evidence(tmp_path, monkeypatch):
             metadata={"industry_code": {"scheme": "GBT_4754_2017_XG1", "code": "34"}},
         )
         async def fake_request_text(self, _method, url, **kwargs):
+            print("FAKE-CALLED", url)
             if url.endswith("/robots.txt"):
                 return "User-agent: *\nDisallow:\n"
             if url == "https://enrich.example.com/":
@@ -87,6 +88,16 @@ def test_pipeline_enrichment_creates_evidence(tmp_path, monkeypatch):
             return ""
 
         monkeypatch.setattr(HttpFetcher, "request_text", fake_request_text)
+        import asyncio
+
+        async def _probe() -> str:
+            probe_fetcher = HttpFetcher("probe")
+            try:
+                return await probe_fetcher.request_text("GET", "https://probe.example.com/x")
+            finally:
+                await probe_fetcher.aclose()
+
+        assert asyncio.run(_probe()) == ""  # 探针：确认补丁生效
         process_document(session, doc, run, icp, settings)
         session.commit()
         providers = {
