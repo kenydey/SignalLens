@@ -109,6 +109,13 @@
             "title": "Countries",
             "type": "array"
           },
+          "enrichment": {
+            "additionalProperties": {
+              "type": "boolean"
+            },
+            "title": "Enrichment",
+            "type": "object"
+          },
           "exclusions": {
             "$ref": "#/components/schemas/ExclusionsIn"
           },

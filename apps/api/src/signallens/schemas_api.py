@@ -46,6 +46,15 @@ class RunCreate(BaseModel):
     exclusions: ExclusionsIn = Field(default_factory=ExclusionsIn)
     seed_domains: list[str] = Field(default_factory=list, max_length=1000)
     mode: Literal["live", "fixture"] = "live"
+    enrichment: dict[str, bool] = Field(default_factory=dict)
+
+    @field_validator("enrichment")
+    @classmethod
+    def _enrichment_keys(cls, value: dict[str, bool]) -> dict[str, bool]:
+        for key in value:
+            if key not in ("website_health", "sitemap"):
+                raise ValueError(f"不支持的富化开关: {key}")
+        return value
 
     @field_validator("keywords", "signal_types")
     @classmethod

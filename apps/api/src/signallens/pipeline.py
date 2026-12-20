@@ -58,6 +58,7 @@ def _icp_dict(profile: ICPProfile) -> dict[str, Any]:
         "industry_filter": profile.industry_filter or {},
         "exclusions": profile.exclusions or {},
         "seed_domains": profile.seed_domains or [],
+        "enrichment": profile.enrichment or {},
     }
 
 
@@ -162,6 +163,57 @@ def process_document(
                 fetched_at=point.fetched_at, evidence_id=evidence.id,
             )
         )
+    # 可选官网富化：website_health / sitemap（仅对官网文档，且 run 显式开启）
+    enrichment = icp.get("enrichment") or {}
+    if doc.provider == "company_site":
+        import asyncio as _asyncio
+        import json as _json
+
+        if enrichment.get("website_health"):
+            from signallens.providers.website_health import run_health_check
+
+            try:
+                health = _asyncio.run(run_health_check(doc.source_url, settings))
+                grade = health.get("grade", "F")
+                summary = {"score": health.get("score", 0), "grade": grade, "issues": (health.get("issues") or [])[:10]}
+                store.store(
+                    FetchedDocument(
+                        provider="website_health",
+                        source_url=doc.source_url,
+                        canonical_url=doc.source_url,
+                        title="官网健康检查 " + grade,
+                        published_at=None,
+                        raw_excerpt=_json.dumps(summary, ensure_ascii=False)[:2000],
+                        author_publisher=doc.author_publisher,
+                        metadata={"kind": "website_health", "score": health.get("score", 0), "grade": grade},
+                    ),
+                    company_id=company.id,
+                )
+            except Exception as exc:  # noqa: BLE001 - 富化失败不阻塞管线
+                run.warnings = [*run.warnings, "website_health: " + str(exc)[:200]]
+        if enrichment.get("sitemap"):
+            from signallens.providers.sitemap_crawler import crawl_sitemap
+
+            try:
+                sitemap_url = doc.source_url.rstrip("/") + "/sitemap.xml"
+                result = _asyncio.run(crawl_sitemap(sitemap_url, settings))
+                if result.get("total_pages", 0) > 0:
+                    summary = {key: len(values) for key, values in result.get("categories", {}).items()}
+                    store.store(
+                        FetchedDocument(
+                            provider="sitemap_crawler",
+                            source_url=sitemap_url,
+                            canonical_url=sitemap_url,
+                            title="sitemap 结构",
+                            published_at=None,
+                            raw_excerpt=_json.dumps(summary, ensure_ascii=False)[:2000],
+                            author_publisher=doc.author_publisher,
+                            metadata={"kind": "sitemap", "total_pages": result["total_pages"]},
+                        ),
+                        company_id=company.id,
+                    )
+            except Exception as exc:  # noqa: BLE001 - 富化失败不阻塞管线
+                run.warnings = [*run.warnings, "sitemap_crawler: " + str(exc)[:200]]
     session.flush()
     contact_rows = session.query(ContactPoint).filter(ContactPoint.company_id == company.id).all()
     evidence_count = session.query(RunEvidence).filter(RunEvidence.run_id == run.id).count()

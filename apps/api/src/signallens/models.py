@@ -41,6 +41,7 @@ class ICPProfile(TimestampMixin, Base):
     exclusions: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
     seed_domains: Mapped[list[str]] = mapped_column(JSON, default=list)
     score_version: Mapped[str] = mapped_column(String(40), default="1")
+    enrichment: Mapped[dict[str, Any]] = mapped_column("enrichment", JSON, default=dict)
 
 
 class SearchRun(TimestampMixin, Base):

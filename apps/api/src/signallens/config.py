@@ -54,6 +54,7 @@ class Settings(BaseSettings):
     run_hard_timeout_seconds: int = 3600
     export_max_rows: int = 10000
     start_background_workers: bool = True
+    static_dir: str = ""  # 静态前端目录（打包后为 out/）；为空则自动探测 apps/web/out
 
 
 @lru_cache

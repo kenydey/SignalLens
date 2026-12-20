@@ -106,6 +106,7 @@ async def create_run(payload: RunCreate, request: Request):
             time_window_days=payload.time_window_days,
             exclusions=payload.exclusions.model_dump(),
             seed_domains=payload.seed_domains,
+            enrichment=payload.enrichment,
         )
         session.add(profile)
         session.flush()
@@ -272,6 +273,7 @@ async def create_schedule(payload: ScheduleCreate, request: Request):
             time_window_days=payload.icp.time_window_days,
             exclusions=payload.icp.exclusions.model_dump(),
             seed_domains=payload.icp.seed_domains,
+            enrichment=payload.icp.enrichment,
         )
         session.add(profile)
         session.flush()

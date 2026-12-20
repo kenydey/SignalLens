@@ -7,6 +7,7 @@ from fastapi import FastAPI
 
 from signallens.config import Settings, get_settings
 from signallens.db import build_engine, build_session_factory, check_database
+from signallens.models import Base
 from signallens.routes import router as api_router
 from signallens.scheduler import LocalScheduler
 from signallens.security import LocalAuth
@@ -16,6 +17,11 @@ from signallens.worker import LocalWorker
 def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings or get_settings()
     engine = build_engine(settings.database_url)
+    # 桌面/首启兜底：无表时按模型建表（与迁移链一致）
+    from sqlalchemy import inspect
+
+    if not inspect(engine).has_table("industry_codes"):
+        Base.metadata.create_all(engine)
     session_factory = build_session_factory(engine)
     auth = LocalAuth.generate()
 
@@ -47,6 +53,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app = FastAPI(title="SignalLens API", version="0.1.0", lifespan=lifespan)
     app.include_router(api_router, prefix="/api/v1")
 
+
     @app.get("/healthz")
     async def healthz():
         return {"status": "ok"}
@@ -62,6 +69,15 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             "worker": "ready" if worker is not None else "unavailable",
             "scheduler": "ready" if scheduler is not None else "unavailable",
         }
+
+
+    from pathlib import Path
+
+    static_dir = Path(settings.static_dir) if settings.static_dir else Path(__file__).resolve().parents[3] / "apps" / "web" / "out"
+    if static_dir.is_dir() and (static_dir / "index.html").exists():
+        from fastapi.staticfiles import StaticFiles
+
+        app.mount("/", StaticFiles(directory=str(static_dir), html=True), name="static")
 
     app.state.settings = settings
     app.state.engine = engine

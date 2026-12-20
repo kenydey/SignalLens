@@ -55,6 +55,12 @@ function OpportunityDetailInner() {
     <div>
       <h1>{detail.company.name}</h1>
       <p className="muted">{detail.company.domain ?? "—"} · run #{detail.run_id} · {detail.generated_by}</p>
+      {detail.company.domain && (
+        <div className="row" style={{ marginBottom: 8 }}>
+          <a href={`/tools/health?url=${encodeURIComponent(`https://${detail.company.domain}/`)}`} target="_blank" rel="noreferrer">官网健康检查</a>
+          <a href={`/tools/sitemap?url=${encodeURIComponent(`https://${detail.company.domain}/sitemap.xml`)}`} target="_blank" rel="noreferrer">sitemap 分析</a>
+        </div>
+      )}
       {error && <div className="error-box">{error}</div>}
       {message && <div className="warn-box">{message}</div>}
       <div className="card">

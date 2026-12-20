@@ -5,7 +5,7 @@ export default defineConfig({
   timeout: 60_000,
   use: {
     baseURL: "http://127.0.0.1:3000",
-    channel: "chrome",
+    channel: process.env.PW_CHANNEL || undefined,
     trace: "retain-on-failure",
   },
 });

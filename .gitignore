@@ -50,3 +50,9 @@ playwright-report/
 # 私有参考目录（第三方示例，不入库）
 reference/
 
+apps/desktop/build/
+apps/desktop/dist/
+data/desktop-smoke/
+data/desktop-smoke.log
+data/desktop-smoke.err
+data/e2e-ci.db

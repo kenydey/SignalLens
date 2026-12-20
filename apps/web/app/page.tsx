@@ -18,6 +18,7 @@ export default function Home() {
   const [signalTypes, setSignalTypes] = useState<string[]>(["expansion", "hiring"]);
   const [windowDays, setWindowDays] = useState(30);
   const [mode, setMode] = useState<"live" | "fixture">("fixture");
+  const [enrichment, setEnrichment] = useState({ website_health: false, sitemap: false });
   const [industryScheme, setIndustryScheme] = useState("GBT_4754_2017_XG1");
   const [industryInclude, setIndustryInclude] = useState("C");
   const [seedDomains, setSeedDomains] = useState<string[]>([]);
@@ -74,6 +75,7 @@ export default function Home() {
       time_window_days: Number(windowDays),
       mode,
       seed_domains: seedDomains,
+      enrichment,
       industry_filter: {
         scheme: industryScheme,
         version: industryScheme,
@@ -145,6 +147,24 @@ export default function Home() {
               {SIGNAL_TYPES_ZH[type]}
             </label>
           ))}
+        </div>
+        <div className="row" style={{ marginTop: 8 }}>
+          <label className="pill">
+            <input
+              type="checkbox"
+              checked={enrichment.website_health}
+              onChange={() => setEnrichment({ ...enrichment, website_health: !enrichment.website_health })}
+            />{" "}
+            官网健康检查（AEO 29 项）
+          </label>
+          <label className="pill">
+            <input
+              type="checkbox"
+              checked={enrichment.sitemap}
+              onChange={() => setEnrichment({ ...enrichment, sitemap: !enrichment.sitemap })}
+            />{" "}
+            sitemap 富化
+          </label>
         </div>
         {seedDomains.length > 0 && (
           <p className="muted">已导入 {seedDomains.length} 个种子公司/域名</p>

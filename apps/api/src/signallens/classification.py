@@ -1,4 +1,6 @@
 """版本化行业分类字典的种子导入与层级展开。"""
+import json
+import sys
 from datetime import datetime
 from pathlib import Path
 
@@ -7,12 +9,14 @@ from sqlalchemy.orm import Session
 
 from signallens.models import IndustryCode, IndustryCodeMapping
 
-SEED_DIR = Path(__file__).resolve().parents[2] / "data" / "industry"
+SEED_DIR = (
+    Path(sys._MEIPASS) / "industry"
+    if getattr(sys, "frozen", False)
+    else Path(__file__).resolve().parents[2] / "data" / "industry"
+)
 
 
 def _load(name: str) -> dict:
-    import json
-
     path = SEED_DIR / name
     return json.loads(path.read_text(encoding="utf-8"))
 

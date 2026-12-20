@@ -449,6 +449,10 @@ export interface components {
         RunCreate: {
             /** Countries */
             countries?: string[];
+            /** Enrichment */
+            enrichment?: {
+                [key: string]: boolean;
+            };
             exclusions?: components["schemas"]["ExclusionsIn"];
             industry_filter?: components["schemas"]["IndustryFilterIn"] | null;
             /** Keywords */
