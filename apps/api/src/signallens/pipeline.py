@@ -190,9 +190,6 @@ def process_document(
                     company_id=company.id,
                 )
             except Exception as exc:  # noqa: BLE001 - 富化失败不阻塞管线
-                import traceback as _tb
-
-                print("ENRICH-DIAG health:\n" + _tb.format_exc())
                 run.warnings = [*run.warnings, "website_health: " + str(exc)[:200]]
         if enrichment.get("sitemap"):
             from signallens.providers.sitemap_crawler import crawl_sitemap
@@ -216,9 +213,6 @@ def process_document(
                         company_id=company.id,
                     )
             except Exception as exc:  # noqa: BLE001 - 富化失败不阻塞管线
-                import traceback as _tb
-
-                print("ENRICH-DIAG sitemap:\n" + _tb.format_exc())
                 run.warnings = [*run.warnings, "sitemap_crawler: " + str(exc)[:200]]
     session.flush()
     contact_rows = session.query(ContactPoint).filter(ContactPoint.company_id == company.id).all()

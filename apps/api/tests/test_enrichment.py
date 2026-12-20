@@ -13,7 +13,6 @@ from signallens.db import Base, build_engine
 from signallens.models import Evidence, ICPProfile, SearchRun
 from signallens.pipeline import process_document
 from signallens.providers.base import FetchedDocument
-from signallens.providers.http_client import HttpFetcher
 from signallens.schemas_api import RunCreate
 
 
@@ -42,12 +41,25 @@ def test_pipeline_enrichment_creates_evidence(tmp_path, monkeypatch):
         http_min_interval_seconds=0, http_cache_ttl_seconds=0,
     )
     html = "<html><head><title>Enrich Co</title></head><body>新建生产基地。工业软件。联系 info@example.com</body></html>"
-    sitemap = (
-        '<?xml version="1.0" encoding="UTF-8"?>'
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-        "<url><loc>https://enrich.example.com/blog/1</loc></url>"
-        "</urlset>"
-    )
+
+    async def fake_health(url: str, _settings) -> dict:
+        assert url == "https://enrich.example.com"
+        return {
+            "score": 80.0, "max_score": 100.0, "grade": "A",
+            "checks_passed": 20, "checks_failed": 9, "issues": [{"check": "title_tag"}],
+            "evidence": [],
+        }
+
+    async def fake_sitemap(url: str, _settings) -> dict:
+        assert url.endswith("/sitemap.xml")
+        return {
+            "total_pages": 1,
+            "categories": {"blog": ["https://enrich.example.com/blog/1"], "legal": [], "product": []},
+            "truncated": False, "evidence": [],
+        }
+
+    monkeypatch.setattr("signallens.providers.website_health.run_health_check", fake_health)
+    monkeypatch.setattr("signallens.providers.sitemap_crawler.crawl_sitemap", fake_sitemap)
     with Session(engine) as session:
         seed_industry_codes(session)
         profile = ICPProfile(name="enrich", offer="工业软件", keywords=["工业软件"], signal_types=["expansion"])
@@ -77,27 +89,6 @@ def test_pipeline_enrichment_creates_evidence(tmp_path, monkeypatch):
             author_publisher="Enrich Co",
             metadata={"industry_code": {"scheme": "GBT_4754_2017_XG1", "code": "34"}},
         )
-        async def fake_request_text(self, _method, url, **kwargs):
-            print("FAKE-CALLED", url)
-            if url.endswith("/robots.txt"):
-                return "User-agent: *\nDisallow:\n"
-            if url == "https://enrich.example.com/":
-                return html
-            if url.endswith("sitemap.xml"):
-                return sitemap
-            return ""
-
-        monkeypatch.setattr(HttpFetcher, "request_text", fake_request_text)
-        import asyncio
-
-        async def _probe() -> str:
-            probe_fetcher = HttpFetcher("probe")
-            try:
-                return await probe_fetcher.request_text("GET", "https://probe.example.com/x")
-            finally:
-                await probe_fetcher.aclose()
-
-        assert asyncio.run(_probe()) == ""  # 探针：确认补丁生效
         process_document(session, doc, run, icp, settings)
         session.commit()
         providers = {
