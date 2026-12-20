@@ -18,13 +18,6 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - name: Diag push
-        shell: bash
-        run: |
-          git config user.email ci@example.com
-          git config user.name CI
-          git commit --allow-empty -m diag-$(date -u +%s)
-          git push origin HEAD:ci-logs --force
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
@@ -89,4 +82,17 @@ jobs:
         working-directory: apps/web
         run: npx playwright install --with-deps chromium
       - name: Run E2E
-        run: bash apps/web/tests/e2e/run-ci.sh
+        shell: bash
+        run: |
+          set +e
+          bash apps/web/tests/e2e/run-ci.sh > e2e-ci.log 2>&1
+          code=$?
+          tail -n 120 e2e-ci.log
+          if [ "$code" -ne 0 ]; then
+            git config user.email ci@example.com
+            git config user.name CI
+            git add e2e-ci.log
+            git commit -m "ci e2e log $(date -u +%s)" --allow-empty --quiet || true
+            git push origin HEAD:ci-logs --force --quiet || true
+          fi
+          exit "$code"
