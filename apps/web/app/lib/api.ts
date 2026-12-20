@@ -104,6 +104,7 @@ export interface OpportunityDetail {
     score_version: string;
   };
   buying_stage: string;
+  dimension_scores?: Record<string, { score: number; max: number; reasons: string[]; available: boolean }>;
   rationale: string;
   generated_by: string;
   recommended_next_action: string;

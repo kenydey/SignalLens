@@ -22,6 +22,7 @@ from signallens.models import (
     ICPProfile,
     Opportunity,
     OpportunityEvidence,
+    RunEvidence,
     SearchRun,
     Signal,
     SignalEvidence,
@@ -35,6 +36,7 @@ from signallens.providers.queryplan import build_query_plan
 from signallens.providers.registry import ProviderBudget, run_search
 from signallens.providers.robots import check_robots_allowed
 from signallens.scoring import buying_stage, compute_scores
+from signallens.scoring.icp_dimensions import score_dimensions
 from signallens.signals import (
     TYPE_PATTERNS,
     JobSignalExtractor,
@@ -160,6 +162,16 @@ def process_document(
                 fetched_at=point.fetched_at, evidence_id=evidence.id,
             )
         )
+    session.flush()
+    contact_rows = session.query(ContactPoint).filter(ContactPoint.company_id == company.id).all()
+    evidence_count = session.query(RunEvidence).filter(RunEvidence.run_id == run.id).count()
+    opportunity.dimension_scores = {
+        name: {"score": dim["score"], "max": dim["max"], "reasons": dim["reasons"], "available": dim["available"]}
+        for name, dim in score_dimensions(
+            session, company=company, industries=industries, icp=icp,
+            signals=drafts, contacts=contact_rows, evidence_count=evidence_count,
+        ).items()
+    }
 
 
 async def _run_providers(settings: Any, icp: dict[str, Any], ctx: RunContext, budget: ProviderBudget):

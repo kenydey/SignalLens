@@ -1094,6 +1094,43 @@
         "summary": "Schedule Run Now"
       }
     },
+    "/api/v1/sitemap": {
+      "get": {
+        "operationId": "sitemap_endpoint_api_v1_sitemap_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "url",
+            "required": true,
+            "schema": {
+              "title": "Url",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Sitemap Endpoint"
+      }
+    },
     "/api/v1/suppressions": {
       "get": {
         "operationId": "list_suppressions_api_v1_suppressions_get",
@@ -1174,6 +1211,43 @@
           }
         },
         "summary": "Delete Suppression"
+      }
+    },
+    "/api/v1/website-health": {
+      "get": {
+        "operationId": "website_health_endpoint_api_v1_website_health_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "url",
+            "required": true,
+            "schema": {
+              "title": "Url",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Website Health Endpoint"
       }
     },
     "/healthz": {

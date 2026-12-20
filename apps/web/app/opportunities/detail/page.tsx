@@ -65,6 +65,17 @@ function OpportunityDetailInner() {
         <div className="kv"><span>阶段</span><span>{detail.buying_stage}</span></div>
         {detail.scores.partial_score && <div className="kv"><span>partial_score</span><span>是</span></div>}
       </div>
+      {detail.dimension_scores && Object.keys(detail.dimension_scores).length > 0 && (
+        <div className="card">
+          <h3>六维评分拆解</h3>
+          {Object.entries(detail.dimension_scores).map(([key, dim]) => (
+            <div key={key} className="kv">
+              <span>{key}{dim.available ? "" : "（缺失）"}</span>
+              <span>{dim.score}/{dim.max} · {dim.reasons.join("；")}</span>
+            </div>
+          ))}
+        </div>
+      )}
       <div className="card">
         <h3>解释与下一步</h3>
         <p>{detail.rationale}</p>

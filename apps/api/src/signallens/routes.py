@@ -186,6 +186,24 @@ async def stream_events(run_id: int, request: Request):
     return StreamingResponse(generator(), media_type="text/event-stream", headers={"Cache-Control": "no-cache"})
 
 
+@router.get("/website-health")
+async def website_health_endpoint(url: str, request: Request):
+    _require_write(request)
+    from signallens.providers.website_health import run_health_check
+
+    settings: Settings = _state(request).settings
+    return await run_health_check(url, settings)
+
+
+@router.get("/sitemap")
+async def sitemap_endpoint(url: str, request: Request):
+    _require_write(request)
+    from signallens.providers.sitemap_crawler import crawl_sitemap
+
+    settings: Settings = _state(request).settings
+    return await crawl_sitemap(url, settings)
+
+
 @router.get("/industry-codes")
 async def list_industry_codes(
     request: Request, scheme: str | None = None, level: str | None = None,
@@ -468,6 +486,7 @@ async def opportunity_detail(id: int, request: Request):
                 "confidence": opp.confidence, "partial_score": opp.partial_score, "score_version": opp.score_version,
             },
             "buying_stage": opp.buying_stage,
+            "dimension_scores": opp.dimension_scores or {},
             "rationale": opp.rationale,
             "generated_by": opp.generated_by,
             "recommended_next_action": opp.recommended_next_action,

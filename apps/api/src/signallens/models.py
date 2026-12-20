@@ -268,6 +268,7 @@ class Opportunity(TimestampMixin, Base):
     generated_by: Mapped[str] = mapped_column(String(16), default="rules")
     recommended_next_action: Mapped[str] = mapped_column(Text, default="")
     suppressed: Mapped[bool] = mapped_column(Boolean, default=False)
+    dimension_scores: Mapped[dict[str, Any]] = mapped_column("dimension_scores", JSON, default=dict)
     company: Mapped["Company"] = relationship()
 
 
