@@ -65,10 +65,20 @@ export interface RunSummary {
   status: string;
   stage: string;
   progress: Record<string, unknown>;
-  counts: { opportunities?: number };
+  counts: { opportunities?: number; evidences?: number; unresolved_leads?: number };
   warnings: string[];
   error_code?: string | null;
   created_at?: string | null;
+  started_at?: string | null;
+  finished_at?: string | null;
+  provider_status?: Record<string, unknown>;
+  icp_name?: string;
+  offer?: string;
+  keywords?: string[];
+  signal_types?: string[];
+  industry_filter?: { scheme?: string; version?: string; include?: string[] };
+  time_window_days?: number | null;
+  enrichment?: Record<string, boolean>;
 }
 
 export interface OpportunityItem {
@@ -89,6 +99,19 @@ export interface OpportunityItem {
     email: string | null;
     phone: string | null;
   } | null;
+  signal_types?: string[];
+  evidence_count?: number;
+  industry?: { scheme: string; version: string; code: string; name: string } | null;
+}
+
+export interface OpportunityFacets {
+  total: number;
+  by_stage: Record<string, number>;
+  by_signal: Record<string, number>;
+  dimension_available: Record<string, { count: number; ratio: number }>;
+  partial_score_count: number;
+  confidence_median: number | null;
+  evidence_count: number;
 }
 
 export interface OpportunityDetail {
@@ -117,7 +140,13 @@ export interface OpportunityDetail {
     verification: string;
     provenance: string;
   }>;
-  signals: Array<{ id: number; signal_type: string; published_at: string | null; attributes: Record<string, unknown> }>;
+  signals: Array<{
+    id: number;
+    signal_type: string;
+    published_at: string | null;
+    attributes: Record<string, unknown>;
+    evidence_refs?: Array<{ evidence_id: number; quote: string }>;
+  }>;
   contacts: Array<{
     name: string;
     title: string | null;

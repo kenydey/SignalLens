@@ -12,7 +12,7 @@ from typing import Any
 from croniter import croniter
 from fastapi import APIRouter, HTTPException, Request, Response
 from fastapi.responses import StreamingResponse
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from signallens.config import Settings
@@ -20,17 +20,20 @@ from signallens.contacts import normalize_phone, suppression_key
 from signallens.events import append_event
 from signallens.models import (
     Company,
+    CompanyIndustry,
     Contact,
     ContactPoint,
     Evidence,
     Feedback,
     ICPProfile,
+    IndustryCode,
     Opportunity,
     OpportunityEvidence,
     RunEvent,
     SearchRun,
     SearchSchedule,
     Signal,
+    SignalEvidence,
     Suppression,
 )
 from signallens.schemas_api import (
@@ -57,6 +60,7 @@ def _require_write(request: Request) -> None:
 
 
 def _run_public(run: SearchRun) -> dict[str, Any]:
+    profile = run.icp_profile
     return {
         "id": run.id,
         "mode": run.mode,
@@ -71,6 +75,13 @@ def _run_public(run: SearchRun) -> dict[str, Any]:
         "created_at": run.created_at.isoformat() if run.created_at else None,
         "started_at": run.started_at.isoformat() if run.started_at else None,
         "finished_at": run.finished_at.isoformat() if run.finished_at else None,
+        "icp_name": profile.name if profile else "",
+        "offer": profile.offer if profile else "",
+        "keywords": list(profile.keywords or []) if profile else [],
+        "signal_types": list(profile.signal_types or []) if profile else [],
+        "industry_filter": dict(profile.industry_filter or {}) if profile else {},
+        "time_window_days": profile.time_window_days if profile else None,
+        "enrichment": dict(profile.enrichment or {}) if profile else {},
     }
 
 
@@ -425,6 +436,37 @@ async def list_opportunities(
                     value = contact.get(kind)
                     if value and suppression_key(kind, value) in point_keys:
                         contact[kind] = None
+            signal_types = sorted(
+                session.scalars(
+                    select(Signal.signal_type).where(
+                        Signal.company_id == opp.company_id, Signal.run_id == opp.run_id
+                    )
+                ).all()
+            )
+            evidence_count = session.scalar(
+                select(func.count())
+                .select_from(OpportunityEvidence)
+                .where(OpportunityEvidence.opportunity_id == opp.id)
+            ) or 0
+            industry = None
+            company_industry = session.scalar(
+                select(CompanyIndustry)
+                .where(CompanyIndustry.company_id == opp.company_id)
+                .order_by(CompanyIndustry.is_primary.desc(), CompanyIndustry.id.asc())
+            )
+            if company_industry is not None and company:
+                code_row = session.scalar(
+                    select(IndustryCode).where(
+                        IndustryCode.scheme == company_industry.scheme,
+                        IndustryCode.code == company_industry.code,
+                    )
+                )
+                industry = {
+                    "scheme": company_industry.scheme,
+                    "version": company_industry.scheme,
+                    "code": company_industry.code,
+                    "name": code_row.name_zh if code_row else "",
+                }
             items.append({
                 "id": opp.id,
                 "company_id": opp.company_id,
@@ -438,10 +480,89 @@ async def list_opportunities(
                 "partial_score": opp.partial_score,
                 "generated_by": opp.generated_by,
                 "main_contact": contact,
+                "signal_types": signal_types,
+                "evidence_count": evidence_count,
+                "industry": industry,
             })
         if q:
             items = [item for item in items if q.lower() in item["company_name"].lower()]
         return {"items": items, "next_cursor": rows[-1].id if has_more else None}
+    finally:
+        session.close()
+
+
+@router.get("/opportunities/facets")
+async def opportunity_facets(request: Request, run_id: int | None = None):
+    """只读聚合：阶段/信号/六维可用率/置信度分布，用于工作台计数与质量面板。"""
+    session = _session(request)
+    try:
+        stmt = select(Opportunity)
+        if run_id is not None:
+            stmt = stmt.where(Opportunity.run_id == run_id)
+        rows = list(session.scalars(stmt).all())
+        domains, _point_keys = _suppression_keys(session)
+        kept = []
+        for opp in rows:
+            company = session.get(Company, opp.company_id)
+            if company and company.canonical_domain in domains:
+                continue
+            kept.append(opp)
+
+        by_stage: dict[str, int] = {}
+        by_signal: dict[str, int] = {}
+        dim_available: dict[str, int] = {}
+        partial = 0
+        confidences: list[float] = []
+        signal_seen: set[tuple[int, str]] = set()
+        opportunity_ids = [opp.id for opp in kept]
+        evidence_ids: set[int] = set()
+        if opportunity_ids:
+            for link in session.scalars(
+                select(OpportunityEvidence).where(OpportunityEvidence.opportunity_id.in_(opportunity_ids))
+            ).all():
+                evidence_ids.add(link.evidence_id)
+        for opp in kept:
+            by_stage[opp.buying_stage] = by_stage.get(opp.buying_stage, 0) + 1
+            if opp.partial_score:
+                partial += 1
+            if opp.confidence is not None:
+                confidences.append(float(opp.confidence))
+            for signal_type in session.scalars(
+                select(Signal.signal_type).where(
+                    Signal.company_id == opp.company_id, Signal.run_id == opp.run_id
+                )
+            ).all():
+                dedupe = (opp.company_id, signal_type)
+                if dedupe in signal_seen:
+                    continue
+                signal_seen.add(dedupe)
+                by_signal[signal_type] = by_signal.get(signal_type, 0) + 1
+            for name, dim in (opp.dimension_scores or {}).items():
+                bucket = dim_available.setdefault(name, 0)
+                if isinstance(dim, dict) and dim.get("available"):
+                    dim_available[name] = bucket + 1
+        total = len(kept)
+        confidences.sort()
+        median = None
+        if confidences:
+            mid = len(confidences) // 2
+            median = (
+                confidences[mid]
+                if len(confidences) % 2 == 1
+                else round((confidences[mid - 1] + confidences[mid]) / 2, 2)
+            )
+        return {
+            "total": total,
+            "by_stage": by_stage,
+            "by_signal": by_signal,
+            "dimension_available": {
+                name: {"count": count, "ratio": round(count / total, 3) if total else 0.0}
+                for name, count in sorted(dim_available.items())
+            },
+            "partial_score_count": partial,
+            "confidence_median": median,
+            "evidence_count": len(evidence_ids),
+        }
     finally:
         session.close()
 
@@ -462,6 +583,15 @@ async def opportunity_detail(id: int, request: Request):
         signals = session.scalars(
             select(Signal).where(Signal.company_id == opp.company_id, Signal.run_id == opp.run_id)
         ).all()
+        signal_refs: dict[int, list[dict[str, Any]]] = {}
+        signal_ids = [s.id for s in signals]
+        if signal_ids:
+            for ref in session.scalars(
+                select(SignalEvidence).where(SignalEvidence.signal_id.in_(signal_ids))
+            ).all():
+                signal_refs.setdefault(ref.signal_id, []).append(
+                    {"evidence_id": ref.evidence_id, "quote": ref.quote}
+                )
         contacts = session.scalars(select(Contact).where(Contact.company_id == opp.company_id)).all()
         contact_rows = []
         for contact in contacts:
@@ -501,7 +631,12 @@ async def opportunity_detail(id: int, request: Request):
                 for e in evidences
             ],
             "signals": [
-                {"id": s.id, "signal_type": s.signal_type, "published_at": s.published_at.isoformat() if s.published_at else None, "attributes": s.attributes}
+                {
+                    "id": s.id, "signal_type": s.signal_type,
+                    "published_at": s.published_at.isoformat() if s.published_at else None,
+                    "attributes": s.attributes,
+                    "evidence_refs": signal_refs.get(s.id, []),
+                }
                 for s in signals
             ],
             "contacts": contact_rows,

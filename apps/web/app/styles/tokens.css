@@ -1,0 +1,29 @@
+/* SignalLens design tokens — v1 redesign (see docs/FRONTEND_REDESIGN.md) */
+:root {
+  color-scheme: light;
+  --sl-canvas: #F4F7FB;
+  --sl-surface: #FFFFFF;
+  --sl-surface-2: #F8FAFC;
+  --sl-border: #E4E9F0;
+  --sl-border-strong: #D3DAE4;
+  --sl-ink: #0F1B2D;
+  --sl-ink-2: #3D4B60;
+  --sl-ink-3: #6B7A90;
+  --sl-ink-4: #93A0B3;
+  --sl-brand: #0B6E63;
+  --sl-brand-hover: #095A51;
+  --sl-brand-soft: #E6F4F1;
+  --sl-info: #2563EB;
+  --sl-info-soft: #E8F0FE;
+  --sl-ok-bg: #E3F7EC;      --sl-ok-ink: #0E7A55;
+  --sl-warn-bg: #FEF3D6;    --sl-warn-ink: #9A6B00;
+  --sl-err-bg: #FDE8E8;     --sl-err-ink: #C03636;
+  --sl-violet-bg: #EEEAFB;  --sl-violet-ink: #5B49C7;
+  --sl-neutral-bg: #EEF2F7; --sl-neutral-ink: #64748B;
+  --sl-ring: 0 0 0 3px rgba(11, 110, 99, .22);
+  --sl-radius-card: 14px;
+  --sl-radius-control: 10px;
+  --sl-radius-pill: 999px;
+  --sl-shadow-card: 0 1px 2px rgba(15,27,45,.04);
+  --sl-shadow-pop: 0 12px 32px -16px rgba(15,27,45,.18);
+}

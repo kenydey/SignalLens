@@ -764,6 +764,51 @@
         "summary": "Opportunity Detail"
       }
     },
+    "/api/v1/opportunities/facets": {
+      "get": {
+        "description": "\u53ea\u8bfb\u805a\u5408\uff1a\u9636\u6bb5/\u4fe1\u53f7/\u516d\u7ef4\u53ef\u7528\u7387/\u7f6e\u4fe1\u5ea6\u5206\u5e03\uff0c\u7528\u4e8e\u5de5\u4f5c\u53f0\u8ba1\u6570\u4e0e\u8d28\u91cf\u9762\u677f\u3002",
+        "operationId": "opportunity_facets_api_v1_opportunities_facets_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "run_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Run Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Opportunity Facets"
+      }
+    },
     "/api/v1/runs": {
       "post": {
         "operationId": "create_run_api_v1_runs_post",
