@@ -99,7 +99,15 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Opportunities */
+        /**
+         * List Opportunities
+         * @description 服务端筛选 / 排序 / 分页（筛选滑杆与多选下沉到后端）。
+         *
+         *     - stage / signals：逗号分隔多值（stage 精确匹配任一；signals 命中任一类型即可）。
+         *     - q：匹配公司名或域名（不区分大小写）；min_score：total_score 下限。
+         *     - sort ∈ total_score|fit_score|trigger_score|confidence|company；order ∈ asc|desc。
+         *     - offset/limit 分页；返回 items、total（筛选后总数）、next_offset 与兼容字段 next_cursor。
+         */
         get: operations["list_opportunities_api_v1_opportunities_get"];
         put?: never;
         post?: never;
@@ -718,7 +726,12 @@ export interface operations {
             query?: {
                 run_id?: number | null;
                 q?: string | null;
-                cursor?: number;
+                stage?: string | null;
+                signals?: string | null;
+                min_score?: number | null;
+                sort?: string;
+                order?: string;
+                offset?: number;
                 limit?: number;
             };
             header?: never;

@@ -404,28 +404,51 @@ def _main_contact(session: Session, company_id: int) -> dict[str, Any] | None:
     return {"name": name, "title": title, "email": email, "phone": phone}
 
 
+SORT_FIELDS = {
+    "total_score": "total_score",
+    "fit_score": "fit_score",
+    "trigger_score": "trigger_score",
+    "confidence": "confidence",
+    "company": "company_name",
+}
+
+
 @router.get("/opportunities")
 async def list_opportunities(
     request: Request,
     run_id: int | None = None,
     q: str | None = None,
-    cursor: int = 0,
+    stage: str | None = None,
+    signals: str | None = None,
+    min_score: float | None = None,
+    sort: str = "total_score",
+    order: str = "desc",
+    offset: int = 0,
     limit: int = 20,
 ):
+    """服务端筛选 / 排序 / 分页（筛选滑杆与多选下沉到后端）。
+
+    - stage / signals：逗号分隔多值（stage 精确匹配任一；signals 命中任一类型即可）。
+    - q：匹配公司名或域名（不区分大小写）；min_score：total_score 下限。
+    - sort ∈ total_score|fit_score|trigger_score|confidence|company；order ∈ asc|desc。
+    - offset/limit 分页；返回 items、total（筛选后总数）、next_offset 与兼容字段 next_cursor。
+    """
     session = _session(request)
     try:
         limit = max(1, min(limit, 100))
-        stmt = select(Opportunity).order_by(Opportunity.id)
+        offset = max(0, offset)
+        stmt = select(Opportunity)
         if run_id is not None:
             stmt = stmt.where(Opportunity.run_id == run_id)
-        if cursor:
-            stmt = stmt.where(Opportunity.id > cursor)
-        stmt = stmt.limit(limit + 1)
-        rows = session.scalars(stmt).all()
+        rows = session.scalars(stmt.order_by(Opportunity.id)).all()
         domains, point_keys = _suppression_keys(session)
-        has_more = len(rows) > limit
-        rows = rows[:limit]
-        items = []
+        stage_set = {s.strip() for s in (stage or "").split(",") if s.strip()}
+        signal_set = {s.strip() for s in (signals or "").split(",") if s.strip()}
+        needle = (q or "").strip().lower()
+        sort_key = sort if sort in SORT_FIELDS else "total_score"
+        sort_field = SORT_FIELDS[sort_key]
+        desc = order != "asc"
+        matched: list[dict[str, Any]] = []
         for opp in rows:
             company = session.get(Company, opp.company_id)
             if company and company.canonical_domain in domains:
@@ -443,6 +466,16 @@ async def list_opportunities(
                     )
                 ).all()
             )
+            if signal_set and not (set(signal_types) & signal_set):
+                continue
+            if stage_set and opp.buying_stage not in stage_set:
+                continue
+            if min_score is not None and (opp.total_score is None or opp.total_score < min_score):
+                continue
+            company_name = company.name if company else ""
+            domain = company.canonical_domain if company else None
+            if needle and needle not in (company_name + " " + (domain or "")).lower():
+                continue
             evidence_count = session.scalar(
                 select(func.count())
                 .select_from(OpportunityEvidence)
@@ -467,11 +500,11 @@ async def list_opportunities(
                     "code": company_industry.code,
                     "name": code_row.name_zh if code_row else "",
                 }
-            items.append({
+            matched.append({
                 "id": opp.id,
                 "company_id": opp.company_id,
-                "company_name": company.name if company else "",
-                "domain": company.canonical_domain if company else None,
+                "company_name": company_name,
+                "domain": domain,
                 "total_score": opp.total_score,
                 "fit_score": opp.fit_score,
                 "trigger_score": opp.trigger_score,
@@ -484,9 +517,22 @@ async def list_opportunities(
                 "evidence_count": evidence_count,
                 "industry": industry,
             })
-        if q:
-            items = [item for item in items if q.lower() in item["company_name"].lower()]
-        return {"items": items, "next_cursor": rows[-1].id if has_more else None}
+        if sort_key == "company":
+            matched.sort(key=lambda item: (item["company_name"] or "").lower(), reverse=desc)
+        else:
+            non_null = [item for item in matched if item[sort_field] is not None]
+            nulls = [item for item in matched if item[sort_field] is None]
+            non_null.sort(key=lambda item: item[sort_field], reverse=desc)
+            matched = non_null + nulls
+        total = len(matched)
+        page = matched[offset : offset + limit]
+        next_offset = offset + limit if offset + limit < total else None
+        return {
+            "items": page,
+            "total": total,
+            "next_offset": next_offset,
+            "next_cursor": page[-1]["id"] if page else None,
+        }
     finally:
         session.close()
 
@@ -513,7 +559,6 @@ async def opportunity_facets(request: Request, run_id: int | None = None):
         dim_available: dict[str, int] = {}
         partial = 0
         confidences: list[float] = []
-        signal_seen: set[tuple[int, str]] = set()
         opportunity_ids = [opp.id for opp in kept]
         evidence_ids: set[int] = set()
         if opportunity_ids:
@@ -527,15 +572,15 @@ async def opportunity_facets(request: Request, run_id: int | None = None):
                 partial += 1
             if opp.confidence is not None:
                 confidences.append(float(opp.confidence))
+            seen_for_opp: set[str] = set()
             for signal_type in session.scalars(
                 select(Signal.signal_type).where(
                     Signal.company_id == opp.company_id, Signal.run_id == opp.run_id
                 )
             ).all():
-                dedupe = (opp.company_id, signal_type)
-                if dedupe in signal_seen:
+                if signal_type in seen_for_opp:
                     continue
-                signal_seen.add(dedupe)
+                seen_for_opp.add(signal_type)
                 by_signal[signal_type] = by_signal.get(signal_type, 0) + 1
             for name, dim in (opp.dimension_scores or {}).items():
                 bucket = dim_available.setdefault(name, 0)

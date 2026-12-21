@@ -541,6 +541,7 @@
     },
     "/api/v1/opportunities": {
       "get": {
+        "description": "\u670d\u52a1\u7aef\u7b5b\u9009 / \u6392\u5e8f / \u5206\u9875\uff08\u7b5b\u9009\u6ed1\u6746\u4e0e\u591a\u9009\u4e0b\u6c89\u5230\u540e\u7aef\uff09\u3002\n\n- stage / signals\uff1a\u9017\u53f7\u5206\u9694\u591a\u503c\uff08stage \u7cbe\u786e\u5339\u914d\u4efb\u4e00\uff1bsignals \u547d\u4e2d\u4efb\u4e00\u7c7b\u578b\u5373\u53ef\uff09\u3002\n- q\uff1a\u5339\u914d\u516c\u53f8\u540d\u6216\u57df\u540d\uff08\u4e0d\u533a\u5206\u5927\u5c0f\u5199\uff09\uff1bmin_score\uff1atotal_score \u4e0b\u9650\u3002\n- sort \u2208 total_score|fit_score|trigger_score|confidence|company\uff1border \u2208 asc|desc\u3002\n- offset/limit \u5206\u9875\uff1b\u8fd4\u56de items\u3001total\uff08\u7b5b\u9009\u540e\u603b\u6570\uff09\u3001next_offset \u4e0e\u517c\u5bb9\u5b57\u6bb5 next_cursor\u3002",
         "operationId": "list_opportunities_api_v1_opportunities_get",
         "parameters": [
           {
@@ -577,11 +578,79 @@
           },
           {
             "in": "query",
-            "name": "cursor",
+            "name": "stage",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Stage"
+            }
+          },
+          {
+            "in": "query",
+            "name": "signals",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Signals"
+            }
+          },
+          {
+            "in": "query",
+            "name": "min_score",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Min Score"
+            }
+          },
+          {
+            "in": "query",
+            "name": "sort",
+            "required": false,
+            "schema": {
+              "default": "total_score",
+              "title": "Sort",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "order",
+            "required": false,
+            "schema": {
+              "default": "desc",
+              "title": "Order",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
             "required": false,
             "schema": {
               "default": 0,
-              "title": "Cursor",
+              "title": "Offset",
               "type": "integer"
             }
           },

@@ -8,12 +8,20 @@ import { StatusBadge } from "../../app/components/StatusBadge";
 
 describe("StatusBadge", () => {
   it("渲染中文状态", () => {
-    render(<StatusBadge status="running" />);
+    render(
+      <I18nProvider>
+        <StatusBadge status="running" />
+      </I18nProvider>
+    );
     expect(screen.getByText("运行中")).toBeInTheDocument();
   });
 
   it("失败状态可见", () => {
-    render(<StatusBadge status="failed" />);
+    render(
+      <I18nProvider>
+        <StatusBadge status="failed" />
+      </I18nProvider>
+    );
     expect(screen.getByText("失败")).toBeInTheDocument();
   });
 });

@@ -1,13 +1,16 @@
 "use client";
 
-const MAP: Record<string, { label: string; className: string }> = {
-  queued: { label: "排队中", className: "badge-muted" },
-  running: { label: "运行中", className: "badge-info" },
-  completed: { label: "已完成", className: "badge-ok" },
-  failed: { label: "失败", className: "badge-err" },
+import { useI18n } from "../lib/i18n";
+
+const MAP: Record<string, { zh: string; en: string; className: string }> = {
+  queued: { zh: "排队中", en: "Queued", className: "badge-muted" },
+  running: { zh: "运行中", en: "Running", className: "badge-info" },
+  completed: { zh: "已完成", en: "Completed", className: "badge-ok" },
+  failed: { zh: "失败", en: "Failed", className: "badge-err" },
 };
 
 export function StatusBadge({ status }: { status: string }) {
-  const item = MAP[status] ?? { label: status, className: "badge-muted" };
-  return <span className={`badge ${item.className}`}>{item.label}</span>;
+  const { lang } = useI18n();
+  const item = MAP[status] ?? { zh: status, en: status, className: "badge-muted" };
+  return <span className={"badge " + item.className}>{lang === "zh" ? item.zh : item.en}</span>;
 }

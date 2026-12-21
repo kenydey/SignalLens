@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
+import { Suspense, useCallback, useEffect, useState } from "react";
 import { EvidenceDrawer } from "../components/EvidenceDrawer";
 import { FilterRail, defaultFilters, type WorkbenchFilters } from "../components/FilterRail";
 import { QualityPanel } from "../components/QualityPanel";
@@ -11,23 +11,27 @@ import { SignalChip } from "../components/SignalChip";
 import { StageBadge } from "../components/StageBadge";
 import { EmptyState, SkeletonRows } from "../components/ui";
 import { MailIcon, PhoneIcon, PlusIcon, DownloadIcon } from "../components/icons";
-import { apiGet, downloadFile, type OpportunityDetail, type OpportunityFacets, type OpportunityItem, type RunSummary } from "../lib/api";
-import { prettyDate, relativeTime } from "../lib/format";
+import { apiGet, downloadFile, type OpportunityDetail, type OpportunityFacets, type OpportunityItem, type OpportunityListResponse, type RunSummary } from "../lib/api";
+import { relativeTime } from "../lib/format";
 import { useI18n } from "../lib/i18n";
 
-type SortKey = "total_score" | "fit_score" | "trigger_score" | "confidence";
+const PAGE_SIZE = 20;
+type SortKey = "total_score" | "fit_score" | "trigger_score" | "confidence" | "company";
 
 function OpportunitiesInner() {
   const { lang } = useI18n();
   const router = useRouter();
   const params = useSearchParams();
   const runIdParam = params.get("run_id") ?? "";
-  const q = (params.get("q") ?? "").trim().toLowerCase();
+  const q = (params.get("q") ?? "").trim();
   const selectedId = params.get("id") ? Number(params.get("id")) : null;
 
   const [runs, setRuns] = useState<RunSummary[]>([]);
   const [activeRun, setActiveRun] = useState<RunSummary | null>(null);
   const [items, setItems] = useState<OpportunityItem[]>([]);
+  const [total, setTotal] = useState(0);
+  const [nextOffset, setNextOffset] = useState<number | null>(null);
+  const [offset, setOffset] = useState(0);
   const [facets, setFacets] = useState<OpportunityFacets | null>(null);
   const [filters, setFilters] = useState<WorkbenchFilters>(defaultFilters());
   const [sortKey, setSortKey] = useState<SortKey>("total_score");
@@ -45,42 +49,89 @@ function OpportunitiesInner() {
 
   const activeId = runIdParam || (runs[0] ? String(runs[0].id) : "");
 
-  const loadRun = useCallback(async (runId: string) => {
-    if (!runId) return;
+  // 运行信息 + facets：切换运行时刷新一次
+  useEffect(() => {
+    if (!activeId) return;
+    let cancelled = false;
+    apiGet<OpportunityFacets>("/opportunities/facets?run_id=" + encodeURIComponent(activeId))
+      .then((data) => { if (!cancelled) setFacets(data); })
+      .catch(() => { if (!cancelled) setFacets(null); });
+    const known = runs.find((run) => String(run.id) === activeId);
+    if (known) setActiveRun(known);
+    else {
+      apiGet<RunSummary>("/runs/" + activeId)
+        .then((data) => { if (!cancelled) setActiveRun(data); })
+        .catch(() => { if (!cancelled) setActiveRun(null); });
+    }
+    return () => { cancelled = true; };
+  }, [activeId, runs]);
+
+  // 筛选/排序/搜索变化 → 回到第一页
+  useEffect(() => {
+    setOffset(0);
+  }, [filters, sortKey, q, activeId]);
+
+  // 列表：全部筛选/排序/分页下沉到后端
+  useEffect(() => {
+    if (!activeId) {
+      setItems([]);
+      setTotal(0);
+      setNextOffset(null);
+      setLoading(false);
+      return;
+    }
+    let cancelled = false;
     setLoading(true);
     setError(null);
-    try {
-      const query = "run_id=" + encodeURIComponent(runId);
-      const [list, facetData] = await Promise.all([
-        apiGet<{ items: OpportunityItem[]; next_cursor: string | null }>("/opportunities?limit=100&" + query),
-        apiGet<OpportunityFacets>("/opportunities/facets?" + query),
-      ]);
-      setItems(list.items ?? []);
-      setFacets(facetData);
-      const known = runs.find((run) => String(run.id) === runId);
-      if (known) setActiveRun(known);
-      else {
-        try {
-          setActiveRun(await apiGet<RunSummary>("/runs/" + runId));
-        } catch {
-          setActiveRun(null);
-        }
-      }
-    } catch (err) {
-      setError(err instanceof Error ? err.message : (lang === "zh" ? "加载失败" : "Failed to load"));
-    } finally {
-      setLoading(false);
-    }
-  }, [runs, lang]);
-
-  useEffect(() => {
-    if (activeId) void loadRun(activeId);
-    else if (runs.length === 0) setLoading(false);
-  }, [activeId, loadRun, runs.length]);
+    const query = new URLSearchParams();
+    query.set("run_id", activeId);
+    query.set("limit", String(PAGE_SIZE));
+    query.set("offset", String(offset));
+    query.set("sort", sortKey);
+    query.set("order", "desc");
+    if (q) query.set("q", q);
+    if (filters.stages.length > 0) query.set("stage", filters.stages.join(","));
+    if (filters.signals.length > 0) query.set("signals", filters.signals.join(","));
+    if (filters.minScore > 0) query.set("min_score", String(filters.minScore));
+    apiGet<OpportunityListResponse>("/opportunities?" + query.toString())
+      .then((data) => {
+        if (cancelled) return;
+        setItems(data.items ?? []);
+        setTotal(data.total ?? 0);
+        setNextOffset(data.next_offset ?? null);
+      })
+      .catch((err) => {
+        if (!cancelled) setError(err instanceof Error ? err.message : (lang === "zh" ? "加载失败" : "Failed to load"));
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => { cancelled = true; };
+  }, [activeId, filters, sortKey, q, offset, lang]);
 
   const reload = useCallback(() => {
-    if (activeId) void loadRun(activeId);
-  }, [activeId, loadRun]);
+    if (!activeId) return;
+    apiGet<OpportunityFacets>("/opportunities/facets?run_id=" + encodeURIComponent(activeId))
+      .then(setFacets)
+      .catch(() => undefined);
+    const query = new URLSearchParams();
+    query.set("run_id", activeId);
+    query.set("limit", String(PAGE_SIZE));
+    query.set("offset", String(offset));
+    query.set("sort", sortKey);
+    query.set("order", "desc");
+    if (q) query.set("q", q);
+    if (filters.stages.length > 0) query.set("stage", filters.stages.join(","));
+    if (filters.signals.length > 0) query.set("signals", filters.signals.join(","));
+    if (filters.minScore > 0) query.set("min_score", String(filters.minScore));
+    apiGet<OpportunityListResponse>("/opportunities?" + query.toString())
+      .then((data) => {
+        setItems(data.items ?? []);
+        setTotal(data.total ?? 0);
+        setNextOffset(data.next_offset ?? null);
+      })
+      .catch(() => undefined);
+  }, [activeId, filters, offset, q, sortKey]);
 
   useEffect(() => {
     if (!selectedId) {
@@ -104,55 +155,32 @@ function OpportunitiesInner() {
       .finally(() => {
         if (!cancelled) setDetailLoading(false);
       });
-    return () => {
-      cancelled = true;
-    };
+    return () => { cancelled = true; };
   }, [selectedId, lang]);
 
-  const filtered = useMemo(() => {
-    const list = items.filter((item) => {
-      if (filters.stages.length > 0 && !filters.stages.includes(item.buying_stage)) return false;
-      if (filters.signals.length > 0) {
-        const types = item.signal_types ?? [];
-        if (!filters.signals.some((signal) => types.includes(signal))) return false;
-      }
-      if (filters.minScore > 0 && (item.total_score === null || item.total_score < filters.minScore)) return false;
-      if (q) {
-        const haystack = (item.company_name + " " + (item.domain ?? "")).toLowerCase();
-        if (!haystack.includes(q)) return false;
-      }
-      return true;
-    });
-    const copy = [...list];
-    copy.sort((a, b) => {
-      const av = a[sortKey];
-      const bv = b[sortKey];
-      if (av === null || av === undefined) return 1;
-      if (bv === null || bv === undefined) return -1;
-      return (bv as number) - (av as number);
-    });
-    return copy;
-  }, [items, filters, q, sortKey]);
-
-  function selectRow(id: number) {
+  function replaceParams(mutate: (next: URLSearchParams) => void) {
     const next = new URLSearchParams(params.toString());
-    next.set("id", String(id));
+    mutate(next);
     router.replace("/opportunities?" + next.toString(), { scroll: false as const });
   }
 
+  function selectRow(id: number) {
+    replaceParams((next) => next.set("id", String(id)));
+  }
+
   function closeDrawer() {
-    const next = new URLSearchParams(params.toString());
-    next.delete("id");
-    router.replace("/opportunities?" + next.toString(), { scroll: false as const });
+    replaceParams((next) => next.delete("id"));
   }
 
   function switchRun(id: string) {
     setFilters(defaultFilters());
+    setSortKey("total_score");
     router.replace(id ? "/opportunities?run_id=" + id : "/opportunities", { scroll: false as const });
   }
 
   function clearFilters() {
     setFilters(defaultFilters());
+    if (q) replaceParams((next) => next.delete("q"));
   }
 
   async function exportFile(kind: "csv" | "xlsx") {
@@ -165,6 +193,7 @@ function OpportunitiesInner() {
   }
 
   const hasActiveFilter = filters.stages.length > 0 || filters.signals.length > 0 || filters.minScore > 0 || Boolean(q);
+  const showWorkbench = Boolean(activeId) || loading || runs.length === 0;
 
   return (
     <div>
@@ -243,7 +272,7 @@ function OpportunitiesInner() {
         </div>
       )}
 
-      {(activeId || loading) && runs.length > 0 || activeId ? (
+      {showWorkbench ? (
         <div className={"sl-wb" + (selectedId ? " has-selection" : "")}>
           <FilterRail run={activeRun} facets={facets} filters={filters} onChange={setFilters} lang={lang} />
 
@@ -251,8 +280,8 @@ function OpportunitiesInner() {
             <div className="sl-tablecard">
               <div className="sl-list-head">
                 <span className="sl-list-title">
-                  {lang === "zh" ? "商机" : "Opportunities"} <b>{filtered.length}</b>
-                  {facets && facets.total !== filtered.length && <span className="sl-muted" style={{ fontWeight: 400 }}> / {facets.total}</span>}
+                  {lang === "zh" ? "商机" : "Opportunities"} <b>{total}</b>
+                  {facets && facets.total !== total && <span className="sl-muted" style={{ fontWeight: 400 }}> / {facets.total}</span>}
                 </span>
                 {hasActiveFilter && (
                   <button type="button" className="sl-chip is-on" onClick={clearFilters} title={lang === "zh" ? "清除全部筛选" : "Clear filters"}>
@@ -266,20 +295,21 @@ function OpportunitiesInner() {
                   <option value="fit_score">Fit</option>
                   <option value="trigger_score">Trigger</option>
                   <option value="confidence">{lang === "zh" ? "置信度" : "Confidence"}</option>
+                  <option value="company">{lang === "zh" ? "公司名" : "Company"}</option>
                 </select>
               </div>
 
               {loading && <SkeletonRows count={5} />}
 
-              {!loading && filtered.length === 0 && (
+              {!loading && items.length === 0 && (
                 <EmptyState
-                  title={items.length === 0 ? (lang === "zh" ? "本轮没有足够证据的商机" : "No opportunities with enough evidence") : (lang === "zh" ? "没有符合筛选的商机" : "No opportunities match the filters")}
-                  hint={items.length === 0 ? (lang === "zh" ? "无 Evidence 不产出商机。可以放宽关键词或时间窗后再跑一轮。" : "No evidence, no opportunity.") : (lang === "zh" ? "试试降低分数阈值或清除部分筛选。" : "Try relaxing the filters.")}
-                  action={items.length > 0 ? <button type="button" className="sl-btn sl-btn-sm" onClick={clearFilters}>{lang === "zh" ? "清除筛选" : "Clear filters"}</button> : undefined}
+                  title={total === 0 && !hasActiveFilter ? (lang === "zh" ? "本轮没有足够证据的商机" : "No opportunities with enough evidence") : (lang === "zh" ? "没有符合筛选的商机" : "No opportunities match the filters")}
+                  hint={hasActiveFilter ? (lang === "zh" ? "试试降低分数阈值、改变阶段/信号，或清除筛选。" : "Try relaxing the filters.") : (lang === "zh" ? "无 Evidence 不产出商机。可以放宽关键词或时间窗后再跑一轮。" : "No evidence, no opportunity.")}
+                  action={hasActiveFilter ? <button type="button" className="sl-btn sl-btn-sm" onClick={clearFilters}>{lang === "zh" ? "清除筛选" : "Clear filters"}</button> : undefined}
                 />
               )}
 
-              {!loading && filtered.map((item) => {
+              {!loading && items.map((item) => {
                 const selected = selectedId === item.id;
                 const contact = item.main_contact;
                 const publicValue = contact?.email ?? contact?.phone ?? null;
@@ -340,10 +370,19 @@ function OpportunitiesInner() {
                 );
               })}
 
-              {!loading && filtered.length > 0 && (
+              {!loading && total > 0 && (
                 <div className="sl-list-foot">
-                  <span>{lang === "zh" ? "显示 " : "Showing "}1–{filtered.length} / {filtered.length}</span>
-                  <span>{lang === "zh" ? "所有分数、信号与联系人都可点回原文证据" : "Every claim links back to its evidence"}</span>
+                  <span>
+                    {lang === "zh" ? "显示 " : "Showing "}{offset + 1}–{Math.min(offset + items.length, total)} / {total}
+                  </span>
+                  <span style={{ display: "inline-flex", gap: 6, alignItems: "center" }}>
+                    <button type="button" className="sl-btn sl-btn-sm" disabled={offset === 0} onClick={() => setOffset(Math.max(0, offset - PAGE_SIZE))}>
+                      ← {lang === "zh" ? "上一页" : "Prev"}
+                    </button>
+                    <button type="button" className="sl-btn sl-btn-sm" disabled={nextOffset === null} onClick={() => nextOffset !== null && setOffset(nextOffset)}>
+                      {lang === "zh" ? "下一页" : "Next"} →
+                    </button>
+                  </span>
                 </div>
               )}
             </div>

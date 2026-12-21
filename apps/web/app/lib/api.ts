@@ -104,6 +104,13 @@ export interface OpportunityItem {
   industry?: { scheme: string; version: string; code: string; name: string } | null;
 }
 
+export interface OpportunityListResponse {
+  items: OpportunityItem[];
+  total: number;
+  next_offset: number | null;
+  next_cursor: string | null;
+}
+
 export interface OpportunityFacets {
   total: number;
   by_stage: Record<string, number>;
