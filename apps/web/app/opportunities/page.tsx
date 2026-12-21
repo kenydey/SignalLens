@@ -236,7 +236,10 @@ function OpportunitiesInner() {
             value={activeId}
             onChange={(event) => switchRun(event.target.value)}
           >
-            {runs.length === 0 && <option value="">{lang === "zh" ? "暂无运行" : "No runs"}</option>}
+            {runs.length === 0 && !activeRun && <option value="">{lang === "zh" ? "暂无运行" : "No runs"}</option>}
+            {activeRun && !runs.some((run) => String(run.id) === String(activeRun.id)) && (
+              <option value={String(activeRun.id)}>#{activeRun.id} · {activeRun.icp_name || activeRun.mode}</option>
+            )}
             {runs.map((run) => (
               <option key={run.id} value={String(run.id)}>#{run.id} · {run.icp_name || run.mode}</option>
             ))}

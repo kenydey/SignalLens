@@ -12,7 +12,7 @@ from typing import Any
 from croniter import croniter
 from fastapi import APIRouter, HTTPException, Request, Response
 from fastapi.responses import StreamingResponse
-from sqlalchemy import func, select
+from sqlalchemy import func, select, update
 from sqlalchemy.orm import Session
 
 from signallens.config import Settings
@@ -368,7 +368,11 @@ async def delete_schedule(schedule_id: int, request: Request):
     try:
         schedule = session.get(SearchSchedule, schedule_id)
         if schedule is not None:
-            schedule.enabled = False
+            # 解除历史 run 对该计划的引用，再真正删除计划行（204 语义 = 已删除）
+            session.execute(
+                update(SearchRun).where(SearchRun.schedule_id == schedule_id).values(schedule_id=None)
+            )
+            session.delete(schedule)
             session.commit()
     finally:
         session.close()

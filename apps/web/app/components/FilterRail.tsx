@@ -56,7 +56,7 @@ export function FilterRail({
           <span className="sl-micro">{lang === "zh" ? "ICP Brief" : "ICP Brief"}</span>
           {run && (
             <Link href={"/runs/detail?id=" + run.id} className="sl-muted" style={{ fontSize: 12 }}>
-              {lang === "zh" ? "编辑 Brief" : "Edit Brief"}
+              {lang === "zh" ? "运行详情" : "Run detail"}
             </Link>
           )}
         </div>
