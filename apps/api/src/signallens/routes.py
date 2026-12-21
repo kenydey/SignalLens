@@ -149,6 +149,70 @@ async def recent_runs(request: Request):
         session.close()
 
 
+@router.get("/runs")
+async def list_runs(request: Request, limit: int = 20, offset: int = 0):
+    """运行记录分页：按创建顺序倒序（id desc），返回 items/total/next_offset。"""
+    session = _session(request)
+    try:
+        limit = max(1, min(limit, 100))
+        offset = max(0, offset)
+        total = session.scalar(select(func.count()).select_from(SearchRun)) or 0
+        rows = session.scalars(
+            select(SearchRun).order_by(SearchRun.id.desc()).offset(offset).limit(limit)
+        ).all()
+        next_offset = offset + limit if offset + limit < total else None
+        return {"items": [_run_public(run) for run in rows], "total": int(total), "next_offset": next_offset}
+    finally:
+        session.close()
+
+
+@router.post("/runs/{run_id}/cancel")
+async def cancel_run(run_id: int, request: Request):
+    """取消排队中或运行中的 run（幂等）：终态 run 返回 cancelled=False。"""
+    _require_write(request)
+    session = _session(request)
+    try:
+        run = session.get(SearchRun, run_id)
+        if run is None:
+            raise HTTPException(status_code=404, detail="run 不存在")
+        if run.status in ("completed", "failed", "cancelled"):
+            return {"id": run.id, "status": run.status, "cancelled": False}
+        run.status = "cancelled"
+        run.finished_at = datetime.now(UTC)
+        append_event(session, run_id, "cancelled", {"by": "user"}, flush=False)
+        session.commit()
+        return {"id": run.id, "status": "cancelled", "cancelled": True}
+    finally:
+        session.close()
+
+
+@router.post("/runs/{run_id}/retry", status_code=202)
+async def retry_run(run_id: int, request: Request):
+    """基于同一 ICP 创建一个新的排队 run（仅已结束的 run 可重试）。"""
+    _require_write(request)
+    session = _session(request)
+    try:
+        original = session.get(SearchRun, run_id)
+        if original is None:
+            raise HTTPException(status_code=404, detail="run 不存在")
+        if original.status in ("queued", "running"):
+            raise HTTPException(status_code=409, detail="运行尚未结束，无法重试")
+        run = SearchRun(
+            icp_profile_id=original.icp_profile_id,
+            mode=original.mode,
+            run_kind=original.run_kind,
+            status="queued",
+            stage="created",
+        )
+        session.add(run)
+        session.flush()
+        append_event(session, run.id, "stage_changed", {"stage": "created"}, flush=False)
+        session.commit()
+        return {"id": run.id, "status": "queued", "retry_of": original.id}
+    finally:
+        session.close()
+
+
 @router.get("/runs/{run_id}")
 async def get_run(run_id: int, request: Request):
     session = _session(request)
@@ -184,7 +248,7 @@ async def stream_events(run_id: int, request: Request):
                 data = json.dumps({"type": row.event_type, "payload": row.payload}, ensure_ascii=False)
                 yield f"id: {row.seq}\nevent: {row.event_type}\ndata: {data}\n\n"
                 last = row.seq
-                if row.event_type in ("completed", "failed"):
+                if row.event_type in ("completed", "failed", "cancelled"):
                     terminal_seen = True
             run = session.get(SearchRun, run_id)
             if run is None or terminal_seen and last >= max((e.seq for e in rows), default=last):
@@ -658,6 +722,9 @@ async def opportunity_detail(id: int, request: Request):
                     for p in points
                 ],
             })
+        feedback_rows = session.scalars(
+            select(Feedback).where(Feedback.opportunity_id == opp.id).order_by(Feedback.id.desc()).limit(20)
+        ).all()
         return {
             "id": opp.id,
             "run_id": opp.run_id,
@@ -689,6 +756,13 @@ async def opportunity_detail(id: int, request: Request):
                 for s in signals
             ],
             "contacts": contact_rows,
+            "feedback": [
+                {
+                    "id": f.id, "label": f.label, "comment": f.comment,
+                    "created_at": f.created_at.isoformat() if f.created_at else None,
+                }
+                for f in feedback_rows
+            ],
         }
     finally:
         session.close()
@@ -710,6 +784,31 @@ async def company_timeline(company_id: int, request: Request):
                 for e in evidences
             ],
         }
+    finally:
+        session.close()
+
+
+@router.get("/feedback")
+async def list_feedback(request: Request, opportunity_id: int | None = None, limit: int = 100):
+    """反馈回读：按商机过滤，倒序返回。"""
+    session = _session(request)
+    try:
+        limit = max(1, min(limit, 500))
+        stmt = select(Feedback).order_by(Feedback.id.desc()).limit(limit)
+        if opportunity_id is not None:
+            stmt = stmt.where(Feedback.opportunity_id == opportunity_id)
+        rows = session.scalars(stmt).all()
+        return [
+            {
+                "id": row.id,
+                "opportunity_id": row.opportunity_id,
+                "label": row.label,
+                "comment": row.comment,
+                "source": row.source,
+                "created_at": row.created_at.isoformat() if row.created_at else None,
+            }
+            for row in rows
+        ]
     finally:
         session.close()
 

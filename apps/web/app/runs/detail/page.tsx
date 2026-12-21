@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { Suspense, useEffect, useRef, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { StatusBadge } from "../../components/StatusBadge";
 import { CheckIcon, ChevronRightIcon } from "../../components/icons";
-import { apiGet, type RunSummary } from "../../lib/api";
+import { apiGet, apiSend, type RunSummary } from "../../lib/api";
 import { prettyDate, relativeTime } from "../../lib/format";
 import { useI18n } from "../../lib/i18n";
 
@@ -29,41 +29,64 @@ function stepProgress(run: RunSummary | null): { completed: number; active: numb
 
 function RunDetailInner() {
   const { t, lang } = useI18n();
+  const router = useRouter();
   const params = useSearchParams();
   const id = params.get("id");
   const [run, setRun] = useState<RunSummary | null>(null);
   const [warnings, setWarnings] = useState<string[]>([]);
   const [error, setError] = useState<string | null>(null);
+  const [actionMessage, setActionMessage] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
   const fallbackRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   useEffect(() => {
     if (!id) return;
     const runId = Number(id);
+    setWarnings([]);
     const es = new EventSource("/api/v1/runs/" + runId + "/events");
-    es.onmessage = (event) => {
+
+    function handle(raw: string) {
       try {
-        const payload = JSON.parse(event.data);
+        const payload = JSON.parse(raw);
         if (payload.type === "provider_warning") {
           setWarnings((prev) => [...prev, payload.payload?.reason ?? ""]);
         }
         if (payload.type === "stage_changed") {
           setRun((prev) => (prev ? { ...prev, stage: payload.payload?.stage ?? prev.stage } : prev));
         }
-        if (payload.type === "completed" || payload.type === "failed") {
+        if (payload.type === "progress") {
+          setRun((prev) => (prev ? { ...prev, progress: payload.payload?.progress ?? prev.progress } : prev));
+        }
+        if (payload.type === "completed" || payload.type === "failed" || payload.type === "cancelled") {
           void refresh();
         }
       } catch {
         /* 忽略无法解析的心跳/事件 */
       }
-    };
+    }
+
+    // 服务端 SSE 使用具名事件（event: stage_changed 等），onmessage 收不到，必须逐类型监听
+    const named = ["stage_changed", "provider_warning", "progress", "completed", "failed", "cancelled"];
+    const listeners: Array<{ type: string; fn: (event: MessageEvent) => void }> = [];
+    for (const type of named) {
+      const fn = (event: MessageEvent) => handle(String(event.data));
+      es.addEventListener(type, fn as EventListener);
+      listeners.push({ type, fn });
+    }
+    es.onmessage = (event) => handle(String(event.data));
     es.onerror = () => {
       es.close();
       if (!fallbackRef.current) fallbackRef.current = setInterval(() => void refresh(), 1500);
     };
     void refresh();
     return () => {
+      for (const { type, fn } of listeners) es.removeEventListener(type, fn as EventListener);
+      es.onerror = null;
       es.close();
-      if (fallbackRef.current) clearInterval(fallbackRef.current);
+      if (fallbackRef.current) {
+        clearInterval(fallbackRef.current);
+        fallbackRef.current = null;
+      }
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
@@ -73,11 +96,43 @@ function RunDetailInner() {
     try {
       const data = await apiGet<RunSummary>("/runs/" + id);
       setRun(data);
-      if (data.status === "completed" || data.status === "failed") {
-        if (fallbackRef.current) clearInterval(fallbackRef.current);
+      if (data.status === "completed" || data.status === "failed" || data.status === "cancelled") {
+        if (fallbackRef.current) {
+          clearInterval(fallbackRef.current);
+          fallbackRef.current = null;
+        }
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : (lang === "zh" ? "加载失败" : "Failed to load"));
+    }
+  }
+
+  async function cancelRun() {
+    if (!id || busy) return;
+    if (!window.confirm(lang === "zh" ? "确认取消这次运行？" : "Cancel this run?")) return;
+    setBusy(true);
+    setError(null);
+    try {
+      await apiSend("POST", "/runs/" + id + "/cancel");
+      setActionMessage(lang === "zh" ? "已请求取消，当前步骤结束后停止。" : "Cancellation requested.");
+      await refresh();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : (lang === "zh" ? "取消失败" : "Failed to cancel"));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function retryRun() {
+    if (!id || busy) return;
+    setBusy(true);
+    setError(null);
+    try {
+      const created = await apiSend<{ id: number }>("POST", "/runs/" + id + "/retry");
+      router.push("/runs/detail?id=" + created.id);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : (lang === "zh" ? "重试失败" : "Failed to retry"));
+      setBusy(false);
     }
   }
 
@@ -102,15 +157,31 @@ function RunDetailInner() {
           </div>
         </div>
         <div className="sl-runbar-actions">
-          {run?.status === "completed" && (
-            <Link href={"/opportunities?run_id=" + id} className="sl-btn sl-btn-primary sl-btn-sm">
-              {lang === "zh" ? "查看 " : "View "}{run.counts?.opportunities ?? 0}{lang === "zh" ? " 个商机" : " opportunities"} <ChevronRightIcon size={14} />
-            </Link>
+          {run && (run.status === "queued" || run.status === "running") && (
+            <button type="button" className="sl-btn sl-btn-sm sl-btn-danger" disabled={busy} onClick={cancelRun}>
+              {lang === "zh" ? "取消运行" : "Cancel run"}
+            </button>
+          )}
+          {run && (run.status === "failed" || run.status === "cancelled") && (
+            <button type="button" className="sl-btn sl-btn-primary sl-btn-sm" disabled={busy} onClick={retryRun}>
+              {lang === "zh" ? "重试" : "Retry"}
+            </button>
+          )}
+          {run && run.status === "completed" && (
+            <>
+              <button type="button" className="sl-btn sl-btn-sm" disabled={busy} onClick={retryRun}>
+                {lang === "zh" ? "再次运行" : "Run again"}
+              </button>
+              <Link href={"/opportunities?run_id=" + id} className="sl-btn sl-btn-primary sl-btn-sm">
+                {lang === "zh" ? "查看 " : "View "}{run.counts?.opportunities ?? 0}{lang === "zh" ? " 个商机" : " opportunities"} <ChevronRightIcon size={14} />
+              </Link>
+            </>
           )}
         </div>
       </div>
 
       {error && <div className="sl-err" style={{ marginBottom: 10 }}>{error}</div>}
+      {actionMessage && <div className="sl-compliance" style={{ marginBottom: 10 }}>{actionMessage}</div>}
 
       <section className="sl-card" style={{ marginBottom: 14 }}>
         <div className="sl-micro" style={{ marginBottom: 10 }}>{lang === "zh" ? "运行阶段" : "Run stages"}</div>
@@ -137,6 +208,7 @@ function RunDetailInner() {
           </div>
         )}
         {run?.status === "running" && <div className="sl-hint" style={{ marginTop: 10 }}>{lang === "zh" ? "正在后台推进，本页会自动更新。" : "Running in the background; this page updates live."}</div>}
+        {run?.status === "cancelled" && <div className="sl-warn" style={{ marginTop: 10 }}>{lang === "zh" ? "运行已取消。可点击「重试」基于同一 ICP 新建一轮运行。" : "Run cancelled. Use Retry to start a new run from the same ICP."}</div>}
       </section>
 
       {run && (

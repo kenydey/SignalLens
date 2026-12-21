@@ -25,7 +25,9 @@ function OpportunityDetailInner() {
   async function load() {
     if (!id) return;
     try {
-      setDetail(await apiGet<OpportunityDetail>("/opportunities/detail?id=" + id));
+      const data = await apiGet<OpportunityDetail>("/opportunities/detail?id=" + id);
+      setDetail(data);
+      if (data.feedback && data.feedback.length > 0) setLabel(data.feedback[0].label);
     } catch (err) {
       setError(err instanceof Error ? err.message : (lang === "zh" ? "加载失败" : "Failed to load"));
     }
@@ -41,6 +43,8 @@ function OpportunityDetailInner() {
     try {
       await apiSend("POST", "/feedback", { opportunity_id: Number(id), label, comment });
       setMessage(lang === "zh" ? "反馈已记录" : "Feedback recorded");
+      setComment("");
+      await load();
     } catch (err) {
       setError(err instanceof Error ? err.message : (lang === "zh" ? "反馈失败" : "Feedback failed"));
     }
@@ -227,6 +231,17 @@ function OpportunityDetailInner() {
               <input className="sl-input" value={comment} onChange={(event) => setComment(event.target.value)} placeholder={lang === "zh" ? "备注（可选）" : "Comment (optional)"} />
             </div>
             <button type="button" className="sl-btn sl-btn-primary" style={{ width: "100%" }} onClick={sendFeedback}>{lang === "zh" ? "提交反馈" : "Send feedback"}</button>
+            {detail.feedback && detail.feedback.length > 0 && (
+              <div style={{ marginTop: 10 }}>
+                <div className="sl-micro" style={{ marginBottom: 4 }}>{lang === "zh" ? "历史反馈" : "Feedback history"}</div>
+                {detail.feedback.slice(0, 5).map((item) => (
+                  <div key={item.id} className="sl-kvline">
+                    <span>{({ relevant: lang === "zh" ? "相关" : "Relevant", not_relevant: lang === "zh" ? "不相关" : "Not relevant", contacted: lang === "zh" ? "已联系" : "Contacted" } as Record<string, string>)[item.label] ?? item.label}</span>
+                    <b style={{ fontWeight: 450 }}>{prettyDate(item.created_at)}{item.comment ? " · " + item.comment : ""}</b>
+                  </div>
+                ))}
+              </div>
+            )}
           </section>
         </aside>
       </div>

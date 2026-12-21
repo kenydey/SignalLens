@@ -133,6 +133,22 @@ function OpportunitiesInner() {
       .catch(() => undefined);
   }, [activeId, filters, offset, q, sortKey]);
 
+  // 运行中轮询：每 3 秒刷新运行状态、列表与 facets，直到进入终态
+  useEffect(() => {
+    if (!activeId || !activeRun) return;
+    if (activeRun.status !== "queued" && activeRun.status !== "running") return;
+    const timer = window.setInterval(async () => {
+      try {
+        const fresh = await apiGet<RunSummary>("/runs/" + activeId);
+        setActiveRun(fresh);
+        reload();
+      } catch {
+        /* 忽略一次轮询失败，下次再试 */
+      }
+    }, 3000);
+    return () => window.clearInterval(timer);
+  }, [activeId, activeRun, reload]);
+
   useEffect(() => {
     if (!selectedId) {
       setDetail(null);
@@ -220,6 +236,11 @@ function OpportunitiesInner() {
                 <span title={activeRun.finished_at ?? activeRun.created_at ?? ""}>{relativeTime(activeRun.finished_at ?? activeRun.created_at, lang)}</span>
                 <span>·</span>
               </>
+            )}
+            {activeRun && (activeRun.status === "queued" || activeRun.status === "running") && (
+              <span style={{ color: "var(--sl-brand)", fontWeight: 600 }}>
+                {activeRun.status === "queued" ? (lang === "zh" ? "排队中 · 自动刷新" : "queued · auto-refresh") : (lang === "zh" ? "运行中 · 自动刷新" : "running · auto-refresh")}
+              </span>
             )}
             <span className="sl-counts">
               <span><b>{activeRun?.counts?.opportunities ?? facets?.total ?? 0}</b> {lang === "zh" ? "商机" : "opps"}</span>

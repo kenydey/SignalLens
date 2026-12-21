@@ -275,9 +275,20 @@ def execute_run(settings: Any, run_id: int) -> None:
     """worker 入口：推进一个 run 到终态。"""
     engine = build_engine(settings.database_url)
     factory = build_session_factory(engine)
+
+    class _RunCancelled(Exception):
+        pass
+
+    def _cancelled() -> bool:
+        with factory() as check_session:
+            row = check_session.get(SearchRun, run_id)
+            return bool(row is not None and row.status == "cancelled")
+
     with factory() as session:
         run = session.get(SearchRun, run_id)
         if run is None:
+            return
+        if run.status == "cancelled":
             return
         profile = session.get(ICPProfile, run.icp_profile_id)
         icp = _icp_dict(profile) if profile else {}
@@ -301,6 +312,8 @@ def execute_run(settings: Any, run_id: int) -> None:
                 hits = asyncio.run(_run_providers(settings, icp, ctx, budget))
                 docs = []
                 for hit in hits:
+                    if _cancelled():
+                        raise _RunCancelled()
                     if _deadline_exceeded(started, settings.run_hard_timeout_seconds):
                         raise TimeoutError("run deadline exceeded")
                     try:
@@ -317,9 +330,13 @@ def execute_run(settings: Any, run_id: int) -> None:
             for warning in ctx.warnings:
                 append_event(session, run_id, "provider_warning", warning, flush=False)
             for doc in docs:
+                if _cancelled():
+                    raise _RunCancelled()
                 if _deadline_exceeded(started, settings.run_hard_timeout_seconds):
                     raise TimeoutError("run deadline exceeded")
                 process_document(session, doc, run, icp, settings)
+            if _cancelled():
+                raise _RunCancelled()
             run.stage = "scored"
             run.status = "completed"
             run.finished_at = datetime.now(UTC)
@@ -332,6 +349,14 @@ def execute_run(settings: Any, run_id: int) -> None:
             }
             append_event(session, run_id, EVENT_COMPLETED, {"counts": run.counts}, flush=False)
             session.commit()
+    except _RunCancelled:
+        with factory() as session:
+            run = session.get(SearchRun, run_id)
+            if run is not None:
+                run.status = "cancelled"
+                run.finished_at = datetime.now(UTC)
+                append_event(session, run_id, "cancelled", {"by": "worker"}, flush=False)
+                session.commit()
     except TimeoutError:
         with factory() as session:
             run = session.get(SearchRun, run_id)

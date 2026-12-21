@@ -444,6 +444,59 @@
       }
     },
     "/api/v1/feedback": {
+      "get": {
+        "description": "\u53cd\u9988\u56de\u8bfb\uff1a\u6309\u5546\u673a\u8fc7\u6ee4\uff0c\u5012\u5e8f\u8fd4\u56de\u3002",
+        "operationId": "list_feedback_api_v1_feedback_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "opportunity_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Opportunity Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 100,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Feedback"
+      },
       "post": {
         "operationId": "create_feedback_api_v1_feedback_post",
         "requestBody": {
@@ -879,6 +932,53 @@
       }
     },
     "/api/v1/runs": {
+      "get": {
+        "description": "\u8fd0\u884c\u8bb0\u5f55\u5206\u9875\uff1a\u6309\u521b\u5efa\u987a\u5e8f\u5012\u5e8f\uff08id desc\uff09\uff0c\u8fd4\u56de items/total/next_offset\u3002",
+        "operationId": "list_runs_api_v1_runs_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Runs"
+      },
       "post": {
         "operationId": "create_run_api_v1_runs_post",
         "requestBody": {
@@ -967,6 +1067,44 @@
         "summary": "Get Run"
       }
     },
+    "/api/v1/runs/{run_id}/cancel": {
+      "post": {
+        "description": "\u53d6\u6d88\u6392\u961f\u4e2d\u6216\u8fd0\u884c\u4e2d\u7684 run\uff08\u5e42\u7b49\uff09\uff1a\u7ec8\u6001 run \u8fd4\u56de cancelled=False\u3002",
+        "operationId": "cancel_run_api_v1_runs__run_id__cancel_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "title": "Run Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Cancel Run"
+      }
+    },
     "/api/v1/runs/{run_id}/compliance-pack": {
       "get": {
         "operationId": "compliance_pack_api_v1_runs__run_id__compliance_pack_get",
@@ -1049,6 +1187,44 @@
           }
         },
         "summary": "Stream Events"
+      }
+    },
+    "/api/v1/runs/{run_id}/retry": {
+      "post": {
+        "description": "\u57fa\u4e8e\u540c\u4e00 ICP \u521b\u5efa\u4e00\u4e2a\u65b0\u7684\u6392\u961f run\uff08\u4ec5\u5df2\u7ed3\u675f\u7684 run \u53ef\u91cd\u8bd5\uff09\u3002",
+        "operationId": "retry_run_api_v1_runs__run_id__retry_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "title": "Run Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Retry Run"
       }
     },
     "/api/v1/schedules": {

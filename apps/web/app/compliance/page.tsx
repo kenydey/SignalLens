@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect, useState } from "react";
+import { apiGet } from "../lib/api";
 import { useI18n } from "../lib/i18n";
 
 type Section = { id: string; zh: string; en: string; bodyZh: string; bodyEn: string };
@@ -44,6 +46,10 @@ const SECTIONS: Section[] = [
 
 export default function CompliancePage() {
   const { lang } = useI18n();
+  const [capabilities, setCapabilities] = useState<Record<string, boolean> | null>(null);
+  useEffect(() => {
+    apiGet<Record<string, boolean>>("/capabilities").then(setCapabilities).catch(() => setCapabilities(null));
+  }, []);
   return (
     <div>
       <div style={{ marginBottom: 16 }}>
@@ -52,6 +58,21 @@ export default function CompliancePage() {
           {lang === "zh" ? "见微的产品边界与数据承诺。" : "SignalLens product boundaries and data commitments."}
         </p>
       </div>
+      {capabilities && (
+        <section className="sl-card" style={{ marginBottom: 14 }}>
+          <div className="sl-micro" style={{ marginBottom: 8 }}>{lang === "zh" ? "能力声明（GET /capabilities）" : "Capability declarations (GET /capabilities)"}</div>
+          <div className="sl-chipwrap">
+            {Object.entries(capabilities).map(([name, enabled]) => (
+              <span key={name} className={"sl-badge " + (enabled ? "sl-badge-ok" : "sl-badge-neutral")}>
+                {name} · {enabled ? (lang === "zh" ? "启用" : "on") : (lang === "zh" ? "禁用" : "off")}
+              </span>
+            ))}
+          </div>
+          <p className="sl-hint" style={{ margin: "8px 0 0" }}>
+            {lang === "zh" ? "找人、找邮箱、找电话与邮箱验证类能力始终关闭；只提供官网公开业务联系方式补充。" : "People/email/phone discovery and email verification are always off; only public website business contacts are supported."}
+          </p>
+        </section>
+      )}
       <div className="sl-compliance-grid">
         <aside className="sl-toc" aria-label={lang === "zh" ? "目录" : "Contents"}>
           <div className="sl-micro" style={{ marginBottom: 8 }}>{lang === "zh" ? "目录" : "Contents"}</div>

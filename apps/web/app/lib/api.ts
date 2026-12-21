@@ -162,6 +162,13 @@ export interface OpportunityDetail {
     source_url: string;
     points: Array<{ kind: string; value: string; scope: string; source_url: string; fetched_at: string | null }>;
   }>;
+  feedback?: Array<{ id: number; label: string; comment: string; created_at: string | null }>;
+}
+
+export interface RunPage {
+  items: RunSummary[];
+  total: number;
+  next_offset: number | null;
 }
 
 export interface ScheduleItem {

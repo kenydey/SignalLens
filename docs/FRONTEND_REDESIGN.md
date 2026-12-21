@@ -1,6 +1,7 @@
 # SignalLens 前端重设计方案（v1.0）
 
 > **实施状态（2026-12-21）**：阶段 0–3 主体已落地（commit 见 git log）：设计 tokens 与 AppShell、三栏商机工作台 + 证据抽屉、质量面板、深链详情页、工作台首页、运行步骤条、运行列表、后端 facets 与列表扩展字段、signal evidence_refs。
+> **第三轮补齐（2026-12-21）**：反馈回读（GET /feedback + 详情 feedback 数组，抽屉/详情回显历史反馈）；运行取消/重试（POST /runs/{id}/cancel 协作式取消、POST /runs/{id}/retry 基于同 ICP 新建 run；SSE 具名事件监听修复）；工作台运行中 3s 轮询自动刷新；GET /runs 分页 + /runs 页面分页控件；合规页接入 /capabilities 能力声明。
 > **第二轮打磨（2026-12-21）**：schedules / suppressions / compliance / tools 逐页重写为设计系统组件（双语）；英文模式 UI 文案审计通过（剩余中文均为后端数据）；移动端断点调优（列表优先于筛选栏、抽屉全宽 overlay、顶栏搜索自适应）；筛选/排序/分页全部下沉后端（GET /opportunities 支持 stage、signals、min_score、q、sort、order、offset、limit，返回 total 与 next_offset）。**未打包**（遵守 AGENTS.md）。
 
 > 输入依据：附件两张参考图（SignalLens Frontend Concept、Clay 工作台截图）、现有 apps/web 代码、docs/DEVELOPMENT_PLAN.md 产品不变量、docs/REFERENCE_REVIEW.md。

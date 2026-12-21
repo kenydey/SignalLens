@@ -7,6 +7,7 @@ const MAP: Record<string, { zh: string; en: string; className: string }> = {
   running: { zh: "运行中", en: "Running", className: "badge-info" },
   completed: { zh: "已完成", en: "Completed", className: "badge-ok" },
   failed: { zh: "失败", en: "Failed", className: "badge-err" },
+  cancelled: { zh: "已取消", en: "Cancelled", className: "badge-fixture" },
 };
 
 export function StatusBadge({ status }: { status: string }) {

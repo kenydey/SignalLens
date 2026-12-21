@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { OpportunityDetail } from "../lib/api";
 import { apiSend } from "../lib/api";
 import { prettyDate, shortUrl, signalLabel, relativeTime } from "../lib/format";
@@ -43,12 +43,19 @@ export function EvidenceDrawer({
   const [feedbackSent, setFeedbackSent] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
+  useEffect(() => {
+    const latest = detail?.feedback?.[0];
+    setFeedbackSent(latest ? latest.label : null);
+  }, [detail?.id, detail?.feedback]);
+
+
   async function sendFeedback(label: string) {
     if (!detail || busy) return;
     setBusy(true);
     try {
       await apiSend("POST", "/feedback", { opportunity_id: detail.id, label, comment: "" });
       setFeedbackSent(label);
+      onChanged();
     } catch {
       setFeedbackSent("error");
     } finally {
@@ -195,12 +202,12 @@ export function EvidenceDrawer({
             <section style={{ display: "flex", flexDirection: "column", gap: 8 }}>
               <div className="sl-micro">{lang === "zh" ? "反馈" : "Feedback"}</div>
               <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-                <button type="button" className="sl-btn sl-btn-sm" onClick={() => sendFeedback("relevant")}>{lang === "zh" ? "相关" : "Relevant"}</button>
-                <button type="button" className="sl-btn sl-btn-sm" onClick={() => sendFeedback("not_relevant")}>{lang === "zh" ? "不相关" : "Not relevant"}</button>
-                <button type="button" className="sl-btn sl-btn-sm" onClick={() => sendFeedback("contacted")}>{lang === "zh" ? "已联系" : "Contacted"}</button>
+                {([["relevant", lang === "zh" ? "相关" : "Relevant"], ["not_relevant", lang === "zh" ? "不相关" : "Not relevant"], ["contacted", lang === "zh" ? "已联系" : "Contacted"]] as Array<[string, string]>).map(([value, text]) => (
+                  <button key={value} type="button" className={"sl-btn sl-btn-sm" + (feedbackSent === value ? " sl-btn-primary" : "")} aria-pressed={feedbackSent === value} onClick={() => sendFeedback(value)}>{text}</button>
+                ))}
               </div>
               {feedbackSent && feedbackSent !== "error" && (
-                <span className="sl-muted">{lang === "zh" ? "反馈已记录" : "Feedback recorded"} · {feedbackSent}</span>
+                <span className="sl-muted">{lang === "zh" ? "当前反馈" : "Current feedback"}：{feedbackSent}</span>
               )}
               <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginTop: 2 }}>
                 <Link className="sl-btn sl-btn-sm" href={"/opportunities/detail?id=" + detail.id}>{lang === "zh" ? "打开完整详情" : "Open full detail"} →</Link>
