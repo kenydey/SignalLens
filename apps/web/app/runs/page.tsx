@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { StatusBadge } from "../components/StatusBadge";
-import { apiGet, type RunPage, type RunSummary } from "../lib/api";
+import { DownloadIcon } from "../components/icons";
+import { apiGet, downloadFile, type RunPage, type RunSummary } from "../lib/api";
 import { prettyDate, relativeTime } from "../lib/format";
 import { useI18n } from "../lib/i18n";
 
@@ -17,6 +18,7 @@ export default function RunsPage() {
   const [offset, setOffset] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [exportError, setExportError] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -33,16 +35,30 @@ export default function RunsPage() {
     return () => { cancelled = true; };
   }, [offset]);
 
+  async function exportAll(kind: "csv" | "xlsx") {
+    setExportError(null);
+    try {
+      await downloadFile("/opportunities." + kind, "opportunities-all." + kind);
+    } catch (err) {
+      setExportError(err instanceof Error ? err.message : (lang === "zh" ? "导出失败" : "Export failed"));
+    }
+  }
+
   return (
     <div>
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, marginBottom: 14 }}>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, marginBottom: 14, flexWrap: "wrap" }}>
         <div>
           <h1 className="sl-h1">{lang === "zh" ? "运行记录" : "Runs"}</h1>
-          <p className="sl-muted" style={{ margin: "4px 0 0" }}>{lang === "zh" ? "全部运行记录；点开查看阶段、计数与来源警告。" : "All runs; open one for stages, counts and warnings."}</p>
+          <p className="sl-muted" style={{ margin: "4px 0 0" }}>{lang === "zh" ? "全部运行记录；点开查看阶段、计数与来源警告。可导出跨运行的全部商机。" : "All runs; open one for stages, counts and warnings. Export opportunities across all runs."}</p>
         </div>
-        <Link href="/" className="sl-btn sl-btn-primary">{lang === "zh" ? "新建运行" : "New run"}</Link>
+        <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
+          <button type="button" className="sl-btn sl-btn-sm" onClick={() => exportAll("csv")}><DownloadIcon size={14} /> {lang === "zh" ? "导出全部 CSV" : "Export all CSV"}</button>
+          <button type="button" className="sl-btn sl-btn-sm" onClick={() => exportAll("xlsx")}><DownloadIcon size={14} /> {lang === "zh" ? "导出全部 Excel" : "Export all Excel"}</button>
+          <Link href="/" className="sl-btn sl-btn-primary">{lang === "zh" ? "新建运行" : "New run"}</Link>
+        </div>
       </div>
       {error && <div className="sl-err">{error}</div>}
+      {exportError && <div className="sl-err" style={{ marginBottom: 10 }}>{exportError}</div>}
       {loading && <div className="sl-card"><div className="sl-skeleton" style={{ height: 14, width: "40%" }} /><div className="sl-skeleton" style={{ height: 14, width: "60%", marginTop: 8 }} /></div>}
       {!loading && runs.length === 0 && (
         <div className="sl-card"><div className="sl-empty"><strong>{lang === "zh" ? "还没有运行" : "No runs yet"}</strong><span>{lang === "zh" ? "从工作台新建一轮搜索。" : "Create one from the workbench."}</span></div></div>

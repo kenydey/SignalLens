@@ -165,6 +165,11 @@ export interface OpportunityDetail {
   feedback?: Array<{ id: number; label: string; comment: string; created_at: string | null }>;
 }
 
+export interface CompanyTimeline {
+  signals: Array<{ id: number; signal_type: string; published_at: string | null; attributes: Record<string, unknown> }>;
+  evidences: Array<{ id: number; source_url: string; fetched_at: string | null; verification: string }>;
+}
+
 export interface RunPage {
   items: RunSummary[];
   total: number;

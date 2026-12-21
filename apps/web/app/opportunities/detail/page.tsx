@@ -8,15 +8,20 @@ import { EvidenceCard } from "../../components/EvidenceCard";
 import { ScorePill } from "../../components/ScorePill";
 import { StageBadge } from "../../components/StageBadge";
 import { ChevronLeftIcon, ExternalIcon, MailIcon, PhoneIcon } from "../../components/icons";
-import { apiGet, apiSend, downloadFile, type OpportunityDetail } from "../../lib/api";
+import { apiGet, apiSend, downloadFile, type CompanyTimeline, type OpportunityDetail } from "../../lib/api";
 import { prettyDate, signalLabel, shortUrl } from "../../lib/format";
 import { useI18n } from "../../lib/i18n";
+
+type TimelineEntry =
+  | { key: string; date: string | null; kind: "signal"; signal: CompanyTimeline["signals"][number] }
+  | { key: string; date: string | null; kind: "evidence"; evidence: CompanyTimeline["evidences"][number] };
 
 function OpportunityDetailInner() {
   const { lang } = useI18n();
   const params = useSearchParams();
   const id = params.get("id");
   const [detail, setDetail] = useState<OpportunityDetail | null>(null);
+  const [timeline, setTimeline] = useState<CompanyTimeline | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [label, setLabel] = useState("relevant");
   const [comment, setComment] = useState("");
@@ -28,6 +33,9 @@ function OpportunityDetailInner() {
       const data = await apiGet<OpportunityDetail>("/opportunities/detail?id=" + id);
       setDetail(data);
       if (data.feedback && data.feedback.length > 0) setLabel(data.feedback[0].label);
+      apiGet<CompanyTimeline>("/companies/" + data.company.id + "/timeline")
+        .then(setTimeline)
+        .catch(() => setTimeline(null));
     } catch (err) {
       setError(err instanceof Error ? err.message : (lang === "zh" ? "加载失败" : "Failed to load"));
     }
@@ -79,6 +87,16 @@ function OpportunityDetailInner() {
     }
   }
   const score = detail.scores;
+  const timelineEntries: TimelineEntry[] = timeline
+    ? [
+        ...timeline.signals.map((signal): TimelineEntry => ({
+          key: "s" + signal.id, date: signal.published_at, kind: "signal", signal,
+        })),
+        ...timeline.evidences.map((evidence): TimelineEntry => ({
+          key: "e" + evidence.id, date: evidence.fetched_at, kind: "evidence", evidence,
+        })),
+      ].sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""))
+    : [];
 
   return (
     <div>
@@ -142,6 +160,31 @@ function OpportunityDetailInner() {
                       </blockquote>
                     ) : (
                       <span className="sl-muted">{(signal.attributes?.title as string) ?? ""}</span>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </section>
+          )}
+
+          {timelineEntries.length > 0 && (
+            <section className="sl-card">
+              <div className="sl-micro" style={{ marginBottom: 10 }}>{lang === "zh" ? "公司时间线（跨运行）" : "Company timeline (all runs)"} · {timelineEntries.length}</div>
+              {timelineEntries.slice(0, 40).map((entry) => (
+                <div key={entry.key} className="sl-timeline-item">
+                  <div className="sl-timeline-date">{prettyDate(entry.date)}</div>
+                  <div style={{ minWidth: 0, display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
+                    {entry.kind === "signal" ? (
+                      <>
+                        <span className="sl-chip">{signalLabel(entry.signal.signal_type, lang)}</span>
+                        <span className="sl-muted" style={{ fontSize: 12.5 }}>{String(entry.signal.attributes?.title ?? "")}</span>
+                      </>
+                    ) : (
+                      <>
+                        <span className="sl-badge sl-badge-outline">{lang === "zh" ? "证据入库" : "Evidence"}</span>
+                        <a href={entry.evidence.source_url} target="_blank" rel="noreferrer" style={{ fontSize: 12.5, wordBreak: "break-all" }}>{shortUrl(entry.evidence.source_url)}</a>
+                        {entry.evidence.verification && <span className="sl-muted" style={{ fontSize: 11.5 }}>{entry.evidence.verification}</span>}
+                      </>
                     )}
                   </div>
                 </div>

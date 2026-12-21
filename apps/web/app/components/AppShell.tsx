@@ -44,6 +44,8 @@ export function AppShell({ children }: { children: ReactNode }) {
   const router = useRouter();
   const [navOpen, setNavOpen] = useState(false);
   const [query, setQuery] = useState("");
+  const [health, setHealth] = useState<"checking" | "online" | "degraded" | "offline">("checking");
+  const [healthDetail, setHealthDetail] = useState("");
   const inputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
@@ -61,6 +63,40 @@ export function AppShell({ children }: { children: ReactNode }) {
   useEffect(() => {
     setNavOpen(false);
   }, [pathname]);
+
+  // 后端探针：/healthz 与 /readyz 每 30 秒轮询一次，状态显示在侧栏底部
+  useEffect(() => {
+    let cancelled = false;
+    async function ping() {
+      try {
+        const [hRes, rRes] = await Promise.all([fetch("/healthz"), fetch("/readyz")]);
+        if (!hRes.ok || !rRes.ok) throw new Error("probe failed");
+        const h = await hRes.json();
+        const r = await rRes.json();
+        if (cancelled) return;
+        setHealth(h.status === "ok" && r.status === "ok" ? "online" : "degraded");
+        setHealthDetail(JSON.stringify(r));
+      } catch {
+        if (!cancelled) {
+          setHealth("offline");
+          setHealthDetail("");
+        }
+      }
+    }
+    void ping();
+    const timer = window.setInterval(ping, 30000);
+    return () => {
+      cancelled = true;
+      window.clearInterval(timer);
+    };
+  }, []);
+
+  const healthLabel =
+    health === "checking" ? (lang === "zh" ? "检查后端状态…" : "Checking backend…")
+    : health === "online" ? (lang === "zh" ? "后端在线 · worker 就绪" : "Backend online · worker ready")
+    : health === "degraded" ? (lang === "zh" ? "后端降级运行" : "Backend degraded")
+    : (lang === "zh" ? "后端离线" : "Backend offline");
+  const healthDot = health === "online" ? "sl-dot" : health === "checking" ? "sl-dot sl-dot-warn" : health === "degraded" ? "sl-dot sl-dot-warn" : "sl-dot sl-dot-err";
 
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
@@ -105,8 +141,12 @@ export function AppShell({ children }: { children: ReactNode }) {
           ))}
         </nav>
         <div className="sl-side-foot">
+          <div className="sl-local-chip" title={healthDetail || undefined}>
+            <span className={healthDot} />
+            <span>{healthLabel}</span>
+          </div>
           <div className="sl-local-chip">
-            <span className="sl-dot" />
+            <span className="sl-dot sl-dot-plain" />
             <span>{lang === "zh" ? "本地 SQLite · 数据不出机" : "Local SQLite · stays on device"}</span>
           </div>
           <LangSwitchRow />
