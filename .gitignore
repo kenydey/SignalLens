@@ -58,3 +58,5 @@ data/desktop-smoke.err
 data/e2e-ci.db
 apps/api/.venv312/
 
+
+release/

@@ -1,6 +1,8 @@
 # -*- mode: python ; coding: utf-8 -*-
 from pathlib import Path
 
+from PyInstaller.utils.hooks import collect_data_files
+
 ROOT = Path(SPECPATH).parents[1]  # SPECPATH=apps/desktop → ROOT=SignalLens
 
 a = Analysis(
@@ -12,7 +14,7 @@ a = Analysis(
         (str(ROOT / "apps" / "api" / "data" / "industry"), "industry"),
         (str(ROOT / "apps" / "api" / "alembic"), "alembic"),
         (str(ROOT / "apps" / "api" / "alembic.ini"), "."),
-    ],
+    ] + collect_data_files("tldextract"),
     hiddenimports=["uvicorn.logging", "uvicorn.loops", "uvicorn.protocols", "uvicorn.lifespan"],
     hookspath=[],
     runtime_hooks=[],
@@ -30,5 +32,5 @@ exe = EXE(
     debug=False,
     strip=False,
     upx=False,
-    console=True,
+    console=False,
 )

@@ -29,6 +29,14 @@ def _data_dir() -> Path:
     return base
 
 
+def _ensure_streams(data_dir: Path) -> None:
+    """窗口模式（PyInstaller console=False）下 sys.stdout/stderr 为 None，uvicorn 日志会崩溃；重定向到数据目录日志文件。"""
+    if sys.stdout is None:
+        sys.stdout = open(data_dir / "signallens-desktop.out.log", "a", encoding="utf-8")
+    if sys.stderr is None:
+        sys.stderr = open(data_dir / "signallens-desktop.out.log", "a", encoding="utf-8")
+
+
 def start_backend(settings, port: int) -> uvicorn.Server:
     """在守护线程中启动 uvicorn；返回 server 句柄（可 server.should_exit 停止）。"""
     from signallens.main import create_app
@@ -73,6 +81,7 @@ def main() -> int:
     from signallens.config import Settings
 
     data_dir = _data_dir()
+    _ensure_streams(data_dir)
     port = int(os.environ.get("SIGNALLENS_PORT", "0")) or find_free_port()
     static_out = REPO_ROOT / "out" if FROZEN else REPO_ROOT / "apps" / "web" / "out"
     settings = Settings(
@@ -104,5 +113,18 @@ def main() -> int:
     return 0
 
 
+def _run_guarded() -> int:
+    try:
+        return main()
+    except Exception:
+        import traceback
+
+        try:
+            (_data_dir() / "signallens-desktop.log").write_text(traceback.format_exc(), encoding="utf-8")
+        except Exception:
+            pass
+        raise
+
+
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(_run_guarded())

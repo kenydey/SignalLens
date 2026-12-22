@@ -1,4 +1,4 @@
-# SignalLens desktop build (Windows): frontend export + PyInstaller one-folder
+# SignalLens desktop build (Windows): frontend export + PyInstaller single-file exe
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
 Push-Location $root
@@ -12,12 +12,12 @@ try {
     & (Join-Path $root "apps\api\.venv\Scripts\python.exe") -m pip install -q pywebview pyinstaller
     New-Item -ItemType Directory -Force (Join-Path $root "apps\desktop\build") | Out-Null
 
-    Write-Host "3/3 PyInstaller one-folder"
+    Write-Host "3/3 PyInstaller single-file exe"
     Push-Location (Join-Path $root "apps\desktop")
     & (Join-Path $root "apps\api\.venv\Scripts\python.exe") -m PyInstaller --noconfirm --clean signallens.spec
     Pop-Location
 
-    Write-Host "output: apps\desktop\dist\SignalLens\SignalLens.exe"
+    Write-Host "output: apps\desktop\dist\SignalLens.exe"
 }
 finally {
     Pop-Location
