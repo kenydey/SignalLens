@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useI18n } from "../lib/i18n";
 import {
-  ActivityIcon, CalendarIcon, FileIcon, HomeIcon, LensIcon, MenuIcon, SearchIcon, ShieldIcon, TargetIcon, WrenchIcon,
+  ActivityIcon, CalendarIcon, FileIcon, GearIcon, HomeIcon, LensIcon, MenuIcon, SearchIcon, ShieldIcon, TargetIcon, WrenchIcon,
 } from "./icons";
 
 type NavItem = { href: string; zh: string; en: string; icon: (props: { size?: number }) => ReactNode };
@@ -18,6 +18,7 @@ const NAV: NavItem[] = [
   { href: "/tools/health", zh: "工具", en: "Tools", icon: WrenchIcon },
   { href: "/suppressions", zh: "拉黑名单", en: "Suppressions", icon: ShieldIcon },
   { href: "/compliance", zh: "合规说明", en: "Compliance", icon: FileIcon },
+  { href: "/settings", zh: "设置", en: "Settings", icon: GearIcon },
 ];
 
 const CRUMBS: Record<string, { zh: string; en: string }> = {
@@ -30,6 +31,7 @@ const CRUMBS: Record<string, { zh: string; en: string }> = {
   tools: { zh: "工具", en: "Tools" },
   health: { zh: "官网健康检查", en: "Website health" },
   sitemap: { zh: "sitemap 分析", en: "Sitemap analysis" },
+  settings: { zh: "设置", en: "Settings" },
 };
 
 function normalize(pathname: string | null): string {

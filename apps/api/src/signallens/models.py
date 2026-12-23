@@ -393,3 +393,12 @@ class CompanyMerge(TimestampMixin, Base):
     to_company_id: Mapped[int] = mapped_column(ForeignKey("companies.id"), nullable=False)
     rule: Mapped[str] = mapped_column(String(80), nullable=False)
     note: Mapped[str] = mapped_column(Text, default="")
+
+
+class AppSetting(TimestampMixin, Base):
+    """设置中心持久化覆盖值（单行 id=1；只存用户在设置页保存过的字段）。"""
+
+    __tablename__ = "app_settings"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    values: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)

@@ -21,6 +21,8 @@ from signallens.providers.search_providers import (
     BraveProvider,
     DuckDuckGoHtmlProvider,
     ExaProvider,
+    SerpApiProvider,
+    SerperProvider,
     TavilyProvider,
 )
 from signallens.providers.sec_edgar import SecEdgarProvider
@@ -71,6 +73,8 @@ REGISTRY: dict[str, Provider] = {
     "brave": BraveProvider(),
     "exa": ExaProvider(),
     "duckduckgo_html": DuckDuckGoHtmlProvider(),
+    "serper": SerperProvider(),
+    "serpapi": SerpApiProvider(),
 }
 
 

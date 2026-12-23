@@ -25,6 +25,15 @@ UNTRUSTED_DATA_RULES = (
 
 # Ported/adapted from opengtm research.py L28-71 (MIT License)：
 # reference/opengtm/opengtm/research.py 的 7 维网站审计 findings schema。
+EXPLANATION_SYSTEM_PROMPT = (
+    "你是 SignalLens 的 B2B 商机解释助手。基于提供的 signals 与 evidence 输出严格 JSON："
+    '{"rationale": string, "recommended_next_action": string, '
+    '"citations": [{"evidence_id": integer, "quote": string}]}。'
+    "要求：rationale 用中文、不超过 120 字；recommended_next_action 用中文、不超过 60 字；"
+    "citations 至少 1 条，quote 必须是 evidence excerpt 中的逐字连续原文（不得改写/编造）；"
+    "只输出 JSON，不要 markdown 代码围栏。"
+)
+
 WEBSITE_AUDIT_FINDING_TYPES = [
     "title_tag",
     "meta_description",

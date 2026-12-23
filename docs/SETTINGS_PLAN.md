@@ -1,6 +1,8 @@
 # SignalLens 设置中心（Settings）实施方案 v1.0
 
 > 输入：用户需求「为软件增加设置功能，具备配置搜索引擎、信息源、LLM 大模型等软件搜索与解析需要的所有工具的配置均在此体现」。
+> **实施状态（2026-12-22）**：已按本方案 P1–P3 完成实施——`app_settings` 表 + 迁移 `cccf834f4e56`、`settings_service.py`、GET/PUT /settings、POST /settings/reset、POST /settings/test、`/settings` 设置页；`_run_providers` 读取 `search_source_order` 并按 source_policy 过滤；LLM 解释接入 `explain_or_fallback`（默认 `llm_enabled=off`，开启后引用校验失败自动回退规则）；新增 SerperProvider / SerpApiProvider；`search_max_results_per_query` 接入全局预算。
+>
 > 本文基于对当前后端配置体系（apps/api/src/signallens）与前端代码的逐文件 review，给出实施设计与分阶段计划。当前为**方案**，未改代码。
 
 ---

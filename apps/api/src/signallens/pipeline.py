@@ -126,13 +126,13 @@ def process_document(
         source_quality=0.7, corroboration=0.5, now=datetime.now(UTC), requested_mask=mask or None,
     )
     stage = buying_stage(drafts, now=datetime.now(UTC))
-    explanation = rule_explanation(company.name, drafts, stage)
+    explanation = _explain(settings, company.name, drafts, stage, evidence)
     opportunity = Opportunity(
         company_id=company.id, run_id=run.id,
         total_score=score.total, fit_score=score.fit, trigger_score=score.trigger,
         confidence=score.confidence, score_version=score.score_version,
         partial_score=score.partial_score, buying_stage=stage,
-        rationale=explanation["rationale"], generated_by="rules",
+        rationale=explanation["rationale"], generated_by=explanation.get("generated_by", "rules"),
         recommended_next_action=explanation["recommended_next_action"],
     )
     session.add(opportunity)
@@ -226,10 +226,68 @@ def process_document(
     }
 
 
+def _explain(settings: Any, company_name: str, drafts: list[Any], stage: str, evidence: Any) -> dict[str, Any]:
+    """LLM 解释（受约束：引用必须逐字命中 Evidence 原文）→ 任何失败回退规则模板。"""
+    from signallens.llm import EXPLANATION_SYSTEM_PROMPT, LlmRouter, explain_or_fallback
+
+    fallback = rule_explanation(company_name, drafts, stage)
+    if str(getattr(settings, "llm_enabled", "off")).lower() not in ("auto", "on", "true", "1"):
+        return fallback
+    try:
+        router = LlmRouter(settings)
+        if not router.available():
+            return fallback
+        evidence_by_id = {evidence.id: evidence}
+        user_payload = {
+            "company": company_name,
+            "stage": stage,
+            "signals": [
+                {"signal_type": draft.signal_type, "quote": (draft.quote or "")[:500]} for draft in drafts
+            ],
+            "evidence": [
+                {"evidence_id": evidence.id, "excerpt": (evidence.raw_excerpt or "")[:2000]}
+            ],
+        }
+        result = asyncio.run(
+            explain_or_fallback(
+                router, EXPLANATION_SYSTEM_PROMPT, user_payload, evidence_by_id,
+                company_name, drafts, stage,
+            )
+        )
+    except Exception:  # noqa: BLE001 - LLM 任何异常都不影响规则产出
+        return fallback
+    if not isinstance(result, dict) or result.get("generated_by") != "llm":
+        return fallback
+    rationale = result.get("rationale")
+    next_action = result.get("recommended_next_action")
+    citations = result.get("citations")
+    if not (
+        isinstance(rationale, str) and rationale.strip()
+        and isinstance(next_action, str) and next_action.strip()
+        and isinstance(citations, list) and len(citations) > 0
+    ):
+        return fallback
+    return result
+
+
 async def _run_providers(settings: Any, icp: dict[str, Any], ctx: RunContext, budget: ProviderBudget):
+    from signallens.providers.registry import REGISTRY
+    from signallens.providers.source_policy import SourcePolicyRegistry
+
+    policies = SourcePolicyRegistry()
+    configured: list[str] = []
+    for raw in str(getattr(settings, "search_source_order", "") or "").split(","):
+        name = raw.strip()
+        if not name or name in configured:
+            continue
+        configured.append(name)
+    ordered = [name for name in configured if name in REGISTRY and name != "company_site"]
+    usable = [name for name in ordered if policies.allowed(name, settings)]
+    if not usable:
+        ctx.warn("search", "没有可用的搜索来源：请检查设置中心的来源顺序 / 总开关 / API Key")
     plan = build_query_plan(
         icp["keywords"] or ["扩产"], run_kind="discovery",
-        provider_order=["cninfo", "google_news", "sec_edgar", "ccgp", "china_media", "tavily", "brave", "exa"],
+        provider_order=usable,
         max_queries=settings.search_max_queries_per_run,
     )
     hits = []
@@ -308,7 +366,8 @@ def execute_run(settings: Any, run_id: int) -> None:
             if run.mode == "fixture":
                 docs = FixtureProvider().documents()
             else:
-                budget = ProviderBudget(max_queries=settings.search_max_queries_per_run, max_results=64)
+                max_results = max(1, min(500, int(settings.search_max_results_per_query) * int(settings.search_max_queries_per_run)))
+                budget = ProviderBudget(max_queries=settings.search_max_queries_per_run, max_results=max_results)
                 hits = asyncio.run(_run_providers(settings, icp, ctx, budget))
                 docs = []
                 for hit in hits:

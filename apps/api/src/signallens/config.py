@@ -19,14 +19,15 @@ class Settings(BaseSettings):
     deepseek_api_key: str = ""
     deepseek_base_url: str = "https://api.deepseek.com"
     deepseek_model: str = "deepseek-chat"
-    llm_enabled: str = "auto"
+    llm_enabled: str = "off"  # off=只用规则解释；auto=有可用 LLM 时尝试（引用校验失败自动回退规则）
     llm_request_timeout_seconds: int = 60
     llm_provider_order: str = "ollama,deepseek"
     ollama_base_url: str = "http://127.0.0.1:11434/v1"
     ollama_model: str = "qwen2.5:7b"
 
     # 可选商业搜索（默认关闭、BYOK）
-    search_provider_order: str = "tavily,brave,exa"
+    search_provider_order: str = "tavily,brave,exa"  # 旧字段，保留兼容；实际生效的是 search_source_order
+    search_source_order: str = "cninfo,google_news,sec_edgar,ccgp,china_media,tavily,brave,exa,duckduckgo_html"
     tavily_api_key: str = ""
     brave_search_api_key: str = ""
     exa_api_key: str = ""

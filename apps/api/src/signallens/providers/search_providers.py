@@ -112,6 +112,77 @@ class ExaProvider(Provider):
         ]
 
 
+class SerperProvider(Provider):
+    name = "serper"
+    tier = "optional"
+    requires_key = True
+    terms_status = "approved"
+    terms_url = "https://serper.dev"
+
+    SEARCH_URL = "https://google.serper.dev/search"
+
+    def available(self, settings: Any) -> bool:
+        return bool(settings.serper_api_key)
+
+    async def search(self, query: str, ctx: RunContext, settings: Any) -> list[SearchHit]:
+        fetcher = HttpFetcher(
+            self.name,
+            cache_dir=settings.data_dir / "cache" / self.name,
+            cache_ttl=settings.http_cache_ttl_seconds,
+            min_interval=settings.http_min_interval_seconds,
+        )
+        headers = {"X-API-KEY": settings.serper_api_key, "Content-Type": "application/json"}
+        body = {"q": query, "num": 8}
+        try:
+            payload = await fetcher.request_json("POST", self.SEARCH_URL, json_body=body, headers=headers)
+        finally:
+            await fetcher.aclose()
+        organic = payload.get("organic") or []
+        return [
+            SearchHit(
+                provider=self.name, query=query, rank=i + 1,
+                title=item.get("title", ""), url=item.get("link", ""),
+                snippet=item.get("snippet", ""), published_at=None, raw=item,
+            )
+            for i, item in enumerate(organic)
+        ]
+
+
+class SerpApiProvider(Provider):
+    name = "serpapi"
+    tier = "optional"
+    requires_key = True
+    terms_status = "approved"
+    terms_url = "https://serpapi.com"
+
+    SEARCH_URL = "https://serpapi.com/search.json"
+
+    def available(self, settings: Any) -> bool:
+        return bool(settings.serpapi_api_key)
+
+    async def search(self, query: str, ctx: RunContext, settings: Any) -> list[SearchHit]:
+        fetcher = HttpFetcher(
+            self.name,
+            cache_dir=settings.data_dir / "cache" / self.name,
+            cache_ttl=settings.http_cache_ttl_seconds,
+            min_interval=settings.http_min_interval_seconds,
+        )
+        params = {"engine": "google", "q": query, "num": 8, "api_key": settings.serpapi_api_key}
+        try:
+            payload = await fetcher.request_json("GET", self.SEARCH_URL, params=params)
+        finally:
+            await fetcher.aclose()
+        results = payload.get("organic_results") or []
+        return [
+            SearchHit(
+                provider=self.name, query=query, rank=i + 1,
+                title=item.get("title", ""), url=item.get("link", ""),
+                snippet=item.get("snippet", ""), published_at=None, raw=item,
+            )
+            for i, item in enumerate(results)
+        ]
+
+
 class DuckDuckGoHtmlProvider(Provider):
     """DDG HTML 结果页解析（选择器源自 intent-engine scraper.py，MIT）。
 

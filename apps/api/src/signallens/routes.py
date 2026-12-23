@@ -90,6 +90,179 @@ async def bootstrap(request: Request):
     return {"token": _state(request).auth.token}
 
 
+@router.get("/settings")
+async def get_settings_api(request: Request):
+    """设置中心视图：非密钥生效值 + 密钥掩码 + Provider 状态 + 只读系统信息。"""
+    from signallens.settings_service import load_overrides, public_view
+
+    state = _state(request)
+    session = _session(request)
+    try:
+        overrides = load_overrides(session)
+    finally:
+        session.close()
+    return public_view(state.settings_base, state.settings, overrides)
+
+
+@router.put("/settings")
+async def put_settings_api(payload: dict[str, Any], request: Request):
+    """局部保存设置：values 白名单校验；secrets 省略=不变 / null=清除 / 非空=设置。"""
+    from signallens.settings_service import (
+        SettingsUpdate,
+        SettingsValidationError,
+        apply_to_current,
+        build_effective,
+        load_overrides,
+        public_view,
+        save_overrides,
+        validate_secrets_patch,
+        validate_values_patch,
+    )
+
+    _require_write(request)
+    try:
+        update = SettingsUpdate.model_validate(payload if isinstance(payload, dict) else {})
+    except Exception as exc:
+        raise HTTPException(status_code=422, detail=str(exc)[:300]) from exc
+    state = _state(request)
+    session = _session(request)
+    try:
+        overrides = load_overrides(session)
+        merged = dict(overrides)
+        try:
+            merged.update(validate_values_patch(update.values))
+            secret_patch = validate_secrets_patch(update.secrets)
+        except SettingsValidationError as exc:
+            raise HTTPException(status_code=422, detail=exc.errors) from exc
+        for field, value in secret_patch.items():
+            if value is None:
+                merged.pop(field, None)
+            else:
+                merged[field] = value
+        effective = build_effective(state.settings_base, merged)
+        save_overrides(session, merged)
+        apply_to_current(state.settings, effective)
+        return public_view(state.settings_base, state.settings, merged)
+    finally:
+        session.close()
+
+
+@router.post("/settings/reset")
+async def reset_settings_api(payload: dict[str, Any], request: Request):
+    from signallens.settings_service import (
+        SettingsResetRequest,
+        apply_to_current,
+        build_effective,
+        load_overrides,
+        public_view,
+        reset_overrides,
+        save_overrides,
+    )
+
+    _require_write(request)
+    try:
+        req = SettingsResetRequest.model_validate(payload if isinstance(payload, dict) else {})
+    except Exception as exc:
+        raise HTTPException(status_code=422, detail=str(exc)[:300]) from exc
+    state = _state(request)
+    session = _session(request)
+    try:
+        overrides = load_overrides(session)
+        new_overrides = reset_overrides(overrides, req.section)
+        effective = build_effective(state.settings_base, new_overrides)
+        save_overrides(session, new_overrides)
+        apply_to_current(state.settings, effective)
+        return public_view(state.settings_base, state.settings, new_overrides)
+    finally:
+        session.close()
+
+
+@router.post("/settings/test")
+async def test_settings_api(payload: dict[str, Any], request: Request):
+    """测试连接：LLM 最小 chat 请求 / 搜索 provider 最小查询；不写库、不回显密钥。"""
+    import time as _time
+
+    import httpx
+
+    from signallens.providers.redact import redact_secrets
+    from signallens.settings_service import SettingsTestRequest
+
+    _require_write(request)
+    try:
+        req = SettingsTestRequest.model_validate(payload if isinstance(payload, dict) else {})
+    except Exception as exc:
+        raise HTTPException(status_code=422, detail=str(exc)[:300]) from exc
+    settings_obj = _state(request).settings
+    started = _time.monotonic()
+    secrets_list = [
+        str(getattr(settings_obj, name, "") or "")
+        for name in (
+            "deepseek_api_key", "tavily_api_key", "brave_search_api_key", "exa_api_key",
+            "serper_api_key", "serpapi_api_key", "webhook_secret",
+        )
+        if getattr(settings_obj, name, "")
+    ]
+
+    def _result(ok: bool, detail: str) -> dict[str, Any]:
+        return {
+            "ok": ok,
+            "latency_ms": int((_time.monotonic() - started) * 1000),
+            "detail": redact_secrets(detail, secrets_list)[:300],
+        }
+
+    if req.kind == "llm":
+        provider = req.provider or (settings_obj.llm_provider_order.split(",")[0].strip() if settings_obj.llm_provider_order else "")
+        if provider not in ("deepseek", "ollama"):
+            return _result(False, "未知 LLM provider")
+        if provider == "deepseek":
+            if not settings_obj.deepseek_api_key:
+                return _result(False, "未配置 DeepSeek API key")
+            base_url = settings_obj.deepseek_base_url
+            model = settings_obj.deepseek_model
+            headers = {"Authorization": "Bearer " + settings_obj.deepseek_api_key}
+        else:
+            base_url = settings_obj.ollama_base_url
+            model = settings_obj.ollama_model
+            headers = {}
+        try:
+            async with httpx.AsyncClient(timeout=15.0) as client:
+                response = await client.post(
+                    base_url.rstrip("/") + "/chat/completions",
+                    headers=headers,
+                    json={
+                        "model": model,
+                        "messages": [{"role": "user", "content": "ping"}],
+                        "max_tokens": 1,
+                        "temperature": 0,
+                    },
+                )
+            if 200 <= response.status_code < 300:
+                return _result(True, "HTTP " + str(response.status_code) + " · model " + str(model))
+            return _result(False, "HTTP " + str(response.status_code) + " · " + response.text[:160])
+        except Exception as exc:  # noqa: BLE001
+            return _result(False, str(exc)[:200])
+
+    # kind == "search"
+    from signallens.providers.base import RunContext
+    from signallens.providers.registry import REGISTRY
+    from signallens.providers.source_policy import SourcePolicyRegistry
+
+    name = req.provider.strip()
+    if name not in REGISTRY or name == "company_site":
+        return _result(False, "未知搜索来源")
+    policies = SourcePolicyRegistry()
+    if not policies.allowed(name, settings_obj):
+        return _result(False, "当前配置下该来源不可用：" + policies.deny_reason(name, settings_obj))
+    try:
+        hits = await asyncio.wait_for(
+            REGISTRY[name].search("SignalLens connectivity test", RunContext(), settings_obj),
+            timeout=15.0,
+        )
+        return _result(True, "OK · " + str(len(hits)) + " hits")
+    except Exception as exc:  # noqa: BLE001
+        return _result(False, str(exc)[:200])
+
+
 @router.get("/capabilities")
 async def capabilities():
     """能力声明：猜测/验证类能力明确禁用，仅公开业务联系方式（无需 token）。"""

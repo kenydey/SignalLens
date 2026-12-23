@@ -187,3 +187,37 @@ export interface ScheduleItem {
   next_run_at: string | null;
   last_run_id: number | null;
 }
+
+export interface SettingsSecretState {
+  configured: boolean;
+  hint: string;
+}
+
+export interface ProviderStatus {
+  name: string;
+  tier: string;
+  terms_status: string;
+  terms_url: string;
+  requires_key: boolean;
+  key_field: string;
+  key_configured: boolean;
+  allowed: boolean;
+  deny_reason: string;
+  in_order: boolean;
+}
+
+export interface SettingsView {
+  version: number;
+  values: Record<string, string | number | boolean>;
+  secrets: Record<string, SettingsSecretState>;
+  readonly: Record<string, string | number | boolean>;
+  providers: ProviderStatus[];
+  overridden: string[];
+  sections: Record<string, string[]>;
+}
+
+export interface SettingsTestResult {
+  ok: boolean;
+  latency_ms: number;
+  detail: string;
+}

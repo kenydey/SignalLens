@@ -24,6 +24,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         Base.metadata.create_all(engine)
     session_factory = build_session_factory(engine)
     auth = LocalAuth.generate()
+    # 设置中心：把 DB 中保存的覆盖值就地应用到 settings（worker/scheduler 共享同一对象）
+    from signallens.settings_service import apply_persisted_overrides
+
+    settings_base = settings.model_copy(deep=True)
+    apply_persisted_overrides(session_factory, settings)
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
@@ -80,6 +85,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         app.mount("/", StaticFiles(directory=str(static_dir), html=True), name="static")
 
     app.state.settings = settings
+    app.state.settings_base = settings_base
     app.state.engine = engine
     app.state.session_factory = session_factory
     app.state.auth = auth

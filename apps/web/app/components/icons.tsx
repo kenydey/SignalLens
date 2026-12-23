@@ -115,3 +115,12 @@ export function UserIcon(props: IconProps) {
 export function MenuIcon(props: IconProps) {
   return (<Svg {...props}><path d="M4 7h16M4 12h16M4 17h16" /></Svg>);
 }
+
+export function GearIcon(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <circle cx="12" cy="12" r="3.2" />
+      <path d="M19.2 12c0-.4 0-.8-.1-1.2l1.9-1.4-1.9-3.3-2.2.8a7.2 7.2 0 0 0-2-1.2L14.4 3h-4.8l-.5 2.7a7.2 7.2 0 0 0-2 1.2l-2.2-.8-1.9 3.3 1.9 1.4a7.4 7.4 0 0 0 0 2.4l-1.9 1.4 1.9 3.3 2.2-.8c.6.5 1.3.9 2 1.2l.5 2.7h4.8l.5-2.7c.7-.3 1.4-.7 2-1.2l2.2.8 1.9-3.3-1.9-1.4c.1-.4.1-.8.1-1.2Z" />
+    </Svg>
+  );
+}

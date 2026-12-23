@@ -1391,6 +1391,137 @@
         "summary": "Schedule Run Now"
       }
     },
+    "/api/v1/settings": {
+      "get": {
+        "description": "\u8bbe\u7f6e\u4e2d\u5fc3\u89c6\u56fe\uff1a\u975e\u5bc6\u94a5\u751f\u6548\u503c + \u5bc6\u94a5\u63a9\u7801 + Provider \u72b6\u6001 + \u53ea\u8bfb\u7cfb\u7edf\u4fe1\u606f\u3002",
+        "operationId": "get_settings_api_api_v1_settings_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Settings Api"
+      },
+      "put": {
+        "description": "\u5c40\u90e8\u4fdd\u5b58\u8bbe\u7f6e\uff1avalues \u767d\u540d\u5355\u6821\u9a8c\uff1bsecrets \u7701\u7565=\u4e0d\u53d8 / null=\u6e05\u9664 / \u975e\u7a7a=\u8bbe\u7f6e\u3002",
+        "operationId": "put_settings_api_api_v1_settings_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "title": "Payload",
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Put Settings Api"
+      }
+    },
+    "/api/v1/settings/reset": {
+      "post": {
+        "operationId": "reset_settings_api_api_v1_settings_reset_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "title": "Payload",
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Reset Settings Api"
+      }
+    },
+    "/api/v1/settings/test": {
+      "post": {
+        "description": "\u6d4b\u8bd5\u8fde\u63a5\uff1aLLM \u6700\u5c0f chat \u8bf7\u6c42 / \u641c\u7d22 provider \u6700\u5c0f\u67e5\u8be2\uff1b\u4e0d\u5199\u5e93\u3001\u4e0d\u56de\u663e\u5bc6\u94a5\u3002",
+        "operationId": "test_settings_api_api_v1_settings_test_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "title": "Payload",
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Test Settings Api"
+      }
+    },
     "/api/v1/sitemap": {
       "get": {
         "operationId": "sitemap_endpoint_api_v1_sitemap_get",
