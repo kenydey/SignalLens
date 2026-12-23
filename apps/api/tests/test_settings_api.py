@@ -155,3 +155,20 @@ def test_settings_test_endpoint_llm(tmp_path):
         assert denied.json()["ok"] is False and "不可用" in denied.json()["detail"]
         unknown = client.post("/api/v1/settings/test", json={"kind": "search", "provider": "company_site"}, headers=headers)
         assert unknown.json()["ok"] is False
+
+
+def test_old_database_without_app_settings_table_is_upgraded_on_start(tmp_path):
+    """旧库（只差 app_settings 表）：create_app 自动补表，GET /settings 可用。"""
+    from sqlalchemy import text
+
+    settings = _make_settings(tmp_path)
+    with build_engine(settings.database_url).begin() as conn:
+        conn.execute(text("DROP TABLE app_settings"))
+    settings2 = _make_settings(tmp_path)
+    with TestClient(create_app(settings2)) as client:
+        resp = client.get("/api/v1/settings")
+        assert resp.status_code == 200
+        assert "values" in resp.json()
+        headers = {"X-SignalLens-Token": _token(client)}
+        put = client.put("/api/v1/settings", json={"values": {"deepseek_model": "old-db-ok"}}, headers=headers)
+        assert put.status_code == 200

@@ -17,11 +17,8 @@ from signallens.worker import LocalWorker
 def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings or get_settings()
     engine = build_engine(settings.database_url)
-    # 桌面/首启兜底：无表时按模型建表（与迁移链一致）
-    from sqlalchemy import inspect
-
-    if not inspect(engine).has_table("industry_codes"):
-        Base.metadata.create_all(engine)
+    # 桌面/首启兜底：按模型补齐缺失的表（含 app_settings 等新表，不修改已有表结构）
+    Base.metadata.create_all(engine)
     session_factory = build_session_factory(engine)
     auth = LocalAuth.generate()
     # 设置中心：把 DB 中保存的覆盖值就地应用到 settings（worker/scheduler 共享同一对象）
